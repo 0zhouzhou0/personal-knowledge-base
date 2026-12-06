@@ -5,7 +5,7 @@ name: Site
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, uy]
   workflow_dispatch:
 
 permissions:
