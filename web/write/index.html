@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f9f7">
+  <meta name="referrer" content="no-referrer">
+  <title>写笔记 · Zhongjie Yang</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <div class="wrap editor-wrap">
+    <header class="bar">
+      <a class="brand" href="../index.html">Zhongjie Yang</a>
+      <span class="brand-sub">笔记</span>
+      <nav class="tools">
+        <a href="../index.html">目录</a>
+      </nav>
+    </header>
+    <section class="intro editor-intro">
+      <p class="eyebrow">Write / 写笔记</p>
+      <h1>写下一段，就能预览。</h1>
+      <p class="lede">正文用 Typst。旁边是按仓库模板排出来的 PDF。发布会写到公开网站，所以要先用你的 GitHub 登录授权一次。</p>
+    </section>
+    <p class="auth-line" id="auth-line">正在确认授权…</p>
+    <div class="studio">
+      <form id="note-form" class="sheet-card" autocomplete="off">
+        <label>哪一篇
+          <select id="which" name="which"></select>
+        </label>
+        <label>标题
+          <input id="title" name="title" maxlength="120" placeholder="例如：一阶滞后">
+        </label>
+        <div class="row two">
+          <label>日期
+            <input id="date" name="date" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" spellcheck="false" required>
+          </label>
+          <label>地址
+            <input id="slug" name="slug" spellcheck="false" autocapitalize="off" autocomplete="off">
+          </label>
+        </div>
+        <p class="hint" id="slug-hint"></p>
+        <label>标签
+          <input id="tags" name="tags" placeholder="控制，滤波">
+        </label>
+        <label>摘要
+          <input id="summary" name="summary" maxlength="200" placeholder="目录里的一行说明">
+        </label>
+        <label>正文
+          <textarea id="body" name="body" spellcheck="false"></textarea>
+        </label>
+        <p class="fine">行内公式用 $...$，单独成行是显示公式。</p>
+        <div class="actions">
+          <button type="button" class="text" id="sign-out" hidden>退出这台浏览器</button>
+          <button type="button" class="ghost" id="auth-button">用 GitHub 授权</button>
+          <button type="submit" class="primary" id="publish">发布</button>
+        </div>
+      </form>
+      <section class="preview sheet-card" id="preview" data-preview="loading" aria-live="polite">
+        <div class="preview-bar">
+          <span>PDF 预览</span>
+          <span id="preview-status">正在准备预览…</span>
+        </div>
+        <div class="pages" id="preview-pages"></div>
+        <pre class="errors" id="preview-errors" hidden></pre>
+      </section>
+    </div>
+    <div class="result" id="result" hidden></div>
+  </div>
+  <form id="gh-manifest" method="post" hidden>
+    <input type="hidden" name="manifest" value="">
+  </form>
+  <script type="module" src="editor.js"></script>
+</body>
+</html>

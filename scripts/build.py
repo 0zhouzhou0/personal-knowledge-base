@@ -9,6 +9,7 @@ compilation, and writes the catalog plus a PDF reading page to public/.
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import platform
 import re
@@ -18,6 +19,7 @@ import sys
 import tarfile
 import urllib.request
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
@@ -317,6 +319,7 @@ def write_note_page(note: dict) -> None:
       <nav class="tools">
         <a href="{up}index.html">目录</a>
         <a href="{pdf}">PDF</a>
+        <a href="{up}write/?slug={quote(slug, safe='')}">编辑</a>
       </nav>
     </header>
     <object class="pdf" data="{pdf}" type="application/pdf" aria-label="{title}">
@@ -366,6 +369,7 @@ def write_index(notes: list[dict]) -> None:
     <header class="bar">
       <a class="brand" href="index.html">Zhongjie Yang</a>
       <span class="brand-sub">笔记</span>
+      <a class="write-entry" href="write/">写笔记</a>
     </header>
     <main>
       <section class="intro">
@@ -389,6 +393,50 @@ def install_assets() -> None:
     target = PUBLIC / "assets"
     target.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / "web" / "site.css", target / "site.css")
+
+
+def install_editor() -> None:
+    source = ROOT / "web" / "write"
+    if not source.is_dir():
+        raise SystemExit("web/write is missing")
+    target = PUBLIC / "write"
+    if target.exists():
+        shutil.rmtree(target)
+    target.mkdir(parents=True)
+    allowed = {".html", ".css", ".js"}
+    copied = False
+    for path in sorted(source.iterdir()):
+        if not path.is_file() or path.suffix.lower() not in allowed:
+            continue
+        if path.name.startswith("_") or ".test." in path.name:
+            continue
+        text = path.read_text(encoding="utf-8")
+        if "@font-face" in text or "../fonts/" in text:
+            raise SystemExit(f"{path.relative_to(ROOT)} must not ship webfonts")
+        shutil.copy2(path, target / path.name)
+        copied = True
+    if not copied or not (target / "index.html").is_file():
+        raise SystemExit("editor page was not copied")
+
+
+def write_catalog(notes: list[dict]) -> None:
+    payload = {
+        "notes": [
+            {
+                "slug": note["slug"],
+                "title": note["title"],
+                "date": note["date"],
+                "summary": note["summary"],
+                "tags": note["tags"],
+                "example": note["example"],
+            }
+            for note in notes
+        ]
+    }
+    (PUBLIC / "notes.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
 
 def compile_embed_check(typst: Path) -> None:
@@ -430,11 +478,25 @@ def main() -> None:
         print(f"built {note['slug']}")
     compile_embed_check(typst)
     install_assets()
+    install_editor()
     write_index(notes)
+    write_catalog(notes)
     index = PUBLIC / "index.html"
     sample = PUBLIC / "pdf" / "example-first-order-lag.pdf"
     if not index.exists() or not sample.exists():
         raise SystemExit("site index or sample PDF missing")
+    index_html = index.read_text(encoding="utf-8")
+    if "写笔记" not in index_html or 'href="write/"' not in index_html:
+        raise SystemExit("catalog is missing the editor link")
+    catalog = json.loads((PUBLIC / "notes.json").read_text(encoding="utf-8"))
+    if not catalog.get("notes"):
+        raise SystemExit("notes.json is empty")
+    for item in catalog["notes"]:
+        if "body" in item or item.get("slug") == "journal-2024":
+            raise SystemExit("notes.json has unexpected content")
+    editor = (PUBLIC / "write" / "index.html").read_text(encoding="utf-8")
+    if "用 GitHub 授权" not in editor or "gh-manifest" not in editor:
+        raise SystemExit("editor page is missing publish controls")
     css = (PUBLIC / "assets" / "site.css").read_text(encoding="utf-8")
     if (PUBLIC / "fonts").exists() or "@font-face" in css or "../fonts/" in css:
         raise SystemExit("published site must not ship webfonts")

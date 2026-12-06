@@ -9,6 +9,7 @@ The owner does not write Typst and does not run commands. An assistant edits the
 - `template/figures.typ` — CeTZ schematic (`rc-lowpass`) and a circuiteria block (`first-order-block`).
 - `assets/` — external SVG and PNG next to the notes. Reference them as `#image("/assets/file.svg")`.
 - `web/site.css` — chrome for the generated site. The note itself is the PDF, shown by the browser. Chrome uses a system Chinese font stack. Do not copy the Noto files into `public/` or load them with `@font-face`.
+- `web/write/` — the in-browser editor. `make` copies its html, css, and js to `public/write/`. Do not put fonts or note bodies in that folder.
 - `public/` — build output. Do not edit it. It is gitignored.
 - `fonts/` and `.tools/` — downloaded by the build. Gitignored. Notofonts files are SIL OFL.
 - `tests/embed.typ` — not a note. The build compiles it to `public/pdf/embed-check.pdf` to prove `image()` of SVG and PNG.
@@ -33,7 +34,9 @@ make
 
 Outputs:
 
-- `public/index.html` — note list
+- `public/index.html` — note list, with a link to the editor
+- `public/notes.json` — titles, dates, tags, and slugs for the editor. No note bodies.
+- `public/write/index.html` — the editor
 - `public/notes/<slug>/index.html` — reading page: catalog link, title, and the PDF in the browser viewer
 - `public/pdf/<slug>.pdf` — the note
 - `public/pdf/embed-check.pdf` — SVG/PNG embed check
@@ -49,6 +52,10 @@ Fonts are applied with `--ignore-system-fonts`, so a missing CJK font fails the 
 3. Open `public/index.html` in a browser, then the note. The page should show the PDF, with a link back to the catalog. There should be no SVG sheets and no `text.html`.
 4. Open `public/pdf/embed-check.pdf` when a note gained an external image, and confirm the SVG and the PNG both appear.
 5. Do not commit `public/`, `fonts/`, or `.tools/`.
+
+## Editor
+
+The owner writes at `write/` on the published site (a header link, 写笔记). Preview runs Typst in the browser and may load CJK fonts from a CDN; those files are not part of `public/`. Publish creates a private GitHub App in the owner's browser and commits `notes/<slug>.typ` to `main` only. Do not add a write path that works without that authorization. Do not push `uy`.
 
 ## Publishing
 

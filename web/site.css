@@ -71,6 +71,17 @@ a { color: inherit; }
 .tools a { color: var(--accent); text-decoration: none; }
 .tools a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 
+.write-entry {
+  margin-left: auto;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.write-entry:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
 .intro {
   padding: 2.6rem 0 1.8rem;
 }
