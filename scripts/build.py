@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Compile every note to PDF, a typeset HTML page, and a text HTML page.
+"""Compile every note to PDF and write a small static site around it.
 
 The script is the only build entrypoint. It installs the pinned Typst
-binary when 0.15.1 is not already on PATH, downloads the CJK fonts, and
-writes the static site to public/.
+binary when 0.15.1 is not already on PATH, downloads the CJK fonts for
+compilation, and writes the catalog plus a PDF reading page to public/.
 """
 
 from __future__ import annotations
@@ -266,127 +266,67 @@ def esc(value: str) -> str:
     )
 
 
-def compile_note(typst: Path, note: dict) -> list[Path]:
+def compile_note(typst: Path, note: dict) -> None:
     slug = note["slug"]
     source = NOTES / f"{slug}.typ"
     pdf_path = PUBLIC / "pdf" / f"{slug}.pdf"
-    page_dir = PUBLIC / "notes" / slug
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
-    page_dir.mkdir(parents=True, exist_ok=True)
-    common = [
-        "--root",
-        str(ROOT),
-        "--font-path",
-        str(FONTS),
-        "--ignore-system-fonts",
-    ]
-    run(typst, ["compile", *common, str(source), str(pdf_path)])
-    run(
-        typst,
-        ["compile", *common, "--format", "svg", str(source), str(page_dir / "page-{p}.svg")],
-    )
-    pages = sorted(page_dir.glob("page-*.svg"))
-    if not pages:
-        single = list(page_dir.glob("*.svg"))
-        if len(single) == 1:
-            target = page_dir / "page-1.svg"
-            single[0].rename(target)
-            pages = [target]
-    if not pages:
-        raise SystemExit(f"no SVG pages for {slug}")
-    for page in pages:
-        if page.stat().st_size < 2000:
-            raise SystemExit(f"SVG looks empty: {page}")
-    html_path = page_dir / "text.html"
     run(
         typst,
         [
             "compile",
-            *common,
-            "--features",
-            "html",
-            "--format",
-            "html",
-            "--pretty",
+            "--root",
+            str(ROOT),
+            "--font-path",
+            str(FONTS),
+            "--ignore-system-fonts",
             str(source),
-            str(html_path),
+            str(pdf_path),
         ],
     )
-    return pages
+    if pdf_path.stat().st_size < 2000:
+        raise SystemExit(f"PDF looks empty: {pdf_path}")
 
 
 def prefix(slug: str) -> str:
     return "../" * (slug.count("/") + 2)
 
 
-def write_note_page(note: dict, pages: list[Path]) -> None:
+def write_note_page(note: dict) -> None:
     slug = note["slug"]
     up = prefix(slug)
-    sheets = "\n".join(
-        f'        <img class="sheet" alt="{esc(note["title"])}，第 {index} 页" src="{page.name}">'
-        for index, page in enumerate(pages, start=1)
-    )
-    title = esc(note["title"])
+    title = esc(str(note["title"]))
+    pdf = f"{up}pdf/{esc(slug)}.pdf"
+    page_dir = PUBLIC / "notes" / slug
+    page_dir.mkdir(parents=True, exist_ok=True)
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ef">
   <title>{title} · Zhongjie Yang</title>
   <link rel="stylesheet" href="{up}assets/site.css">
 </head>
-<body>
-  <div class="wrap wide">
+<body class="reading">
+  <div class="wrap read">
     <header class="bar">
       <a class="brand" href="{up}index.html">Zhongjie Yang</a>
       <span class="brand-sub">笔记</span>
-      <span class="current">{title}</span>
       <nav class="tools">
         <a href="{up}index.html">目录</a>
-        <a href="{up}pdf/{slug}.pdf">PDF</a>
-        <a href="text.html">文本版</a>
+        <a href="{pdf}">PDF</a>
       </nav>
     </header>
-    <main class="reader">
-      <div class="sheets">
-{sheets}
-      </div>
-    </main>
+    <p class="current">{title}</p>
+    <object class="pdf" data="{pdf}" type="application/pdf" aria-label="{title}">
+      <p class="pdf-fallback"><a href="{pdf}">打开 PDF</a></p>
+    </object>
   </div>
 </body>
 </html>
 """
-    (PUBLIC / "notes" / slug / "index.html").write_text(html, encoding="utf-8")
-
-
-def rewrite_text_page(note: dict) -> None:
-    slug = note["slug"]
-    path = PUBLIC / "notes" / slug / "text.html"
-    html = path.read_text(encoding="utf-8")
-    up = prefix(slug)
-    if "一" not in html and "阶" not in html:
-        raise SystemExit(f"{slug}: text export is missing Chinese")
-    if "<svg" not in html.lower():
-        raise SystemExit(f"{slug}: HTML export dropped the diagrams (no svg)")
-    if "<math" not in html:
-        raise SystemExit(f"{slug}: HTML export is missing MathML")
-    nav = (
-        '<nav class="text-nav">'
-        f'<a href="{up}index.html">目录</a>'
-        f'<a href="index.html">排版页</a>'
-        f'<a href="{up}pdf/{slug}.pdf">PDF</a>'
-        "</nav>"
-    )
-    html = html.replace("<body>", '<body class="text-note">' + nav, 1)
-    html = html.replace(
-        "</head>",
-        f'<link rel="stylesheet" href="{up}assets/site.css"></head>',
-        1,
-    )
-    # Typst HTML keeps absolute project paths. Point them at the published assets.
-    html = html.replace('src="/assets/', f'src="{up}assets/')
-    html = html.replace("src='/assets/", f"src='{up}assets/")
-    path.write_text(html, encoding="utf-8")
+    (page_dir / "index.html").write_text(html, encoding="utf-8")
 
 
 def write_index(notes: list[dict]) -> None:
@@ -416,6 +356,7 @@ def write_index(notes: list[dict]) -> None:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ef">
   <title>笔记 · Zhongjie Yang</title>
   <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -426,12 +367,12 @@ def write_index(notes: list[dict]) -> None:
       <span class="brand-sub">笔记</span>
     </header>
     <main>
-      <p class="lede">个人知识库。源文件是 Typst，这一页是生成的目录。</p>
+      <p class="lede">一些笔记，按时间列在这里。</p>
       <ol class="catalog">
 {os.linesep.join(items)}
       </ol>
     </main>
-    <footer class="colophon">Typst 排版 · 静态页面</footer>
+    <footer class="colophon">供自己翻阅</footer>
   </div>
 </body>
 </html>
@@ -441,15 +382,8 @@ def write_index(notes: list[dict]) -> None:
 
 def install_assets() -> None:
     target = PUBLIC / "assets"
-    if target.exists():
-        shutil.rmtree(target)
-    shutil.copytree(ROOT / "assets", target)
-    web = PUBLIC / "assets"
-    shutil.copy2(ROOT / "web" / "site.css", web / "site.css")
-    font_dir = PUBLIC / "fonts"
-    font_dir.mkdir(parents=True, exist_ok=True)
-    for spec in FONTS_SPEC:
-        shutil.copy2(FONTS / spec["file"], font_dir / spec["file"])
+    target.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ROOT / "web" / "site.css", target / "site.css")
 
 
 def compile_embed_check(typst: Path) -> None:
@@ -486,10 +420,9 @@ def main() -> None:
     if not notes:
         raise SystemExit("no notes found")
     for note in notes:
-        pages = compile_note(typst, note)
-        write_note_page(note, pages)
-        rewrite_text_page(note)
-        print(f"built {note['slug']} ({len(pages)} page{'s' if len(pages) != 1 else ''})")
+        compile_note(typst, note)
+        write_note_page(note)
+        print(f"built {note['slug']}")
     compile_embed_check(typst)
     install_assets()
     write_index(notes)
@@ -497,6 +430,19 @@ def main() -> None:
     sample = PUBLIC / "pdf" / "example-first-order-lag.pdf"
     if not index.exists() or not sample.exists():
         raise SystemExit("site index or sample PDF missing")
+    css = (PUBLIC / "assets" / "site.css").read_text(encoding="utf-8")
+    if (PUBLIC / "fonts").exists() or "@font-face" in css or "../fonts/" in css:
+        raise SystemExit("published site must not ship webfonts")
+    if list((PUBLIC / "notes").rglob("text.html")) or list((PUBLIC / "notes").rglob("*.svg")):
+        raise SystemExit("published notes must not include text.html or SVG pages")
+    for path in [index, *(PUBLIC / "notes").rglob("index.html")]:
+        text = path.read_text(encoding="utf-8")
+        if "文本版" in text or "text.html" in text:
+            raise SystemExit(f"{path.relative_to(ROOT)} still links the text page")
+    for path in (PUBLIC / "notes").rglob("index.html"):
+        text = path.read_text(encoding="utf-8")
+        if "<object" not in text or ".pdf" not in text:
+            raise SystemExit(f"{path.relative_to(ROOT)} does not present the PDF")
     print(f"index {index.relative_to(ROOT)}")
     print(f"pdf   {sample.relative_to(ROOT)}")
 
