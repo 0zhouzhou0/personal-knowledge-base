@@ -1,0 +1,18 @@
+Rebuild
+
+This archive is source only. It does not include the Typst binary, the
+Typst package cache, or the Noto font files. `make` downloads those.
+
+On a cold Linux x86_64 machine with Python 3 and network access:
+
+    unzip knowledge-base-source.zip
+    cd knowledge-base
+    make
+
+`make` installs Typst 0.15.1 when that version is not already on PATH,
+downloads Noto Serif SC and Noto Sans SC, compiles the notes, and writes:
+
+    public/index.html
+    public/pdf/example-first-order-lag.pdf
+
+No typst.app account, server, or secrets are required.

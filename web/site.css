@@ -1,0 +1,260 @@
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("../fonts/NotoSerifSC-VF.ttf") format("truetype");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("../fonts/NotoSansSC-VF.ttf") format("truetype");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #1c1916;
+  --quiet: #6e675f;
+  --rule: #d5cdc2;
+  --mark: #8c3a32;
+  --paper: #f4f0e8;
+  --desk: #e4ddd2;
+  --sheet: #fffdf9;
+  --serif: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "PMingLiU", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--desk);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 420;
+  background:
+    radial-gradient(1200px 500px at 50% -10%, rgba(255, 252, 246, 0.7), transparent 60%),
+    var(--desk);
+}
+
+a { color: inherit; }
+
+.wrap {
+  width: min(42rem, calc(100% - 2.4rem));
+  margin: 0 auto;
+  padding: 1.6rem 0 4.5rem;
+}
+
+.wrap.wide {
+  width: min(56rem, calc(100% - 1.6rem));
+}
+
+.bar {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 560;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.brand-sub {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--quiet);
+}
+
+.tools {
+  margin-left: auto;
+  display: flex;
+  gap: 1rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.tools a { color: var(--mark); text-decoration: none; }
+.tools a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.lede {
+  margin: 1.7rem 0 1.4rem;
+  color: var(--quiet);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  text-indent: 0;
+}
+
+.catalog {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.catalog li + li { border-top: 1px solid var(--rule); }
+
+.catalog a {
+  display: block;
+  padding: 1.15rem 0.1rem 1.2rem;
+  text-decoration: none;
+}
+
+.catalog a:hover .name { color: var(--mark); }
+
+.kicker {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--quiet);
+}
+
+.tag {
+  color: var(--mark);
+  margin-right: 0.45rem;
+}
+
+.name {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 1.45rem;
+  font-weight: 560;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+
+.sum {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--quiet);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.colophon {
+  margin-top: 2.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--rule);
+  color: var(--quiet);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+.reader { padding-top: 1.25rem; }
+
+.sheets {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.sheet {
+  display: block;
+  width: min(820px, 100%);
+  height: auto;
+  background: var(--sheet);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 16px 40px rgba(48, 36, 22, 0.14);
+}
+
+.current {
+  margin-left: auto;
+  color: var(--quiet);
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 46vw;
+}
+
+body.text-note {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.2rem 1.3rem 5rem;
+  background: var(--paper);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+body.text-note .text-nav {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  margin: 0 0 1.6rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+body.text-note .text-nav a { color: var(--mark); text-decoration: none; }
+
+body.text-note h1,
+body.text-note h2,
+body.text-note h3 {
+  font-weight: 620;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  margin: 1.6rem 0 0.6rem;
+}
+
+body.text-note p { margin: 0.35rem 0; text-indent: 2em; }
+
+body.text-note figure {
+  margin: 1.3rem auto;
+  text-indent: 0;
+  text-align: center;
+}
+
+body.text-note figcaption,
+body.text-note .caption {
+  text-indent: 0;
+  color: var(--quiet);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin-top: 0.4rem;
+}
+
+body.text-note math,
+body.text-note math * {
+  line-height: normal;
+  text-indent: 0;
+}
+body.text-note math[display="block"] {
+  margin: 0.9rem auto;
+  overflow-x: auto;
+}
+
+body.text-note svg,
+body.text-note img {
+  max-width: 100%;
+  height: auto;
+}
+
+body.text-note ul,
+body.text-note ol { text-indent: 0; padding-left: 1.3rem; }
+
+@media (max-width: 720px) {
+  .wrap { width: min(100% - 1.4rem, 42rem); }
+  .name { font-size: 1.25rem; }
+  .bar { flex-wrap: wrap; }
+  .current { max-width: 100%; margin-left: 0; }
+  .sheet { box-shadow: 0 8px 24px rgba(48, 36, 22, 0.12); }
+}

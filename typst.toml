@@ -1,0 +1,8 @@
+[package]
+name = "knowledge-base"
+version = "0.1.0"
+compiler = "0.15.1"
+entrypoint = "template/note.typ"
+authors = ["Zhongjie Yang"]
+license = "MIT"
+description = "Personal Typst notes for Zhongjie Yang."
