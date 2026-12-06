@@ -366,9 +366,13 @@ def rewrite_text_page(note: dict) -> None:
     up = prefix(slug)
     if "一" not in html and "阶" not in html:
         raise SystemExit(f"{slug}: text export is missing Chinese")
-    if "<svg" not in html.lower():
+    # A note may be prose only. The yaw note omits a missing photo, and the
+    # excerpt notes have no drawings. Require an SVG only when the source
+    # draws or embeds one, and MathML only when it contains math.
+    source = (NOTES / f"{slug}.typ").read_text(encoding="utf-8")
+    if re.search(r"\b(?:diagram|image)\s*\(", source) and "<svg" not in html.lower():
         raise SystemExit(f"{slug}: HTML export dropped the diagrams (no svg)")
-    if "<math" not in html:
+    if "$" in source and "<math" not in html:
         raise SystemExit(f"{slug}: HTML export is missing MathML")
     nav = (
         '<nav class="text-nav">'

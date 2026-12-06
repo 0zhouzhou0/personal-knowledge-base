@@ -53,7 +53,7 @@ Fonts are applied with `--ignore-system-fonts`, so a missing CJK font fails the 
 
 The site is a static `public/` directory with relative links, so either host works without rewriting pages.
 
-- GitHub Pages: the workflow is `.github/workflows/pages.yml`. It runs `make` and deploys `public/`. Pushes to `main`, `master`, and `uy` start it. `main` stays the default branch. The `github-pages` environment currently allows a deploy only from `uy`, so after updating `main`, push that same commit to `uy` until the environment allows `main`.
+- GitHub Pages: the workflow is `.github/workflows/pages.yml`. It runs `make` and deploys `public/`. Pushes to `main`, `master`, and `uy` start it. `main` stays the default branch. The `github-pages` environment allows a deploy only from `main`. Push the notes to `main` and do not update `uy` for a deploy.
 - Vercel: import the repository. `vercel.json` sets the build command to `make` and the output directory to `public`.
 
 HTML export is experimental (Typst warns on every text page). The reading view is the SVG sheet, which matches the PDF. Text inside those sheets is outlined, so it is not selectable; `text.html` is the selectable copy. Browser MathML does not match New Computer Modern exactly.

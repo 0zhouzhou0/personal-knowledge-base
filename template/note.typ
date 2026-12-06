@@ -85,6 +85,16 @@
     set par(first-line-indent: 0pt)
     it
   }
+  // HTML export discards `align` together with whatever it centers, so a
+  // verse would vanish from the selectable page. Keep the lines there.
+  // PDF and SVG still receive the original centered element.
+  show align: it => context {
+    if target() == "html" {
+      it.body
+    } else {
+      it
+    }
+  }
   set page(
     paper: "a4",
     margin: (top: 2.15cm, bottom: 1.85cm, x: 2.3cm),
