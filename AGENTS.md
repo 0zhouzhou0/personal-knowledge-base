@@ -54,5 +54,5 @@ Fonts are applied with `--ignore-system-fonts`, so a missing CJK font fails the 
 
 The site is a static `public/` directory with relative links, so either host works without rewriting pages.
 
-- GitHub Pages: the workflow is `.github/workflows/pages.yml`. It runs `make` and deploys `public/`. Pushes to `main`, `master`, and `uy` start the workflow. The `github-pages` environment allows a deploy only from `main`. Do not push to `main` until the owner asks to publish.
+- GitHub Pages: the workflow is `.github/workflows/pages.yml`. It runs `make` and deploys `public/`. Pushes to `main`, `master`, and `uy` start the workflow. The `github-pages` environment allows a deploy only from `main`. Publish by pushing `main`. Do not push `uy`.
 - Vercel: import the repository. `vercel.json` sets the build command to `make` and the output directory to `public`.

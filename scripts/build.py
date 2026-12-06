@@ -304,21 +304,21 @@ def write_note_page(note: dict) -> None:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4ef">
+  <meta name="theme-color" content="#f6f9f7">
   <title>{title} · Zhongjie Yang</title>
   <link rel="stylesheet" href="{up}assets/site.css">
 </head>
 <body class="reading">
-  <div class="wrap read">
+  <div class="wrap wide read">
     <header class="bar">
       <a class="brand" href="{up}index.html">Zhongjie Yang</a>
       <span class="brand-sub">笔记</span>
+      <span class="current">{title}</span>
       <nav class="tools">
         <a href="{up}index.html">目录</a>
         <a href="{pdf}">PDF</a>
       </nav>
     </header>
-    <p class="current">{title}</p>
     <object class="pdf" data="{pdf}" type="application/pdf" aria-label="{title}">
       <p class="pdf-fallback"><a href="{pdf}">打开 PDF</a></p>
     </object>
@@ -348,6 +348,7 @@ def write_index(notes: list[dict]) -> None:
             f'            <span class="kicker">{" ".join(bits)}</span>\n'
             f'            <span class="name">{esc(note["title"])}</span>\n'
             f'            <span class="sum">{esc(note["summary"])}</span>\n'
+            '            <span class="arrow" aria-hidden="true">↗</span>\n'
             "          </a>\n"
             "        </li>"
         )
@@ -356,7 +357,7 @@ def write_index(notes: list[dict]) -> None:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4ef">
+  <meta name="theme-color" content="#f6f9f7">
   <title>笔记 · Zhongjie Yang</title>
   <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -367,12 +368,16 @@ def write_index(notes: list[dict]) -> None:
       <span class="brand-sub">笔记</span>
     </header>
     <main>
-      <p class="lede">一些笔记，按时间列在这里。</p>
+      <section class="intro">
+        <p class="eyebrow">Notes / 知识库</p>
+        <h1>把读过的，留成能回看的。</h1>
+        <p class="lede">个人知识库。源文件是 Typst，这一页是生成的目录。</p>
+      </section>
       <ol class="catalog">
 {os.linesep.join(items)}
       </ol>
     </main>
-    <footer class="colophon">供自己翻阅</footer>
+    <footer class="colophon">Typst 排版 · 静态页面</footer>
   </div>
 </body>
 </html>
