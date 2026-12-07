@@ -23,8 +23,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Install Typst, download fonts, compile the site
+      - name: Build the PDF catalog
         run: make
 
       - name: Upload Pages artifact

@@ -71,17 +71,6 @@ a { color: inherit; }
 .tools a { color: var(--accent); text-decoration: none; }
 .tools a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 
-.write-entry {
-  margin-left: auto;
-  color: var(--accent);
-  font-family: var(--sans);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-}
-
-.write-entry:hover { text-decoration: underline; text-underline-offset: 0.25em; }
-
 .intro {
   padding: 2.6rem 0 1.8rem;
 }
@@ -198,56 +187,10 @@ a { color: inherit; }
   text-align: center;
 }
 
-.current {
-  margin-left: auto;
-  color: var(--quiet);
-  font-size: 0.9rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 38vw;
-}
-
-body.reading {
-  height: 100vh;
-  overflow: hidden;
-}
-
-.wrap.read {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 0.85rem;
-}
-
-.pdf {
-  display: block;
-  flex: 1 1 auto;
-  width: 100%;
-  height: 1px;
-  min-height: 0;
-  margin-top: 1rem;
-  border: 0;
-  border-radius: 8px;
-  background: var(--surface);
-  box-shadow:
-    0 1px 2px rgba(31, 63, 55, 0.06),
-    0 14px 34px rgba(31, 63, 55, 0.09);
-}
-
-.pdf-fallback {
-  margin: 1.4rem;
-  color: var(--quiet);
-  line-height: 1.7;
-}
-
-.pdf-fallback a { color: var(--accent); }
-
 @media (max-width: 720px) {
   .wrap { width: min(100% - 1.4rem, 48rem); }
   .intro { padding: 2rem 0 1.4rem; }
   .name { font-size: 1.2rem; }
   .catalog a { padding: 1rem 2.4rem 1.05rem 1.1rem; }
   .bar { flex-wrap: wrap; }
-  .current { max-width: 100%; margin-left: 0; }
 }

@@ -1,9 +1,9 @@
 # 笔记
 
-Zhongjie Yang 的个人知识库。笔记源文件是 Typst（`.typ`），网站和 PDF 由构建生成。
+Zhongjie Yang 的个人知识库。PDF 放在 `pdf/`，网站是这些文件的目录。
 
 ```sh
 make
 ```
 
-站点在 `public/`，样例 PDF 在 `public/pdf/`。
+目录在 `public/index.html`，文件在 `public/pdf/`。
