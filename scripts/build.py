@@ -86,7 +86,6 @@ def write_index(items: list[dict]) -> None:
             f'          <a href="{href_for(item["rel"])}">\n'
             f'            <span class="kicker">{esc(item["date"])}</span>\n'
             f'            <span class="name">{esc(item["name"])}</span>\n'
-            '            <span class="arrow" aria-hidden="true">↗</span>\n'
             "          </a>\n"
             "        </li>"
         )
@@ -154,7 +153,7 @@ def main() -> None:
     if (PUBLIC / "write").exists() or (PUBLIC / "notes").exists():
         raise SystemExit("published site must only be the catalog and the PDFs")
     text = index.read_text(encoding="utf-8")
-    if "写笔记" in text or "text.html" in text or ".svg" in text:
+    if "写笔记" in text or "text.html" in text or ".svg" in text or "↗" in text:
         raise SystemExit("catalog still points at the editor or a reader page")
     for item in items:
         linked = href_for(item["rel"])

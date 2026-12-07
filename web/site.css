@@ -109,9 +109,8 @@ a { color: inherit; }
 }
 
 .catalog a {
-  position: relative;
   display: block;
-  padding: 1.2rem 3rem 1.25rem 1.4rem;
+  padding: 1.2rem 1.4rem 1.25rem;
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 14px;
@@ -127,17 +126,6 @@ a { color: inherit; }
 }
 
 .catalog a:hover .name { color: var(--accent); }
-
-.arrow {
-  position: absolute;
-  top: 50%;
-  right: 1.3rem;
-  transform: translateY(-50%);
-  color: var(--accent);
-  font-family: var(--sans);
-  font-size: 1.05rem;
-  opacity: 0.55;
-}
 
 .kicker {
   display: flex;
@@ -191,6 +179,6 @@ a { color: inherit; }
   .wrap { width: min(100% - 1.4rem, 48rem); }
   .intro { padding: 2rem 0 1.4rem; }
   .name { font-size: 1.2rem; }
-  .catalog a { padding: 1rem 2.4rem 1.05rem 1.1rem; }
+  .catalog a { padding: 1rem 1.1rem 1.05rem; }
   .bar { flex-wrap: wrap; }
 }
