@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>专题 01：极限、连续与间断点（系统精学 + 注电应试指南）</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#1e3a5f',
+              light: '#2c5282',
+              dark: '#152a45',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+    }
+
+    /* KaTeX 块级公式移动端防溢出 */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.4rem 0;
+      margin: 0.45rem 0;
+    }
+
+    /* 遮罩自测模式：高斯模糊关键结论与公式，悬停或点击揭晓 */
+    body.review-mode .mask-key {
+      filter: blur(6px);
+      background-color: rgba(30, 58, 95, 0.12);
+      border-radius: 4px;
+      padding: 0 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: filter 0.15s ease, background-color 0.15s ease;
+    }
+    body.review-mode .mask-key:hover,
+    body.review-mode .mask-key.revealed {
+      filter: none;
+      background-color: transparent;
+      user-select: auto;
+    }
+
+    /* 考前速背模式：折叠长段原理直觉与板书例题，保留公式与坑点 */
+    body.sprint-mode .intuition-card,
+    body.sprint-mode .example-card {
+      display: none !important;
+    }
+
+    /* 表格样式 */
+    .exam-table th {
+      font-weight: 600;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .exam-table td, .exam-table th {
+      padding: 0.7rem 0.85rem;
+      vertical-align: top;
+    }
+
+    /* 打印 / 导出 PDF 优化 */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.5pt;
+      }
+      header,
+      aside,
+      #mobile-backdrop,
+      #progress-bar-wrap,
+      .no-print {
+        display: none !important;
+      }
+      main {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      /* 打印时强制展开所有原理、例题、折叠急救小抄与解析 */
+      body.sprint-mode .intuition-card,
+      body.sprint-mode .example-card {
+        display: block !important;
+      }
+      body.review-mode .mask-key {
+        filter: none !important;
+        background: transparent !important;
+      }
+      .quiz-explain,
+      #deriv-cheat-body {
+        display: block !important;
+      }
+      .quiz-card {
+        display: block !important;
+      }
+      section, .avoid-break, .quiz-card {
+        break-inside: avoid;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-[#0f172a] dark:bg-slate-950 dark:text-slate-100 antialiased">
+
+  <!-- ================= 顶部粘性工具栏 + 细长阅读进度条 ================= -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto h-14 px-3 sm:px-6 flex items-center justify-between gap-2">
+      <!-- 左侧：移动端目录按钮 + 标题 -->
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="mobile-toc-btn" type="button" aria-label="打开目录"
+          class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+        </button>
+        <span class="px-2 py-0.5 rounded bg-[#1e3a5f] text-white text-xs font-bold shrink-0">注电·公基</span>
+        <h1 class="font-bold text-xs sm:text-sm md:text-base text-slate-900 dark:text-white truncate">
+          专题 01：极限、连续与间断点（系统精学 + 应试指南）
+        </h1>
+      </div>
+
+      <!-- 右侧：精学/速背切换 + 遮罩自测 + 打印 + 深色模式 -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="sprint-mode-btn" type="button" title="切换完整精学模式与考前速背模式"
+          class="px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-200 hover:bg-indigo-100 dark:hover:bg-indigo-900 transition">
+          完整精学模式
+        </button>
+
+        <button id="review-mode-btn" type="button" title="遮罩关键公式与结论方便默背"
+          class="px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          遮罩自测：关
+        </button>
+
+        <button id="print-btn" type="button"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#1e3a5f] hover:bg-[#152a45] text-white transition hidden md:inline-flex items-center gap-1">
+          <span>打印 / PDF</span>
+        </button>
+
+        <button id="theme-toggle" type="button" aria-label="切换深色模式"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" />
+            <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- 顶部细长阅读进度条 -->
+    <div id="progress-bar-wrap" class="w-full h-0.5 bg-slate-200 dark:bg-slate-800">
+      <div id="reading-progress" class="h-full bg-[#1e3a5f] dark:bg-blue-400 transition-all duration-100" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <!-- 移动端遮罩 -->
+  <div id="mobile-backdrop" class="fixed inset-0 z-30 bg-slate-900/40 hidden lg:hidden"></div>
+
+  <!-- ================= 主体双栏布局 ================= -->
+  <div class="max-w-7xl mx-auto pt-14 flex">
+
+    <!-- 左侧固定目录 -->
+    <aside id="sidebar-toc"
+      class="fixed lg:sticky top-14 left-0 z-30 h-[calc(100vh-3.5rem)] w-64 shrink-0 bg-white dark:bg-slate-900 lg:bg-transparent lg:dark:bg-transparent border-r border-slate-200 dark:border-slate-800 lg:border-r-0 p-4 overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-150">
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-2 mb-2">专题 01 目录</div>
+      <nav class="space-y-0.5 text-xs sm:text-[13px]" id="toc-nav">
+        <a href="#sec-0" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">导学：考情速览与路线图</a>
+        <a href="#sec-1" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第 1 章：极限本质与无穷小</a>
+        <a href="#sec-2" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800 font-medium">第 2 章：两个重要极限 ★</a>
+        <a href="#sec-3" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第 3 章：求极限四大核心武器</a>
+        <a href="#sec-4" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第 4 章：连续、间断点与渐近线</a>
+        <a href="#sec-5" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第 5 章：计算器 CALC 验算外挂</a>
+        <a href="#sec-6" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第 6 章：8道真题级单选精练</a>
+        <a href="#sec-7" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第 7 章：个人复盘随手记</a>
+      </nav>
+
+      <!-- 语义色图例 -->
+      <div class="mt-5 p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11.5px] space-y-1.5 text-slate-600 dark:text-slate-400">
+        <div class="font-bold text-slate-800 dark:text-slate-200 mb-1">阅读色块图例</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600 shrink-0"></span>核心公式与定理</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-purple-600 shrink-0"></span>本质直觉与通俗原理</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-teal-600 shrink-0"></span>不跳步板书示范例题</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-red-600 shrink-0"></span>高频失分雷区</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600 shrink-0"></span>考场秒杀与计算器外挂</div>
+      </div>
+    </aside>
+
+    <!-- 右侧主内容区 -->
+    <main class="flex-1 min-w-0 max-w-[940px] px-4 sm:px-8 py-6 sm:py-8 space-y-12">
+
+      <!-- ================================================================= -->
+      <!-- 一、导学与考情速览 -->
+      <!-- ================================================================= -->
+      <section id="sec-0" class="scroll-mt-20 space-y-5">
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="px-2.5 py-0.5 rounded bg-blue-50 text-[#1e3a5f] dark:bg-blue-950 dark:text-blue-300 text-xs font-bold border border-blue-200 dark:border-blue-800">
+              注册电气工程师 · 公共基础（上午卷）
+            </span>
+            <span class="px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 text-xs font-bold border border-emerald-200 dark:border-emerald-800">
+              稳定占 2~3 题（2~3 分）· 零障碍重学版
+            </span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+            专题 01：极限、连续与间断点（系统精学 + 注电应试指南）
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+              <div class="font-bold text-[#1e3a5f] dark:text-blue-400 mb-1">考情定位</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                上午卷数学共 24 题（24 分），本专题稳占 <strong>2~3 题</strong>，全为单选题，<strong>绝不考 $\varepsilon$-$\delta$ 严谨证明</strong>，重概念判断与计算速度。
+              </p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+              <div class="font-bold text-purple-700 dark:text-purple-400 mb-1">为 6 年未学高数定制</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                所有定理公式全部完整写出，<strong>绝不默认你背过</strong>；洛必达章节附带“基本求导急救小抄”，例题每一步都不跳步。
+              </p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400 mb-1">两阶段用法</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                首轮保持<strong>「完整精学模式」</strong>通读原理与例题；考前冲刺切换<strong>「考前速背模式」</strong>+<strong>「遮罩自测」</strong>极速过公式与坑点。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 知识全景路线图 -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5">
+          <div class="text-xs sm:text-sm font-bold text-[#1e3a5f] dark:text-blue-400 mb-3">本章知识全景路线图</div>
+          <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2 text-xs">
+            <div class="flex-1 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+              <div class="font-bold text-slate-900 dark:text-white">1. 概念与左右极限</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">趋近趋势 · 四类雷区 · 无穷小</div>
+            </div>
+            <div class="text-center text-slate-400 font-bold rotate-90 md:rotate-0">→</div>
+            <div class="flex-1 p-2.5 rounded-lg bg-blue-50 dark:bg-blue-950/50 border border-blue-300 dark:border-blue-800 text-center">
+              <div class="font-bold text-[#1e3a5f] dark:text-blue-300">2. 两大重要极限 ★</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">$\frac{\sin x}{x}\to 1$ 与 $1^\infty \to e$</div>
+            </div>
+            <div class="text-center text-slate-400 font-bold rotate-90 md:rotate-0">→</div>
+            <div class="flex-1 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+              <div class="font-bold text-slate-900 dark:text-white">3. 四大计算武器</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">代数/等价/洛必达/泰勒兜底</div>
+            </div>
+            <div class="text-center text-slate-400 font-bold rotate-90 md:rotate-0">→</div>
+            <div class="flex-1 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+              <div class="font-bold text-slate-900 dark:text-white">4. 连续与间断点</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">分类判定 · 零点 · 渐近线</div>
+            </div>
+            <div class="text-center text-slate-400 font-bold rotate-90 md:rotate-0">→</div>
+            <div class="flex-1 p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-center">
+              <div class="font-bold text-emerald-800 dark:text-emerald-300">5. 计算器验算</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">RAD 弧度制 · CALC 代值</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 二、第 1 章：极限的本质、左右极限与无穷小 -->
+      <!-- ================================================================= -->
+      <section id="sec-1" class="scroll-mt-20 space-y-5">
+        <div class="flex items-center justify-between border-b-2 border-[#1e3a5f] dark:border-blue-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第 1 章：极限的本质、左右极限与无穷小</h3>
+          <span class="text-xs font-bold text-slate-500">从零重建直觉</span>
+        </div>
+
+        <!-- 1.1 本质直觉卡片（紫色） -->
+        <div class="intuition-card avoid-break rounded-xl bg-purple-50/75 dark:bg-purple-950/30 border-l-4 border-purple-600 p-4 sm:p-5 text-xs sm:text-sm space-y-2.5 text-slate-800 dark:text-slate-200 leading-relaxed">
+          <div class="font-bold text-purple-900 dark:text-purple-300">
+            💡【本质直觉】极限到底在算什么？——只看“趋势目标”，不管“原地死活”
+          </div>
+          <p>
+            求 $\lim\limits_{x\to x_0} f(x)$ 时，<strong>千万别关心 $x=x_0$ 这一瞬间到底等于几</strong>！哪怕函数在 $x_0$ 处被挖了个空心洞（无定义），或者被人为改成了别的数，只要当你从左边和右边无限贴近 $x_0$ 时，函数值都稳稳瞄准同一个靶心 $A$，那么极限就存在且等于 $A$。
+          </p>
+          <p>
+            <strong>⚡ 电气工程类比：</strong>就像 RC 充电电路的暂态过程，电容电压 $u_C(t)=U_s(1-e^{-t/\tau})$ 永远在无限逼近电源电压 $U_s$，这个<strong>稳态目标值</strong>就是 $t\to +\infty$ 时的极限；又好比用示波器探针从 $t_0$ 左侧和右侧无限逼近某时刻，极限只看波形逼近时的趋势，完全不管 $t_0$ 那一个点有没有丢帧。
+          </p>
+        </div>
+
+        <!-- 1.2 左右极限充要条件（蓝色公式卡片） -->
+        <div class="print-card rounded-xl bg-blue-50/60 dark:bg-blue-950/30 border-l-4 border-blue-600 p-4 sm:p-5 space-y-2 text-xs sm:text-sm">
+          <div class="font-bold text-[#1e3a5f] dark:text-blue-300">【核心定理】极限存在的充要条件</div>
+          <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800 text-center">
+            $$\lim_{x\to x_0} f(x) = A \iff \lim_{x\to x_0^-} f(x) = \lim_{x\to x_0^+} f(x) = A$$
+          </div>
+          <p class="text-slate-700 dark:text-slate-300">
+            大白话：<strong>左极限存在、右极限存在，且两者相等</strong>，极限才存在；只要有一侧不存在，或左右不相等，极限就不存在。
+          </p>
+        </div>
+
+        <!-- 四类必须拆开算左右极限的函数 -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <div class="px-4 py-3 bg-red-50/80 dark:bg-red-950/40 border-b border-red-200 dark:border-red-900 font-bold text-sm text-red-900 dark:text-red-200">
+            🚨 注电必考：四类必须拆开算左右极限的函数
+          </div>
+          <div class="overflow-x-auto">
+            <table class="exam-table w-full text-xs sm:text-sm border-collapse">
+              <thead class="bg-slate-100/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                <tr>
+                  <th>函数类型</th>
+                  <th>左极限（$x\to x_0^-$）</th>
+                  <th>右极限（$x\to x_0^+$）</th>
+                  <th>原因与典型例子</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td class="font-semibold">① 分段函数分界点</td>
+                  <td>代入 $x < x_0$ 的表达式</td>
+                  <td>代入 $x > x_0$ 的表达式</td>
+                  <td class="text-xs text-slate-600 dark:text-slate-400">左右表达式不同，必须分别求再比较</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">② 绝对值 $|x-a|$</td>
+                  <td class="mask-key">去绝对值加负号：$-(x-a)$</td>
+                  <td class="mask-key">直接去绝对值：$+(x-a)$</td>
+                  <td class="text-xs text-slate-600 dark:text-slate-400">如 $\frac{|x|}{x}$：$0^-$ 时为 $-1$，$0^+$ 时为 $+1$</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">③ 指数型 $e^{\frac{1}{x}}$</td>
+                  <td class="mask-key">$x\to 0^- \Rightarrow \frac{1}{x}\to -\infty \Rightarrow e^{-\infty} = 0$</td>
+                  <td class="mask-key">$x\to 0^+ \Rightarrow \frac{1}{x}\to +\infty \Rightarrow e^{+\infty} = +\infty$</td>
+                  <td class="text-xs text-slate-600 dark:text-slate-400">指数正负无穷天壤之别，间断点必考</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">④ 反三角 $\arctan\frac{1}{x}$</td>
+                  <td class="mask-key">$x\to 0^- \Rightarrow \arctan(-\infty) = -\frac{\pi}{2}$</td>
+                  <td class="mask-key">$x\to 0^+ \Rightarrow \arctan(+\infty) = +\frac{\pi}{2}$</td>
+                  <td class="text-xs text-slate-600 dark:text-slate-400">左右均存在但不相等 $\Rightarrow$ 跳跃间断点</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 1.3 无穷小、无穷大与阶数比较 -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-4 text-xs sm:text-sm">
+          <div class="font-bold text-base text-[#1e3a5f] dark:text-blue-400">1.3 无穷小、无穷大与阶数比较</div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-lg bg-purple-50/60 dark:bg-purple-950/25 border border-purple-200 dark:border-purple-900">
+              <div class="font-bold text-purple-900 dark:text-purple-300 mb-1">通俗概念</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                无穷小<strong>不是“很小的数”</strong>（如 $10^{-100}$ 只是常数），而是<strong>以 $0$ 为极限的变量</strong>（唯一例外：常数 $0$ 本身是无穷小）。非零无穷小与无穷大互为倒数。
+              </p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900">
+              <div class="font-bold text-emerald-800 dark:text-emerald-300 mb-1">核心拿分性质</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                <strong>无穷小 $\times$ 有界函数 = 无穷小（极限为 0）</strong>。<br>
+                如：$\lim\limits_{x\to 0} x \sin\frac{1}{x} = 0$；$\lim\limits_{x\to\infty}\frac{\cos x}{x} = 0$（$\sin, \cos$ 永远被困在 $[-1,1]$ 内）。
+              </p>
+            </div>
+          </div>
+
+          <!-- 阶数比较完整表格 -->
+          <div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-lg">
+            <table class="exam-table w-full text-xs sm:text-sm border-collapse">
+              <thead class="bg-slate-100/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                <tr>
+                  <th>设 $\alpha\to 0,\ \beta\to 0$，看比值 $\lim\dfrac{\beta}{\alpha}$</th>
+                  <th>结论名称</th>
+                  <th>记号与通俗理解</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td class="font-mono font-semibold">$= 0$</td>
+                  <td class="mask-key font-semibold">$\beta$ 是 $\alpha$ 的高阶无穷小</td>
+                  <td>$\beta = o(\alpha)$（分子 $\beta$ 缩向 0 更快）</td>
+                </tr>
+                <tr>
+                  <td class="font-mono font-semibold">$= C \neq 0$</td>
+                  <td class="mask-key font-semibold">$\beta$ 与 $\alpha$ 是同阶无穷小</td>
+                  <td>两者缩向 0 的速度同一量级</td>
+                </tr>
+                <tr class="bg-blue-50/40 dark:bg-blue-950/20">
+                  <td class="font-mono font-semibold">$= 1$</td>
+                  <td class="mask-key font-bold text-[#1e3a5f] dark:text-blue-400">$\beta$ 与 $\alpha$ 是等价无穷小</td>
+                  <td>$\beta \sim \alpha$（同阶的特例，1:1 同步缩水）</td>
+                </tr>
+                <tr>
+                  <td class="font-mono font-semibold">$= \infty$</td>
+                  <td class="mask-key font-semibold">$\beta$ 是 $\alpha$ 的低阶无穷小</td>
+                  <td>分子 $\beta$ 缩得比 $\alpha$ 慢</td>
+                </tr>
+                <tr>
+                  <td class="font-mono font-semibold">$\lim\dfrac{\beta}{\alpha^k} = C \neq 0$</td>
+                  <td class="mask-key font-semibold">$\beta$ 是 $\alpha$ 的 $k$ 阶无穷小</td>
+                  <td>注电常考“是 $x$ 的几阶无穷小”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 示范例题（青灰卡片） -->
+          <div class="example-card rounded-xl bg-teal-50/60 dark:bg-teal-950/25 border-l-4 border-teal-600 p-4 space-y-1.5 text-xs sm:text-sm">
+            <div class="font-bold text-teal-900 dark:text-teal-300">✍️【板书示范】当 $x\to 0$ 时，$1-\cos(2x)$ 是 $x$ 的几阶无穷小？</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+              <strong>解：</strong>利用三角半角公式 $1-\cos(2x) = 2\sin^2 x$。计算比值：
+              $$\lim_{x\to 0}\frac{1-\cos(2x)}{x^2} = \lim_{x\to 0}\frac{2\sin^2 x}{x^2} = 2\left(\lim_{x\to 0}\frac{\sin x}{x}\right)^2 = 2\times 1^2 = 2 \neq 0$$
+              所以 $1-\cos(2x)$ 是 $x$ 的 <strong>$2$ 阶无穷小</strong>（且与 $2x^2$ 等价）。
+            </p>
+          </div>
+        </div>
+
+        <!-- 1.4 极限四则运算与两大存在准则 -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-2.5 text-xs sm:text-sm">
+          <div class="font-bold text-[#1e3a5f] dark:text-blue-400">1.4 极限四则运算法则与两大存在准则（简洁版）</div>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-300 leading-relaxed">
+            <li><strong>四则运算前提：</strong>拆开后<strong>每一项的极限都必须各自存在</strong>（除法还需分母极限 $\neq 0$），才能分别加减乘除。如果拆开出现 $\infty - \infty$ 或 $\frac{0}{0}$，绝对不能拆！</li>
+            <li><strong>夹逼准则（两面夹击）：</strong>若 $g(x) \le f(x) \le h(x)$，且两边极限都等于 $A$，则中间 $\lim f(x) = A$。常用于求 $n$ 项和的极限（放缩分母为最大项和最小项）。</li>
+            <li><strong>单调有界准则：</strong>单调递增且有上界（或单调递减且有下界）的数列必有极限（注电偶尔在概念选择题中出现）。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 三、第 2 章：两个重要极限（独立核心大章，高度突出！） -->
+      <!-- ================================================================= -->
+      <section id="sec-2" class="scroll-mt-20 space-y-6">
+        <div class="flex items-center justify-between border-b-2 border-blue-700 dark:border-blue-400 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-[#1e3a5f] dark:text-blue-300">第 2 章：两个重要极限 ★（核心大章，必须烂熟于心）</h3>
+          <span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">必考基石</span>
+        </div>
+
+        <!-- ========== 大卡片 1：第一重要极限 ========== -->
+        <div class="print-card bg-white dark:bg-slate-900 border-2 border-blue-300 dark:border-blue-800 rounded-2xl overflow-hidden shadow-sm">
+          <div class="bg-[#1e3a5f] text-white px-5 py-3 flex items-center justify-between">
+            <span class="font-bold text-sm sm:text-base">核心一：第一重要极限（三角极限之母）</span>
+            <span class="text-xs bg-white/20 px-2 py-0.5 rounded">$\frac{0}{0}$ 型</span>
+          </div>
+
+          <div class="p-5 space-y-4 text-xs sm:text-sm">
+            <!-- 醒目大号公式框 -->
+            <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-center">
+              <div class="text-lg sm:text-xl font-bold text-[#1e3a5f] dark:text-blue-200">
+                $$\lim_{x\to 0} \frac{\sin x}{x} = 1$$
+              </div>
+              <div class="mt-2 pt-2 border-t border-blue-200/70 dark:border-blue-800 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                <strong>广义推广（口诀“狗公式”）：</strong>只要框内 $\square \to 0$，必有
+                <span class="mask-key font-bold text-[#1e3a5f] dark:text-blue-300">$\displaystyle \lim_{\square\to 0}\frac{\sin \square}{\square} = 1$</span>
+                （衍生：$\lim\limits_{x\to 0}\frac{\tan x}{x}=1$，$\lim\limits_{x\to 0}\frac{\arcsin x}{x}=1$）
+              </div>
+            </div>
+
+            <!-- 本质直觉 + 极简静态 SVG 单位圆图 -->
+            <div class="intuition-card rounded-xl bg-purple-50/75 dark:bg-purple-950/30 border-l-4 border-purple-600 p-4 flex flex-col sm:flex-row items-center gap-4">
+              <div class="flex-1 space-y-1.5 text-slate-800 dark:text-slate-200 leading-relaxed">
+                <div class="font-bold text-purple-900 dark:text-purple-300">💡【本质直觉】为什么 $\frac{\sin x}{x} \to 1$？</div>
+                <p>
+                  在半径为 $1$ 的单位圆中，圆心角 $x$（弧度制）对应的<strong>圆弧长度刚好就是 $x$</strong>，垂直高度刚好就是 <strong>$\sin x$</strong>。当角度 $x$ 缩到极小时，弯曲的圆弧和笔直的垂线几乎完全贴合，所以两者比值稳稳趋近于 $1$。
+                </p>
+              </div>
+              <!-- 极简静态 SVG：单位圆弧长 x 与正弦线 sin x -->
+              <svg viewBox="0 0 180 120" class="w-40 sm:w-44 shrink-0" aria-label="单位圆弧长与正弦线对比图">
+                <line x1="20" y1="100" x2="165" y2="100" stroke="#94a3b8" stroke-width="1.5" />
+                <line x1="25" y1="105" x2="25" y2="15" stroke="#94a3b8" stroke-width="1.5" />
+                <!-- 单位圆弧 (圆心 25,100 半径 110) -->
+                <path d="M 135 100 A 110 110 0 0 0 120 45" fill="none" stroke="#1e3a5f" stroke-width="2.5" />
+                <!-- 半径射线 -->
+                <line x1="25" y1="100" x2="120" y2="45" stroke="#64748b" stroke-width="1.5" />
+                <!-- 正弦线 sin x -->
+                <line x1="120" y1="45" x2="120" y2="100" stroke="#dc2626" stroke-width="2.5" />
+                <!-- 角度弧 -->
+                <path d="M 55 100 A 30 30 0 0 0 51 85" fill="none" stroke="#7c3aed" stroke-width="1.5" />
+                <text x="58" y="94" font-size="11" fill="#7c3aed" font-weight="bold">x</text>
+                <text x="124" y="78" font-size="11" fill="#dc2626" font-weight="bold">sin x</text>
+                <text x="132" y="60" font-size="11" fill="#1e3a5f" font-weight="bold">弧长 x</text>
+                <text x="72" y="114" font-size="10" fill="#64748b">半径 r = 1</text>
+              </svg>
+            </div>
+
+            <!-- 红色避坑警示 -->
+            <div class="rounded-xl bg-red-50 dark:bg-red-950/30 border-l-4 border-red-600 p-3.5 text-red-950 dark:text-red-200">
+              <strong class="text-red-700 dark:text-red-400">🚨 红色避坑警示：</strong>
+              当 $x\to\infty$ 时，$\displaystyle \lim_{x\to\infty}\frac{\sin x}{x} = \mathbf{0}$（无穷小 $\frac{1}{x}$ 乘有界函数 $\sin x$），<strong>千万不要顺手套成 1！</strong>另外公式要求 $x$ 必须为<strong>弧度制</strong>。
+            </div>
+
+            <!-- 逐步板书示范例题 -->
+            <div class="example-card rounded-xl bg-teal-50/60 dark:bg-teal-950/25 border-l-4 border-teal-600 p-4 space-y-2">
+              <div class="font-bold text-teal-900 dark:text-teal-300">✍️【逐步板书示范】</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                <strong>例 1：</strong>$\displaystyle \lim_{x\to 0}\frac{\sin 5x}{\sin 2x} = \lim_{x\to 0}\frac{\frac{\sin 5x}{5x}\cdot 5x}{\frac{\sin 2x}{2x}\cdot 2x} = \frac{1 \cdot 5}{1 \cdot 2} = \mathbf{\frac{5}{2}}$。
+              </p>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                <strong>例 2：</strong>$\displaystyle \lim_{x\to 1}\frac{\sin(x-1)}{x^2-1} = \lim_{x\to 1}\frac{\sin(x-1)}{(x-1)(x+1)} = \lim_{x\to 1}\frac{\sin(x-1)}{x-1} \cdot \lim_{x\to 1}\frac{1}{x+1} = 1 \cdot \frac{1}{2} = \mathbf{\frac{1}{2}}$。（令 $\square = x-1\to 0$）
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== 大卡片 2：第二重要极限 ========== -->
+        <div class="print-card bg-white dark:bg-slate-900 border-2 border-blue-300 dark:border-blue-800 rounded-2xl overflow-hidden shadow-sm">
+          <div class="bg-[#1e3a5f] text-white px-5 py-3 flex items-center justify-between">
+            <span class="font-bold text-sm sm:text-base">核心二：第二重要极限（$1^\infty$ 型之母）</span>
+            <span class="text-xs bg-white/20 px-2 py-0.5 rounded">$1^\infty$ 型</span>
+          </div>
+
+          <div class="p-5 space-y-4 text-xs sm:text-sm">
+            <!-- 醒目大号公式框（双标准形式并列） -->
+            <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-center">
+              <div class="text-base sm:text-lg font-bold text-[#1e3a5f] dark:text-blue-200">
+                $$\lim_{x\to \infty} \left(1 + \frac{1}{x}\right)^x = e \qquad \Longleftrightarrow \qquad \lim_{x\to 0} (1 + x)^{\frac{1}{x}} = e \qquad (e \approx 2.71828)$$
+              </div>
+              <div class="mt-2 pt-2 border-t border-blue-200/70 dark:border-blue-800 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                <strong>广义结构口诀：</strong>“<strong>1 加 无穷小，指数是该无穷小的倒数</strong>” $\Longrightarrow$
+                <span class="mask-key font-bold text-[#1e3a5f] dark:text-blue-300">$\displaystyle \lim_{\square\to 0}(1 + \square)^{\frac{1}{\square}} = e$</span>
+              </div>
+            </div>
+
+            <!-- 本质直觉（复利滚雪球 + 拔河模型） -->
+            <div class="intuition-card rounded-xl bg-purple-50/75 dark:bg-purple-950/30 border-l-4 border-purple-600 p-4 space-y-1.5 text-slate-800 dark:text-slate-200 leading-relaxed">
+              <div class="font-bold text-purple-900 dark:text-purple-300">💡【本质直觉】银行复利滚雪球 & 拔河模型</div>
+              <p>
+                假设本金 1 元、年利率 100%，按一年 $n$ 次复利计息，年底拿到 $(1+\frac{1}{n})^n$ 元。哪怕复利频率无限高（每秒、每纳秒计息，$n\to\infty$），钱也不会涨到无穷大，而是刚好平衡在自然常数 $e \approx 2.71828$。本质上是<strong>底数趋近 1（往下压）</strong>与<strong>指数趋近 $\infty$（往上拉）</strong>势均力敌拔河的结果。
+              </p>
+            </div>
+
+            <!-- 绿框：1^∞ 终极三步秒杀法（含完整推导） -->
+            <div class="rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border-l-4 border-emerald-600 p-4 space-y-2">
+              <div class="font-bold text-emerald-800 dark:text-emerald-300">⚡【考场 3 秒秒杀法】由第二重要极限推导出的 $1^\infty$ 终极公式</div>
+              <p class="text-slate-800 dark:text-slate-200">
+                只要先确认 $\lim u(x) = 1$ 且 $\lim v(x) = \infty$，直接套：
+              </p>
+              <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-center font-bold text-base">
+                <span class="mask-key">$$\lim u(x)^{v(x)} = e^{\lim [u(x)-1]\cdot v(x)}$$</span>
+              </div>
+              <div class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                <strong>完整推导（2 步看懂，永不遗忘）：</strong>
+                把底数 $u$ 硬写成 $1+(u-1)$，则 $u-1\to 0$ 是无穷小，指数强行凑出它的倒数 $\frac{1}{u-1}$：
+                $$u^v = \Big[1 + (u-1)\Big]^{\frac{1}{u-1}\cdot (u-1)v} \longrightarrow e^{\lim (u-1)v}$$
+              </div>
+            </div>
+
+            <!-- 逐步板书示范例题（两种解法对比） -->
+            <div class="example-card rounded-xl bg-teal-50/60 dark:bg-teal-950/25 border-l-4 border-teal-600 p-4 space-y-2">
+              <div class="font-bold text-teal-900 dark:text-teal-300">✍️【逐步板书示范】求 $\displaystyle \lim_{x\to\infty}\left(\frac{x-1}{x+2}\right)^{2x}$</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                <strong>定型：</strong>$x\to\infty$ 时底数 $\frac{x-1}{x+2}\to 1$，指数 $2x\to\infty$，确认为 $1^\infty$ 型。
+              </p>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                <strong>方法一（标准凑配法）：</strong>
+                $$\lim_{x\to\infty}\left(1 + \frac{-3}{x+2}\right)^{2x} = \lim_{x\to\infty}\left[\left(1 + \frac{-3}{x+2}\right)^{\frac{x+2}{-3}}\right]^{\frac{-3}{x+2}\cdot 2x} = e^{\lim\limits_{x\to\infty}\frac{-6x}{x+2}} = \mathbf{e^{-6}}$$
+              </p>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                <strong>方法二（考场三步秒杀法）：</strong>
+                ① 底数减 1：$\frac{x-1}{x+2}-1 = \frac{-3}{x+2}$；② 乘指数求极限：$\lim\limits_{x\to\infty}\frac{-3}{x+2}\cdot 2x = -6$；③ 放 $e$ 头顶得 $\mathbf{e^{-6}}$！
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 四、第 3 章：求极限的四大核心武器 -->
+      <!-- ================================================================= -->
+      <section id="sec-3" class="scroll-mt-20 space-y-6">
+        <div class="flex items-center justify-between border-b-2 border-[#1e3a5f] dark:border-blue-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第 3 章：求极限的四大核心武器</h3>
+          <span class="text-xs font-bold text-amber-700 dark:text-amber-400">公式全给 + 避坑 + 决策流</span>
+        </div>
+
+        <!-- ===== 武器一：初等代数变形与抓大头 ===== -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3.5 text-xs sm:text-sm">
+          <h4 class="font-bold text-base text-[#1e3a5f] dark:text-blue-400">武器一：初等代数变形与“抓大头”</h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-300 leading-relaxed">
+            <li><strong>$x\to x_0$ 型：</strong>多项式分式先<strong>因式分解约去零因子</strong>；含根号减法做<strong>分子/分母有理化</strong>（上下同乘共轭式 $\sqrt{A}+\sqrt{B}$）。</li>
+            <li><strong>$x\to\infty$ 型（抓大头）：</strong>有理分式 $\lim\limits_{x\to\infty}\frac{a_0 x^m+\dots}{b_0 x^n+\dots}$ 只看最高次幂：$m<n \Rightarrow 0$；$m=n \Rightarrow \frac{a_0}{b_0}$；$m>n \Rightarrow \infty$。</li>
+          </ul>
+
+          <div class="rounded-xl bg-red-50 dark:bg-red-950/30 border-l-4 border-red-600 p-3.5 text-red-950 dark:text-red-200 space-y-1">
+            <div class="font-bold text-red-700 dark:text-red-400">🚨 高频雷区：$x\to -\infty$ 进出偶次根号必带负号！</div>
+            <div>
+              $$\sqrt{x^2} = |x| = \begin{cases} x, & x > 0 \\ -x, & x < 0 \end{cases}$$
+            </div>
+          </div>
+
+          <div class="example-card rounded-xl bg-teal-50/60 dark:bg-teal-950/25 border-l-4 border-teal-600 p-3.5 text-slate-700 dark:text-slate-300">
+            <strong>✍️【板书示范】</strong>求 $\displaystyle \lim_{x\to -\infty}\frac{\sqrt{4x^2+x}}{2x-1}$：<br>
+            因为 $x\to -\infty$ 时 $x<0$，所以 $\sqrt{4x^2+x} = |x|\sqrt{4+\frac{1}{x}} = \mathbf{-x}\sqrt{4+\frac{1}{x}}$。上下同除以 $x$ 得：
+            $$\lim_{x\to -\infty}\frac{-x\sqrt{4+\frac{1}{x}}}{x\left(2-\frac{1}{x}\right)} = \frac{-\sqrt{4}}{2} = \mathbf{-1}$$
+          </div>
+        </div>
+
+        <!-- ===== 武器二：等价无穷小替换 + 泰勒兜底 ===== -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 text-xs sm:text-sm">
+          <h4 class="font-bold text-base text-[#1e3a5f] dark:text-blue-400">武器二：等价无穷小替换（提速神器）与极简泰勒兜底</h4>
+
+          <div class="intuition-card rounded-xl bg-purple-50/75 dark:bg-purple-950/30 border-l-4 border-purple-600 p-3.5 text-slate-800 dark:text-slate-200 leading-relaxed">
+            <strong class="text-purple-900 dark:text-purple-300">💡【本质直觉】</strong>
+            在 $x\to 0$ 的极小邻域内，任何光滑曲线都可以用过原点的<strong>切线（1 阶）</strong>或<strong>抛物线（2 阶）</strong>来代替，极大简化乘除运算。
+          </div>
+
+          <!-- 分级速查表 -->
+          <div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-lg">
+            <table class="exam-table w-full text-xs sm:text-sm border-collapse">
+              <thead class="bg-slate-100/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                <tr>
+                  <th class="w-32">梯队（当 $u\to 0$）</th>
+                  <th>等价无穷小公式（可开启「遮罩自测」默背）</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td class="font-bold text-[#1e3a5f] dark:text-blue-400">第一梯队<br><span class="text-[11px] font-normal text-slate-500">1阶必背</span></td>
+                  <td class="space-y-1.5">
+                    <div>$\sin u \sim \text{}$<span class="mask-key">$u$</span>，$\quad \tan u \sim \text{}$<span class="mask-key">$u$</span>，$\quad \arcsin u \sim \text{}$<span class="mask-key">$u$</span>，$\quad \arctan u \sim \text{}$<span class="mask-key">$u$</span></div>
+                    <div>$\ln(1+u) \sim \text{}$<span class="mask-key">$u$</span>，$\quad e^u - 1 \sim \text{}$<span class="mask-key">$u$</span>，$\quad a^u - 1 \sim \text{}$<span class="mask-key">$u\ln a$</span></div>
+                    <div>$(1+u)^\alpha - 1 \sim \text{}$<span class="mask-key">$\alpha u$</span>（特例：$\sqrt{1+u}-1 \sim \text{}$<span class="mask-key">$\frac{1}{2}u$</span>）</div>
+                  </td>
+                </tr>
+                <tr class="bg-amber-50/40 dark:bg-amber-950/15">
+                  <td class="font-bold text-amber-800 dark:text-amber-400">第二梯队<br><span class="text-[11px] font-normal text-slate-500">2阶/3阶提速</span></td>
+                  <td class="space-y-1.5">
+                    <div>$1 - \cos u \sim \text{}$<span class="mask-key">$\frac{1}{2}u^2$</span>，$\quad u - \ln(1+u) \sim \text{}$<span class="mask-key">$\frac{1}{2}u^2$</span></div>
+                    <div>$\tan u - \sin u \sim \text{}$<span class="mask-key">$\frac{1}{2}u^3$</span>，$\quad u - \sin u \sim \text{}$<span class="mask-key">$\frac{1}{6}u^3$</span>，$\quad \tan u - u \sim \text{}$<span class="mask-key">$\frac{1}{3}u^3$</span></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 红色雷区 + 泰勒兜底 -->
+          <div class="rounded-xl bg-red-50 dark:bg-red-950/30 border-l-4 border-red-600 p-4 text-red-950 dark:text-red-200 space-y-2 leading-relaxed">
+            <div class="font-bold text-red-700 dark:text-red-400">🚨 红色雷区：乘除随便换，加减慎用！</div>
+            <p>
+              <strong>反例警示：</strong>求 $\lim\limits_{x\to 0}\frac{\tan x - \sin x}{x^3}$。如果直接把 $\tan x\sim x,\ \sin x\sim x$ 代入加减法，会错算出 $\frac{x-x}{x^3}=0$！原因是 1 阶主项相消了，真正决定胜负的是被你扔掉的 <strong>3 阶项</strong>。
+            </p>
+            <div class="p-3 rounded-lg bg-white/90 dark:bg-slate-900 border border-red-200 dark:border-red-900 text-slate-800 dark:text-slate-200 space-y-1">
+              <div class="font-bold text-[#1e3a5f] dark:text-blue-400">🛡️ 5 个极简泰勒展开兜底公式（加减消掉了，就往后多展一项！）</div>
+              <div>• $\sin x = x - \frac{x^3}{6} + o(x^3)$ &nbsp;|&nbsp; $\tan x = x + \frac{x^3}{3} + o(x^3)$ &nbsp;|&nbsp; $\cos x = 1 - \frac{x^2}{2} + o(x^2)$</div>
+              <div>• $e^x = 1 + x + \frac{x^2}{2} + o(x^2)$ &nbsp;|&nbsp; $\ln(1+x) = x - \frac{x^2}{2} + o(x^2)$</div>
+              <div class="text-xs text-teal-800 dark:text-teal-300 pt-1">
+                <strong>用泰勒秒解上题：</strong>$\tan x - \sin x = \left(x+\frac{x^3}{3}\right) - \left(x-\frac{x^3}{6}\right) + o(x^3) = \frac{1}{2}x^3 + o(x^3)$，除以 $x^3$ 得 <strong>$\frac{1}{2}$</strong>！
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 武器三：洛必达法则（完整无省略版！） ===== -->
+        <div class="print-card bg-white dark:bg-slate-900 border-2 border-blue-200 dark:border-blue-800 rounded-2xl p-5 space-y-4 text-xs sm:text-sm">
+          <h4 class="font-bold text-base sm:text-lg text-[#1e3a5f] dark:text-blue-300">武器三：洛必达法则（L'Hôpital's Rule）——完整无省略版</h4>
+
+          <!-- 醒目蓝色核心公式卡片 -->
+          <div class="rounded-xl bg-blue-50 dark:bg-blue-950/40 border-l-4 border-blue-600 p-4 space-y-2.5">
+            <div class="font-bold text-[#1e3a5f] dark:text-blue-300">【核心公式】</div>
+            <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800 text-center text-base sm:text-lg font-bold">
+              $$\lim_{x\to x_0 (\text{或}\infty)} \frac{f(x)}{g(x)} = \lim_{x\to x_0 (\text{或}\infty)} \frac{f'(x)}{g'(x)}$$
+            </div>
+            <p class="text-slate-800 dark:text-slate-200 leading-relaxed">
+              <strong>操作铁律：</strong><strong>分子单独求导、分母单独求导</strong>，绝对不是分式的商的求导法则 $\left(\frac{f}{g}\right)'$！一次没算出结果，只要依然是 $\frac{0}{0}$ 或 $\frac{\infty}{\infty}$，就可以继续洛必达。
+            </p>
+            <div class="pt-1 text-slate-700 dark:text-slate-300 space-y-1">
+              <div class="font-bold text-[#1e3a5f] dark:text-blue-400">三大严格前提条件：</div>
+              <div>① 必须是 $\dfrac{0}{0}$ 或 $\dfrac{\infty}{\infty}$ 未定式；</div>
+              <div>② 在 $x_0$ 的去心邻域内 $f(x), g(x)$ 都可导，且 $g'(x) \neq 0$；</div>
+              <div>③ 导数之比的极限 $\lim \dfrac{f'(x)}{g'(x)}$ 存在（或为 $\infty$）。</div>
+            </div>
+          </div>
+
+          <!-- 紫色本质直觉 -->
+          <div class="intuition-card rounded-xl bg-purple-50/75 dark:bg-purple-950/30 border-l-4 border-purple-600 p-4 text-slate-800 dark:text-slate-200 leading-relaxed">
+            <strong class="text-purple-900 dark:text-purple-300">💡【本质直觉】</strong>
+            两个函数同时冲向 $0$（或 $\infty$），终点一样分不出胜负，那就比它们在终点处的<strong>冲刺速度（导数 / 切线斜率）</strong>之比！
+          </div>
+
+          <!-- 贴心附赠：6年未学高数的“基本求导急救小抄”（可折叠，默认展开） -->
+          <div class="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/20 overflow-hidden">
+            <button id="deriv-cheat-toggle" type="button"
+              class="w-full px-4 py-2.5 flex items-center justify-between text-left font-bold text-amber-900 dark:text-amber-300 hover:bg-amber-100/60 dark:hover:bg-amber-900/30 transition">
+              <span>🚑【贴心附赠】6 年未学高数？洛必达“基本求导急救小抄”（点击折叠/展开）</span>
+              <span id="deriv-cheat-icon" class="text-xs font-normal">收起 ▲</span>
+            </button>
+            <div id="deriv-cheat-body" class="p-4 pt-2 border-t border-amber-200 dark:border-amber-900 space-y-2.5 text-slate-800 dark:text-slate-200">
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+                <div class="p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">$(C)' = 0$</div>
+                <div class="p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">$(x^n)' = nx^{n-1}$</div>
+                <div class="p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">$(\sqrt{x})' = \frac{1}{2\sqrt{x}}$</div>
+                <div class="p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">$(e^x)' = e^x$</div>
+                <div class="p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">$(a^x)' = a^x\ln a$</div>
+                <div class="p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">$(\ln x)' = \frac{1}{x}$</div>
+                <div class="p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">$(\sin x)' = \cos x$</div>
+                <div class="p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">$(\cos x)' = -\sin x$</div>
+                <div class="p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">$(\tan x)' = \sec^2 x$</div>
+                <div class="p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">$(\arctan x)' = \frac{1}{1+x^2}$</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div class="p-2.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                  <strong>复合函数链式法则（剥洋葱）：</strong>$[f(g(x))]' = f'(g(x))\cdot g'(x)$
+                </div>
+                <div class="p-2.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                  <strong>变限积分求导（脱积分号）：</strong>$\left(\int_a^{h(x)} f(t)\,dt\right)' = f(h(x))\cdot h'(x)$
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 七种未定式完整转化全景表 -->
+          <div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-lg">
+            <table class="exam-table w-full text-xs sm:text-sm border-collapse">
+              <thead class="bg-slate-100/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                <tr>
+                  <th>七种未定式</th>
+                  <th>标准转化动作</th>
+                  <th>实战提示</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td class="font-bold text-[#1e3a5f] dark:text-blue-400">$\dfrac{0}{0}$、$\dfrac{\infty}{\infty}$</td>
+                  <td>直接洛必达</td>
+                  <td>先等价替换/抓大头，再求导</td>
+                </tr>
+                <tr>
+                  <td class="font-bold">$0 \cdot \infty$</td>
+                  <td>把简单项翻到分母，变为 $\frac{0}{0}$ 或 $\frac{\infty}{\infty}$</td>
+                  <td><strong>口诀：$\ln$ / 反三角留分子，幂函数下放分母</strong></td>
+                </tr>
+                <tr>
+                  <td class="font-bold">$\infty - \infty$</td>
+                  <td>分式通分；含根号有理化；或提公因式</td>
+                  <td>化为 $\frac{0}{0}$ 后再洛必达</td>
+                </tr>
+                <tr class="bg-emerald-50/40 dark:bg-emerald-950/15">
+                  <td class="font-bold text-emerald-700 dark:text-emerald-400">$1^\infty$</td>
+                  <td>直接用第 2 章三步秒杀法 $e^{\lim(u-1)v}$</td>
+                  <td>最快最稳，也可取对数 $e^{v\ln u}$</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-amber-700 dark:text-amber-400">$0^0$、$\infty^0$</td>
+                  <td>幂指函数恒等变形：$u^v = e^{v\ln u}$</td>
+                  <td>指数 $v\ln u$ 变为 $0\cdot\infty$ 再洛必达</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 红色四大失灵雷区 -->
+          <div class="rounded-xl bg-red-50 dark:bg-red-950/30 border-l-4 border-red-600 p-4 text-red-950 dark:text-red-200 space-y-1.5 leading-relaxed">
+            <div class="font-bold text-red-700 dark:text-red-400">🚨 洛必达法则四大失灵雷区</div>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>雷区 1（非未定式瞎求导）：</strong>每次求导前必先代值检查是不是 $\frac{0}{0}$ 或 $\frac{\infty}{\infty}$！</li>
+              <li><strong>雷区 2（导数比震荡不存在）：</strong>如 $\lim\limits_{x\to\infty}\frac{x+\sin x}{x}$，洛必达后得 $1+\cos x$ 震荡不存在，但原极限抓大头就是 $1$！</li>
+              <li><strong>雷区 3（根式越洛越循环）：</strong>如 $\lim\limits_{x\to+\infty}\frac{\sqrt{x^2+1}}{x}$，求导两次回到原点，应直接抓大头得 $1$。</li>
+              <li><strong>雷区 4（不先化简硬求导）：</strong>能用等价无穷小替换的乘除因子不先换，求导会越算越复杂。</li>
+            </ul>
+          </div>
+
+          <!-- 逐步板书示范例题（3道） -->
+          <div class="example-card rounded-xl bg-teal-50/60 dark:bg-teal-950/25 border-l-4 border-teal-600 p-4 space-y-2.5 text-slate-700 dark:text-slate-300 leading-relaxed">
+            <div class="font-bold text-teal-900 dark:text-teal-300">✍️【逐步板书示范】</div>
+            <div>
+              <strong>例 1（等价 + 洛必达）：</strong>
+              $\displaystyle \lim_{x\to 0}\frac{e^x - 1 - x}{x\sin x} \xlongequal{\sin x\sim x} \lim_{x\to 0}\frac{e^x - 1 - x}{x^2} \xlongequal{\text{洛必达}} \lim_{x\to 0}\frac{e^x - 1}{2x} \xlongequal{e^x-1\sim x} \mathbf{\frac{1}{2}}$。
+            </div>
+            <div>
+              <strong>例 2（$0\cdot\infty$ 变型）：</strong>
+              求 $\displaystyle \lim_{x\to 0^+} x\ln x$。把 $x$ 下放分母：$\displaystyle \lim_{x\to 0^+}\frac{\ln x}{\frac{1}{x}} \xlongequal{\frac{\infty}{\infty}\text{洛}} \lim_{x\to 0^+}\frac{\frac{1}{x}}{-\frac{1}{x^2}} = \lim_{x\to 0^+}(-x) = \mathbf{0}$。
+            </div>
+            <div>
+              <strong>例 3（变限积分型）：</strong>
+              求 $\displaystyle \lim_{x\to 0}\frac{\int_0^x \sin(t^2)\,dt}{x^3}$。$x\to 0$ 时积分上下限重合为 $0$，属 $\frac{0}{0}$ 型，直接洛必达脱积分号：
+              $$\lim_{x\to 0}\frac{\sin(x^2)}{3x^2} \xlongequal{\sin(x^2)\sim x^2} \lim_{x\to 0}\frac{x^2}{3x^2} = \mathbf{\frac{1}{3}}$$
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 实战汇总：考场求极限“四步决策流” ===== -->
+        <div class="space-y-2.5">
+          <h4 class="font-bold text-base text-[#1e3a5f] dark:text-blue-300">实战汇总：考场求极限“四步决策流”</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+              <div class="font-bold text-[#1e3a5f] dark:text-blue-400 mb-1">Step 1 · 代值定型</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">先代值看是不是未定式；扫一眼有无分段/绝对值/$e^{1/x}$/$\arctan\frac{1}{x}$，有则分左右。</p>
+            </div>
+            <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+              <div class="font-bold text-[#1e3a5f] dark:text-blue-400 mb-1">Step 2 · 化简瘦身</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">提非零极限因子；乘除用等价无穷小；$1^\infty$ 直接上三步秒杀公式 $e^{\lim(u-1)v}$。</p>
+            </div>
+            <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+              <div class="font-bold text-[#1e3a5f] dark:text-blue-400 mb-1">Step 3 · 主力攻坚</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">$\frac{0}{0}$ 或 $\frac{\infty}{\infty}$ 用洛必达；加减抵消用泰勒兜底；$x\to\infty$ 抓大头（留意负号）。</p>
+            </div>
+            <div class="print-card bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-300 dark:border-emerald-800 rounded-xl p-4">
+              <div class="font-bold text-emerald-800 dark:text-emerald-300 mb-1">Step 4 · 计算器复核</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">心里发虚或怕算错符号？卡西欧切 <code class="font-mono font-bold">RAD</code>，按 <code class="font-mono font-bold">CALC</code> 10 秒验算！</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 五、第 4 章：函数的连续性、间断点与渐近线 -->
+      <!-- ================================================================= -->
+      <section id="sec-4" class="scroll-mt-20 space-y-5">
+        <div class="flex items-center justify-between border-b-2 border-[#1e3a5f] dark:border-blue-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第 4 章：函数的连续性、间断点与渐近线</h3>
+          <span class="text-xs font-bold text-amber-700 dark:text-amber-400">考频 ★★★★★</span>
+        </div>
+
+        <!-- 连续的本质（紫色直觉卡片） -->
+        <div class="intuition-card avoid-break rounded-xl bg-purple-50/75 dark:bg-purple-950/30 border-l-4 border-purple-600 p-4 sm:p-5 text-xs sm:text-sm space-y-2 text-slate-800 dark:text-slate-200 leading-relaxed">
+          <div class="font-bold text-purple-900 dark:text-purple-300">💡【本质直觉 · 修路铺砖三条件】什么叫连续？</div>
+          <p>
+            连续就是画图像时<strong>“笔尖不离纸”</strong>。必须同时满足三条：① <strong>原地有砖</strong>（$f(x_0)$ 有定义）；② <strong>左右两条路接在同一高度</strong>（$\lim\limits_{x\to x_0} f(x)$ 存在）；③ <strong>砖刚好铺在接缝高度上</strong>（$\lim\limits_{x\to x_0} f(x) = f(x_0)$）。缺任何一条，该点就是<strong>间断点</strong>。
+          </p>
+        </div>
+
+        <!-- 间断点找点口诀 + 3 张极简 SVG -->
+        <div class="p-3.5 rounded-xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+          <strong class="text-[#1e3a5f] dark:text-blue-300">间断点找点口诀：</strong>
+          优先找 <strong>① 分母为 0 的点</strong>、<strong>② 分段函数的分界点</strong>、<strong>③ $\ln$/根号的边界点</strong>。
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- SVG 1: 可去间断点 -->
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col items-center text-center space-y-2">
+            <div class="text-xs font-bold text-[#1e3a5f] dark:text-blue-400">1. 可去间断点（第一类）</div>
+            <svg viewBox="0 0 200 115" class="w-full max-w-[190px] h-auto" aria-label="可去间断点示意图">
+              <line x1="20" y1="95" x2="185" y2="95" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="35" y1="105" x2="35" y2="12" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="105" y1="95" x2="105" y2="50" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1.2" />
+              <path d="M 40 82 Q 75 62, 100 52" fill="none" stroke="#1e3a5f" stroke-width="2.5" />
+              <path d="M 110 48 Q 140 36, 175 28" fill="none" stroke="#1e3a5f" stroke-width="2.5" />
+              <circle cx="105" cy="50" r="4.5" fill="#ffffff" stroke="#dc2626" stroke-width="2" />
+              <circle cx="105" cy="22" r="3.5" fill="#dc2626" />
+              <text x="100" y="109" font-size="11" fill="#64748b">x₀</text>
+            </svg>
+            <p class="text-xs text-slate-600 dark:text-slate-400">左右路通了（左=右），只是空心洞，补块砖就能修好。</p>
+          </div>
+
+          <!-- SVG 2: 跳跃间断点 -->
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col items-center text-center space-y-2">
+            <div class="text-xs font-bold text-[#1e3a5f] dark:text-blue-400">2. 跳跃间断点（第一类）</div>
+            <svg viewBox="0 0 200 115" class="w-full max-w-[190px] h-auto" aria-label="跳跃间断点示意图">
+              <line x1="20" y1="95" x2="185" y2="95" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="35" y1="105" x2="35" y2="12" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="105" y1="95" x2="105" y2="33" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1.2" />
+              <path d="M 40 72 L 101 72" fill="none" stroke="#1e3a5f" stroke-width="2.5" />
+              <circle cx="105" cy="72" r="4" fill="#ffffff" stroke="#dc2626" stroke-width="2" />
+              <path d="M 105 33 L 175 33" fill="none" stroke="#1e3a5f" stroke-width="2.5" />
+              <circle cx="105" cy="33" r="4" fill="#dc2626" />
+              <text x="100" y="109" font-size="11" fill="#64748b">x₀</text>
+            </svg>
+            <p class="text-xs text-slate-600 dark:text-slate-400">左右极限都存在但不相等（台阶落差，像阶跃信号）。</p>
+          </div>
+
+          <!-- SVG 3: 无穷间断点 -->
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col items-center text-center space-y-2">
+            <div class="text-xs font-bold text-red-700 dark:text-red-400">3. 无穷间断点（第二类）</div>
+            <svg viewBox="0 0 200 115" class="w-full max-w-[190px] h-auto" aria-label="无穷间断点示意图">
+              <line x1="20" y1="95" x2="185" y2="95" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="35" y1="105" x2="35" y2="12" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="105" y1="100" x2="105" y2="10" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.5" />
+              <path d="M 45 86 Q 95 82, 100 16" fill="none" stroke="#1e3a5f" stroke-width="2.5" />
+              <path d="M 110 16 Q 115 82, 175 86" fill="none" stroke="#1e3a5f" stroke-width="2.5" />
+              <text x="100" y="109" font-size="11" fill="#dc2626">x₀</text>
+            </svg>
+            <p class="text-xs text-slate-600 dark:text-slate-400">至少一侧极限为 $\infty$（垂直渐近线飞升）；另有震荡间断点。</p>
+          </div>
+        </div>
+
+        <!-- 间断点分类完整表 + 示范例题 -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden text-xs sm:text-sm">
+          <div class="overflow-x-auto">
+            <table class="exam-table w-full border-collapse">
+              <thead class="bg-slate-100/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                <tr>
+                  <th>大类</th>
+                  <th>细分类型</th>
+                  <th>判定条件</th>
+                  <th>典型例子</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td rowspan="2" class="font-bold text-[#1e3a5f] dark:text-blue-400 align-middle">第一类<br><span class="text-[11px] font-normal text-slate-500">左右极限都存在</span></td>
+                  <td class="font-semibold">可去间断点</td>
+                  <td class="mask-key">$f(x_0^-) = f(x_0^+) \neq f(x_0)$ 或无定义</td>
+                  <td>$\frac{\sin x}{x}$ 在 $x=0$</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">跳跃间断点</td>
+                  <td class="mask-key">$f(x_0^-) \neq f(x_0^+)$（均为有限数）</td>
+                  <td>$\frac{|x|}{x},\ \arctan\frac{1}{x}$ 在 $x=0$</td>
+                </tr>
+                <tr>
+                  <td rowspan="2" class="font-bold text-red-700 dark:text-red-400 align-middle">第二类<br><span class="text-[11px] font-normal text-slate-500">至少一侧不存在</span></td>
+                  <td class="font-semibold">无穷间断点</td>
+                  <td class="mask-key">至少一侧极限为 $\infty$</td>
+                  <td>$\frac{1}{x},\ e^{\frac{1}{x}}$ 在 $x=0$</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">震荡间断点</td>
+                  <td class="mask-key">无限震荡无固定极限</td>
+                  <td>$\sin\frac{1}{x}$ 在 $x=0$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="example-card p-4 bg-teal-50/60 dark:bg-teal-950/25 border-t border-teal-200 dark:border-teal-900 text-slate-700 dark:text-slate-300 leading-relaxed">
+            <strong class="text-teal-900 dark:text-teal-300">✍️【板书示范】</strong>判断 $f(x)=\frac{x^2-1}{x(x-1)}$ 的间断点类型：<br>
+            分母为 $0$ 得嫌疑点 $x=0$ 和 $x=1$。约分得 $f(x)=\frac{x+1}{x}\ (x\neq 1)$。
+            ① $x\to 1$ 时极限为 $2$（有限值），故 $x=1$ 是<strong>可去间断点</strong>；
+            ② $x\to 0$ 时极限为 $\infty$，故 $x=0$ 是<strong>无穷间断点</strong>。
+          </div>
+        </div>
+
+        <!-- 零点定理 + 曲线渐近线 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="font-bold text-[#1e3a5f] dark:text-blue-400">闭区间连续函数的零点定理</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+              若 $f(x)$ 在 $[a,b]$ 上连续，且两端异号 $f(a)\cdot f(b) < 0$，则 $(a,b)$ 内<strong>至少存在一点 $\xi$ 使 $f(\xi)=0$</strong>。
+            </p>
+            <p class="text-purple-800 dark:text-purple-300 text-xs">
+              💡 直觉：河岸一端在零下、一端在零上，不跳步过河必踩到 $0$。用于判断方程在区间内至少有一个实根。
+            </p>
+          </div>
+
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="font-bold text-[#1e3a5f] dark:text-blue-400">曲线渐近线速求</div>
+            <ul class="space-y-1 text-slate-700 dark:text-slate-300 text-xs leading-relaxed">
+              <li>• <strong>水平渐近线 $y=C$：</strong>$\lim\limits_{x\to +\infty}f(x)=C$ 或 $\lim\limits_{x\to -\infty}f(x)=C$。</li>
+              <li>• <strong>铅直渐近线 $x=x_0$：</strong>$\lim\limits_{x\to x_0^\pm}f(x)=\infty$（查分母为 0 点）。</li>
+              <li>• <strong>斜渐近线 $y=kx+b$：</strong>$k=\lim\limits_{x\to\infty}\frac{f(x)}{x}\neq 0$，$b=\lim\limits_{x\to\infty}[f(x)-kx]$。</li>
+            </ul>
+            <div class="text-xs text-teal-800 dark:text-teal-300">
+              ✍️ 短例：$y=\frac{2x+1}{x-3}$ 有水平渐近线 $y=2$，铅直渐近线 $x=3$。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 六、第 5 章：注电考场外挂——科学计算器 CALC 秒算/验算指南 -->
+      <!-- ================================================================= -->
+      <section id="sec-5" class="scroll-mt-20 space-y-4">
+        <div class="flex items-center justify-between border-b-2 border-emerald-700 dark:border-emerald-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第 5 章：注电考场外挂——科学计算器 <code class="font-mono">CALC</code> 秒算/验算指南</h3>
+        </div>
+
+        <div class="print-card rounded-xl bg-emerald-50/75 dark:bg-emerald-950/25 border-l-4 border-emerald-600 p-5 text-xs sm:text-sm space-y-3 text-slate-800 dark:text-slate-200 leading-relaxed">
+          <div class="text-xs font-semibold text-emerald-800 dark:text-emerald-400">
+            适用机型：Casio fx-991CN X 等考场允许携带的无编程科学计算器
+          </div>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li>
+              <strong>必检设置（死命令）：</strong>凡涉及三角函数，必须切换至弧度制 <code class="px-1.5 py-0.5 rounded bg-red-100 dark:bg-red-900/60 text-red-800 dark:text-red-200 font-mono font-bold">RAD</code>（确认屏幕顶部显示 <strong>R</strong>）！否则算 $\frac{\sin x}{x}$ 会错成 $0.01745$。
+            </li>
+            <li>
+              <strong>代值套路：</strong>照抄函数（变量按红色 <code class="font-mono font-bold">X</code>）→ 按 <code class="font-mono font-bold">CALC</code>：
+              <ul class="list-disc pl-5 mt-1 space-y-1">
+                <li>$x\to 0$：输入 <code class="font-mono font-bold">0.0001</code>（验左右极限则分别试 <code class="font-mono font-bold">+0.0001</code> 和 <code class="font-mono font-bold">-0.0001</code>）；</li>
+                <li>$x\to x_0$：输入 <code class="font-mono font-bold">x₀ + 0.0001</code>；</li>
+                <li>$x\to +\infty$：输入 <code class="font-mono font-bold">10000</code>（含 $e^x$ 改输 <code class="font-mono font-bold">50</code> 防溢出）；$x\to -\infty$ 输入 <code class="font-mono font-bold">-10000</code>。</li>
+              </ul>
+            </li>
+            <li>
+              <strong>识破精度陷阱：</strong>遇到分母为 $x^3$ 或分子含 $1-\cos x$ 时，$x$ 取太小（如 $10^{-8}$）会导致计算器浮点有效数字丢失而归零！建议分别取 <code class="font-mono font-bold">0.01</code> 和 <code class="font-mono font-bold">0.001</code>，观察数值趋势是否稳定。
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 七、第 6 章：注电真题级单选精练（8 道交互题） -->
+      <!-- ================================================================= -->
+      <section id="sec-6" class="scroll-mt-20 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#1e3a5f] dark:border-blue-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第 6 章：注电真题级单选精练（8 道交互题）</h3>
+          <div class="no-print flex flex-wrap items-center gap-2 text-xs">
+            <span id="quiz-score" class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 font-semibold text-slate-800 dark:text-slate-200">
+              已做 0/8 · 正确率 0%
+            </span>
+            <button id="wrong-only-btn" type="button"
+              class="px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">
+              仅看错题：关
+            </button>
+            <button id="reset-quiz-btn" type="button"
+              class="px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">
+              重置重做
+            </button>
+          </div>
+        </div>
+
+        <div id="wrong-empty-msg" class="hidden p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs sm:text-sm text-emerald-800 dark:text-emerald-300 text-center">
+          当前没有错题！继续保持，或点击「仅看错题：开」返回全部题目。
+        </div>
+
+        <div id="quiz-container" class="space-y-4">
+          <!-- 题 1：第一重要极限与广义变形 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-answer="C">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a5f] dark:text-blue-400">【题 1】</span>
+              求极限 $\displaystyle \lim_{x\to 0}\frac{\sin(3x)}{\tan(2x)} = (\quad)$
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $0$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $\frac{2}{3}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $\frac{3}{2}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $1$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">正确答案：C</div>
+              <div><strong>【核心考点】</strong>第一重要极限及其广义变形（狗公式）。</div>
+              <div><strong>【不跳步完整板书】</strong>$\lim\limits_{x\to 0}\frac{\sin 3x}{\tan 2x} = \lim\limits_{x\to 0}\frac{\frac{\sin 3x}{3x}\cdot 3x}{\frac{\tan 2x}{2x}\cdot 2x} = \frac{1\cdot 3}{1\cdot 2} = \frac{3}{2}$。</div>
+              <div class="text-emerald-800 dark:text-emerald-300"><strong>【考场30秒速解与避坑】</strong>乘除直接等价 $\sin 3x\sim 3x,\ \tan 2x\sim 2x$，立得 $\frac{3}{2}$；注意分子分母别写反。</div>
+            </div>
+          </article>
+
+          <!-- 题 2：第二重要极限与 1^∞ 秒杀 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-answer="B">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a5f] dark:text-blue-400">【题 2】</span>
+              求极限 $\displaystyle \lim_{x\to\infty}\left(\frac{x+2}{x-1}\right)^{x} = (\quad)$
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $e^2$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $e^3$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $e$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $1$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">正确答案：B</div>
+              <div><strong>【核心考点】</strong>第二重要极限与 $1^\infty$ 型三步秒杀法。</div>
+              <div><strong>【不跳步完整板书】</strong>底数 $\frac{x+2}{x-1}\to 1$，指数 $x\to\infty$，属 $1^\infty$ 型。算指数：$\lim\limits_{x\to\infty} x\left(\frac{x+2}{x-1}-1\right) = \lim\limits_{x\to\infty}\frac{3x}{x-1} = 3$，故原式 $= e^3$。</div>
+              <div class="text-emerald-800 dark:text-emerald-300"><strong>【考场30秒速解与避坑】</strong>通分时 $(x+2)-(x-1) = 3$，千万别粗心算成 $1$！</div>
+            </div>
+          </article>
+
+          <!-- 题 3：等价无穷小加减陷阱 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-answer="D">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a5f] dark:text-blue-400">【题 3】</span>
+              求极限 $\displaystyle \lim_{x\to 0}\frac{\tan x - \sin x}{x^3} = (\quad)$
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $0$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $\frac{1}{6}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $\frac{1}{3}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $\frac{1}{2}$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">正确答案：D</div>
+              <div><strong>【核心考点】</strong>等价无穷小加减抵消陷阱 / 泰勒展开。</div>
+              <div><strong>【不跳步完整板书】</strong>提公因式化乘除：$\tan x - \sin x = \tan x(1-\cos x) \sim x\cdot\frac{1}{2}x^2 = \frac{1}{2}x^3$，除以 $x^3$ 得 $\frac{1}{2}$。</div>
+              <div class="text-emerald-800 dark:text-emerald-300"><strong>【考场30秒速解与避坑】</strong>严禁在加减中直接换 $x-x=0$ 错选 A！背熟第二梯队 $\tan x-\sin x\sim\frac{1}{2}x^3$ 可 3 秒出答案。</div>
+            </div>
+          </article>
+
+          <!-- 题 4：洛必达法则与变限积分 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-answer="C">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a5f] dark:text-blue-400">【题 4】</span>
+              求极限 $\displaystyle \lim_{x\to 0}\frac{\int_0^x \sin(t^2)\,dt}{x^3} = (\quad)$
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $0$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $\frac{1}{6}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $\frac{1}{3}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $1$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">正确答案：C</div>
+              <div><strong>【核心考点】</strong>洛必达法则 + 变限积分求导。</div>
+              <div><strong>【不跳步完整板书】</strong>$x\to 0$ 时属 $\frac{0}{0}$ 型，上下分别求导：$\lim\limits_{x\to 0}\frac{\sin(x^2)}{3x^2} = \lim\limits_{x\to 0}\frac{x^2}{3x^2} = \frac{1}{3}$。</div>
+              <div class="text-emerald-800 dark:text-emerald-300"><strong>【考场30秒速解与避坑】</strong>见到变限积分求极限，不要试图积出来，直接洛必达脱积分号！</div>
+            </div>
+          </article>
+
+          <!-- 题 5：x -> -∞ 根号负号杀手 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-answer="B">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a5f] dark:text-blue-400">【题 5】</span>
+              求极限 $\displaystyle \lim_{x\to -\infty}\frac{\sqrt{4x^2+x+1}+x}{x-1} = (\quad)$
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $3$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $-1$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $1$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $-3$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">正确答案：B</div>
+              <div><strong>【核心考点】</strong>$x\to -\infty$ 时 $\sqrt{x^2}=-x$ 负号陷阱。</div>
+              <div><strong>【不跳步完整板书】</strong>$x<0$ 时 $\sqrt{4x^2}=2|x|=-2x$，抓大头得分子主项 $-2x+x=-x$，分母主项 $x$，比值为 $\frac{-x}{x}=-1$。</div>
+              <div class="text-emerald-800 dark:text-emerald-300"><strong>【考场30秒速解与避坑】</strong>漏掉负号会错算成 $\frac{2x+x}{x}=3$ 而选 A！用计算器输 <code class="font-mono">-10000</code> 可 5 秒防错。</div>
+            </div>
+          </article>
+
+          <!-- 题 6：间断点类型精准判定 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-answer="A">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a5f] dark:text-blue-400">【题 6】</span>
+              函数 $\displaystyle f(x) = \frac{x^2-1}{x^2-3x+2}$ 的间断点 $x=1$ 和 $x=2$ 分别是（ ）。
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $x=1$ 可去间断点，$x=2$ 无穷间断点</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $x=1$ 跳跃间断点，$x=2$ 无穷间断点</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $x=1$ 无穷间断点，$x=2$ 可去间断点</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. 均为无穷间断点</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">正确答案：A</div>
+              <div><strong>【核心考点】</strong>有理分式间断点分类判定。</div>
+              <div><strong>【不跳步完整板书】</strong>因式分解：$f(x)=\frac{(x-1)(x+1)}{(x-1)(x-2)}=\frac{x+1}{x-2}\ (x\neq 1)$。$x\to 1$ 时极限为 $-2$（有限，可去）；$x\to 2$ 时极限为 $\infty$（无穷）。</div>
+              <div class="text-emerald-800 dark:text-emerald-300"><strong>【考场30秒速解与避坑】</strong>能约掉的分母零点是可去间断点，约不掉的是无穷间断点。</div>
+            </div>
+          </article>
+
+          <!-- 题 7：已知极限反求待定参数 a, b -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-answer="A">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a5f] dark:text-blue-400">【题 7】</span>
+              已知 $\displaystyle \lim_{x\to 1}\frac{x^2+ax+b}{x-1} = 3$，则常数 $a, b$ 的值分别为（ ）。
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $a=1,\ b=-2$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $a=1,\ b=2$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $a=3,\ b=-4$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $a=-1,\ b=0$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">正确答案：A</div>
+              <div><strong>【核心考点】</strong>已知极限反求待定参数（注电极高频！）。</div>
+              <div><strong>【不跳步完整板书】</strong>① 分母趋于 $0$ 且极限有限 $\Rightarrow$ 分子必趋于 $0$，代入 $x=1$ 得 $1+a+b=0$；② 对 $\frac{0}{0}$ 型用洛必达：$\lim\limits_{x\to 1}\frac{2x+a}{1}=2+a=3 \Rightarrow a=1$，代回得 $b=-2$。</div>
+              <div class="text-emerald-800 dark:text-emerald-300"><strong>【考场30秒速解与避坑】</strong>先用 $1+a+b=0$ 排除干扰项，再用洛必达秒出 $a$。</div>
+            </div>
+          </article>
+
+          <!-- 题 8：洛必达失灵陷阱 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-answer="C">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a5f] dark:text-blue-400">【题 8】</span>
+              求极限 $\displaystyle \lim_{x\to\infty}\frac{x+\cos x}{x} = (\quad)$
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $0$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $2$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $1$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. 不存在</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">正确答案：C</div>
+              <div><strong>【核心考点】</strong>洛必达失灵陷阱 + 有界函数乘无穷小为 0。</div>
+              <div><strong>【不跳步完整板书】</strong>拆开：$\lim\limits_{x\to\infty}\left(1 + \frac{\cos x}{x}\right) = 1 + 0 = 1$（因为 $|\cos x|\le 1$ 有界，$\frac{1}{x}\to 0$）。</div>
+              <div class="text-emerald-800 dark:text-emerald-300"><strong>【考场30秒速解与避坑】</strong>严禁盲目用洛必达！求导后变成 $1-\sin x$ 震荡不存在，极易误选 D。</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 八、第 7 章：个人复盘随手记 -->
+      <!-- ================================================================= -->
+      <section id="sec-7" class="scroll-mt-20 pb-12 no-print">
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="personal-notes" class="font-bold text-sm sm:text-base text-[#1e3a5f] dark:text-blue-400">
+              📝 第 7 章：个人复盘随手记（自动保存至本地浏览器）
+            </label>
+            <div class="flex items-center gap-2 text-xs">
+              <span id="notes-count" class="text-slate-500">0 字</span>
+              <span id="save-status" class="text-emerald-600 dark:text-emerald-400">已就绪</span>
+              <button id="export-notes-btn" type="button"
+                class="px-2.5 py-1 rounded-md bg-[#1e3a5f] hover:bg-[#152a45] text-white font-medium transition">
+                导出 .txt
+              </button>
+              <button id="clear-notes-btn" type="button"
+                class="px-2.5 py-1 rounded-md border border-red-300 dark:border-red-800 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 font-medium transition">
+                清空
+              </button>
+            </div>
+          </div>
+          <textarea id="personal-notes" rows="5"
+            placeholder="记下你容易卡壳的公式、某道真题的避坑心得，或自己编的记忆口诀……"
+            class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 p-3 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]"></textarea>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================= 交互脚本 ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        // 1. KaTeX 自动渲染
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+
+        // 2. 顶部细长阅读进度条
+        const progressEl = document.getElementById('reading-progress');
+        window.addEventListener('scroll', () => {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          progressEl.style.width = pct + '%';
+        }, { passive: true });
+
+        // 3. 深色/浅色主题切换
+        const html = document.documentElement;
+        if (localStorage.getItem('ee_math_theme') === 'dark') {
+          html.classList.add('dark');
+        }
+        document.getElementById('theme-toggle').addEventListener('click', function () {
+          html.classList.toggle('dark');
+          localStorage.setItem('ee_math_theme', html.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // 4. 完整精学模式 vs 考前速背模式
+        const sprintBtn = document.getElementById('sprint-mode-btn');
+        sprintBtn.addEventListener('click', function () {
+          const isSprint = document.body.classList.toggle('sprint-mode');
+          sprintBtn.textContent = isSprint ? '考前速背模式' : '完整精学模式';
+          sprintBtn.classList.toggle('bg-amber-100', isSprint);
+          sprintBtn.classList.toggle('text-amber-900', isSprint);
+          sprintBtn.classList.toggle('border-amber-400', isSprint);
+          sprintBtn.classList.toggle('bg-indigo-50', !isSprint);
+          sprintBtn.classList.toggle('text-indigo-800', !isSprint);
+          sprintBtn.classList.toggle('border-indigo-300', !isSprint);
+        });
+
+        // 5. 遮罩自测模式
+        const reviewBtn = document.getElementById('review-mode-btn');
+        reviewBtn.addEventListener('click', function () {
+          const on = document.body.classList.toggle('review-mode');
+          reviewBtn.textContent = on ? '遮罩自测：开' : '遮罩自测：关';
+          reviewBtn.classList.toggle('bg-amber-100', on);
+          reviewBtn.classList.toggle('text-amber-900', on);
+          reviewBtn.classList.toggle('border-amber-400', on);
+          if (!on) {
+            document.querySelectorAll('.mask-key.revealed').forEach(el => el.classList.remove('revealed'));
+          }
+        });
+        document.querySelectorAll('.mask-key').forEach(el => {
+          el.addEventListener('click', () => {
+            if (document.body.classList.contains('review-mode')) {
+              el.classList.toggle('revealed');
+            }
+          });
+        });
+
+        // 6. 求导急救小抄折叠/展开
+        const cheatToggle = document.getElementById('deriv-cheat-toggle');
+        const cheatBody = document.getElementById('deriv-cheat-body');
+        const cheatIcon = document.getElementById('deriv-cheat-icon');
+        cheatToggle.addEventListener('click', () => {
+          const hidden = cheatBody.classList.toggle('hidden');
+          cheatIcon.textContent = hidden ? '展开 ▼' : '收起 ▲';
+        });
+
+        // 7. 打印 / PDF
+        document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+        // 8. 移动端目录折叠 & 滚动高亮
+        const sidebar = document.getElementById('sidebar-toc');
+        const backdrop = document.getElementById('mobile-backdrop');
+        const tocBtn = document.getElementById('mobile-toc-btn');
+        const closeToc = () => {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.classList.add('hidden');
+        };
+        tocBtn.addEventListener('click', () => {
+          const closed = sidebar.classList.contains('-translate-x-full');
+          sidebar.classList.toggle('-translate-x-full', !closed);
+          backdrop.classList.toggle('hidden', !closed);
+        });
+        backdrop.addEventListener('click', closeToc);
+        sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', closeToc));
+
+        const sections = document.querySelectorAll('section[id]');
+        const tocLinks = document.querySelectorAll('.toc-link');
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              tocLinks.forEach(link => {
+                const active = link.getAttribute('href') === '#' + id;
+                link.classList.toggle('bg-blue-50', active);
+                link.classList.toggle('dark:bg-blue-950/60', active);
+                link.classList.toggle('text-[#1e3a5f]', active);
+                link.classList.toggle('dark:text-blue-300', active);
+                link.classList.toggle('font-bold', active);
+              });
+            }
+          });
+        }, { rootMargin: '-15% 0px -70% 0px' });
+        sections.forEach(s => observer.observe(s));
+
+        // 9. 8 道真题交互 + 仅看错题 + 重置
+        const cards = document.querySelectorAll('.quiz-card');
+        const scoreEl = document.getElementById('quiz-score');
+        const wrongOnlyBtn = document.getElementById('wrong-only-btn');
+        const resetBtn = document.getElementById('reset-quiz-btn');
+        const wrongEmptyMsg = document.getElementById('wrong-empty-msg');
+        let wrongOnly = false;
+
+        function applyWrongFilter() {
+          let visibleCount = 0;
+          cards.forEach(card => {
+            const isWrong = card.dataset.userOpt && card.dataset.userOpt !== card.dataset.answer;
+            if (wrongOnly) {
+              card.classList.toggle('hidden', !isWrong);
+              if (isWrong) visibleCount++;
+            } else {
+              card.classList.remove('hidden');
+              visibleCount++;
+            }
+          });
+          wrongEmptyMsg.classList.toggle('hidden', !(wrongOnly && visibleCount === 0));
+        }
+
+        function updateScore() {
+          let answered = 0;
+          let correct = 0;
+          cards.forEach(card => {
+            if (card.dataset.userOpt) {
+              answered++;
+              if (card.dataset.userOpt === card.dataset.answer) correct++;
+            }
+          });
+          const rate = answered ? Math.round((correct / answered) * 100) : 0;
+          scoreEl.textContent = `已做 ${answered}/${cards.length} · 正确率 ${rate}%`;
+        }
+
+        cards.forEach(card => {
+          const correctOpt = card.dataset.answer;
+          const explain = card.querySelector('.quiz-explain');
+          const buttons = card.querySelectorAll('.opt-btn');
+
+          buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (card.dataset.userOpt) return;
+              const chosen = btn.dataset.opt;
+              card.dataset.userOpt = chosen;
+
+              buttons.forEach(b => {
+                const opt = b.dataset.opt;
+                b.classList.remove('hover:bg-slate-50', 'dark:hover:bg-slate-800');
+                if (opt === correctOpt) {
+                  b.classList.add('bg-emerald-50', 'dark:bg-emerald-950/50', 'border-emerald-600', 'text-emerald-800', 'dark:text-emerald-300', 'font-bold');
+                } else if (opt === chosen && chosen !== correctOpt) {
+                  b.classList.add('bg-red-50', 'dark:bg-red-950/50', 'border-red-600', 'text-red-700', 'dark:text-red-300', 'font-bold');
+                }
+              });
+
+              explain.classList.remove('hidden');
+              updateScore();
+            });
+          });
+        });
+
+        wrongOnlyBtn.addEventListener('click', () => {
+          wrongOnly = !wrongOnly;
+          wrongOnlyBtn.textContent = wrongOnly ? '仅看错题：开' : '仅看错题：关';
+          wrongOnlyBtn.classList.toggle('bg-red-50', wrongOnly);
+          wrongOnlyBtn.classList.toggle('text-red-700', wrongOnly);
+          wrongOnlyBtn.classList.toggle('border-red-400', wrongOnly);
+          applyWrongFilter();
+        });
+
+        resetBtn.addEventListener('click', () => {
+          wrongOnly = false;
+          wrongOnlyBtn.textContent = '仅看错题：关';
+          wrongOnlyBtn.classList.remove('bg-red-50', 'text-red-700', 'border-red-400');
+          wrongEmptyMsg.classList.add('hidden');
+          cards.forEach(card => {
+            delete card.dataset.userOpt;
+            card.classList.remove('hidden');
+            card.querySelector('.quiz-explain').classList.add('hidden');
+            card.querySelectorAll('.opt-btn').forEach(b => {
+              b.className = 'opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition';
+            });
+          });
+          updateScore();
+        });
+
+        // 10. 个人复盘随手记（自动保存 + 字数统计 + 导出 .txt + 二次点击清空）
+        const notesEl = document.getElementById('personal-notes');
+        const notesCount = document.getElementById('notes-count');
+        const saveStatus = document.getElementById('save-status');
+        const exportBtn = document.getElementById('export-notes-btn');
+        const clearBtn = document.getElementById('clear-notes-btn');
+        const STORAGE_KEY = 'ee_math_topic01_notes_v3';
+
+        function updateCount() {
+          notesCount.textContent = notesEl.value.length + ' 字';
+        }
+
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) notesEl.value = saved;
+          updateCount();
+        } catch (e) {}
+
+        let saveTimer = null;
+        notesEl.addEventListener('input', () => {
+          updateCount();
+          saveStatus.textContent = '保存中...';
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(() => {
+            try {
+              localStorage.setItem(STORAGE_KEY, notesEl.value);
+              saveStatus.textContent = '已自动保存';
+            } catch (e) {
+              saveStatus.textContent = '保存受限';
+            }
+          }, 300);
+        });
+
+        exportBtn.addEventListener('click', () => {
+          const blob = new Blob([notesEl.value || '（暂无复盘笔记）'], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = '注电高数_专题01_极限复盘笔记.txt';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        let clearArmed = false;
+        let clearResetTimer = null;
+        clearBtn.addEventListener('click', () => {
+          if (!clearArmed) {
+            clearArmed = true;
+            clearBtn.textContent = '再次点击确认清空';
+            clearResetTimer = setTimeout(() => {
+              clearArmed = false;
+              clearBtn.textContent = '清空';
+            }, 3000);
+          } else {
+            clearTimeout(clearResetTimer);
+            clearArmed = false;
+            clearBtn.textContent = '清空';
+            notesEl.value = '';
+            updateCount();
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            saveStatus.textContent = '已清空';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
