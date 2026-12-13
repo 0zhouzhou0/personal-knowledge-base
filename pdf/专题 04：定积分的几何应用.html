@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>专题 04：定积分的几何应用（系统精学 + 注电应试指南）</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              DEFAULT: '#1e3a8a',
+              light: '#2563eb',
+              dark: '#172554',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+    }
+
+    /* KaTeX 块级公式移动端防溢出 */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.35rem 0;
+      margin: 0.45rem 0;
+    }
+
+    /* 遮罩自测模式：模糊 .mask-target，悬停或点击揭晓 */
+    body.review-mode .mask-target {
+      filter: blur(6px);
+      background-color: rgba(30, 58, 138, 0.12);
+      border-radius: 4px;
+      padding: 0 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: filter 0.15s ease, background-color 0.15s ease;
+    }
+    body.review-mode .mask-target:hover,
+    body.review-mode .mask-target.revealed {
+      filter: none;
+      background-color: transparent;
+      user-select: auto;
+    }
+
+    /* 考前速背模式：平滑折叠所有紫色【本质直觉】与部分推导/板书正文 */
+    body.sprint-mode .collapsible-card:not(.manual-open) .collapsible-body {
+      display: none;
+    }
+    body.sprint-mode .collapsible-card:not(.manual-open) .toggle-hint::after {
+      content: '（点击展开详情）';
+      font-weight: 400;
+      opacity: 0.78;
+    }
+
+    /* 表格紧凑清晰样式 */
+    .exam-table th {
+      font-weight: 600;
+      text-align: left;
+    }
+    .exam-table td, .exam-table th {
+      padding: 0.65rem 0.8rem;
+      vertical-align: top;
+    }
+
+    /* 打印 / 导出 PDF 优化 */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.5pt;
+      }
+      header,
+      aside,
+      #mobile-backdrop,
+      #read-progress-wrap,
+      .no-print {
+        display: none !important;
+      }
+      main {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      body.review-mode .mask-target {
+        filter: none !important;
+        background: transparent !important;
+      }
+      body.sprint-mode .collapsible-body {
+        display: block !important;
+      }
+      .quiz-explain {
+        display: block !important;
+      }
+      .quiz-card {
+        display: block !important;
+      }
+      section, .avoid-break, .quiz-card {
+        break-inside: avoid;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-[#0f172a] dark:bg-slate-950 dark:text-slate-100 antialiased">
+
+  <!-- ================= 顶部固定细长阅读进度条 ================= -->
+  <div id="read-progress-wrap" class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-200/80 dark:bg-slate-800/80">
+    <div id="read-progress" class="h-full w-0 bg-gradient-to-r from-[#1e3a8a] to-[#6d28d9] transition-[width] duration-75"></div>
+  </div>
+
+  <!-- ================= 顶部吸顶工具栏 ================= -->
+  <header class="fixed top-1 left-0 right-0 z-40 h-14 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
+      <!-- 左侧：移动端目录按钮 + 专题标题 -->
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="mobile-toc-btn" type="button" aria-label="打开目录"
+          class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+        </button>
+        <span class="px-2 py-0.5 rounded bg-[#1e3a8a] text-white text-xs font-bold shrink-0">注电·公基</span>
+        <h1 class="font-bold text-xs sm:text-sm md:text-base text-slate-900 dark:text-white truncate">
+          专题 04：定积分的几何应用（系统精学 + 应试指南）
+        </h1>
+      </div>
+
+      <!-- 右侧：4 个核心功能按钮 -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="sprint-mode-btn" type="button" title="一键切换完整精学与考前速背模式"
+          class="px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-purple-300 dark:border-purple-700 bg-purple-50 dark:bg-purple-950/60 text-[#6d28d9] dark:text-purple-200 hover:bg-purple-100 dark:hover:bg-purple-900 transition">
+          完整精学
+        </button>
+
+        <button id="review-mode-btn" type="button" title="开启后模糊核心公式与结论，点击或悬停揭晓"
+          class="px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          遮罩自测：关
+        </button>
+
+        <button id="theme-toggle" type="button" aria-label="切换深色/浅色主题"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" />
+            <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+
+        <button id="print-btn" type="button"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#1e3a8a] hover:bg-[#172554] text-white transition hidden md:inline-flex items-center gap-1">
+          <span>导出 PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 移动端目录遮罩 -->
+  <div id="mobile-backdrop" class="fixed inset-0 z-30 bg-slate-900/40 hidden lg:hidden"></div>
+
+  <!-- ================= 主体双栏布局 ================= -->
+  <div class="max-w-7xl mx-auto pt-16 flex">
+
+    <!-- 左侧固定目录导航 -->
+    <aside id="sidebar-toc"
+      class="fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-64 shrink-0 bg-white dark:bg-slate-900 lg:bg-transparent lg:dark:bg-transparent border-r border-slate-200 dark:border-slate-800 lg:border-r-0 p-4 overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-150">
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-2 mb-2">专题 04 目录</div>
+      <nav class="space-y-0.5 text-xs sm:text-[13px]" id="toc-nav">
+        <a href="#sec-0" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第 0 章：考情地图与解题流</a>
+        <a href="#sec-1" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第 1 章：底层直觉——微元法</a>
+        <a href="#sec-2" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第 2 章：平面图形的面积</a>
+        <a href="#sec-3" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800 font-medium">第 3 章：旋转体的体积 ★</a>
+        <a href="#sec-4" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第 4 章：曲线弧长与速背结论</a>
+        <a href="#sec-5" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第 5 章：计算器 ∫dx 秒杀术</a>
+        <a href="#sec-6" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第 6 章：8道真题级单选精练</a>
+        <a href="#sec-7" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第 7 章：个人复盘随手记</a>
+      </nav>
+
+      <!-- 语义色图例 -->
+      <div class="mt-5 p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11.5px] space-y-1.5 text-slate-600 dark:text-slate-400">
+        <div class="font-bold text-slate-800 dark:text-slate-200 mb-1">阅读色块图例</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-[#1e3a8a] shrink-0"></span>核心公式与定理</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-[#6d28d9] shrink-0"></span>本质直觉与原理</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-[#b45309] shrink-0"></span>不跳步完整板书例题</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-[#dc2626] shrink-0"></span>失分雷区与避坑</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-[#047857] shrink-0"></span>考场秒杀与计算器外挂</div>
+      </div>
+    </aside>
+
+    <!-- 右侧主内容区 -->
+    <main class="flex-1 min-w-0 max-w-[940px] px-4 sm:px-8 py-6 sm:py-8 space-y-12">
+
+      <!-- ================================================================= -->
+      <!-- 第 0 章：考情地图与四步万能解题流 -->
+      <!-- ================================================================= -->
+      <section id="sec-0" class="scroll-mt-20 space-y-5">
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="px-2.5 py-0.5 rounded bg-blue-50 text-[#1e3a8a] dark:bg-blue-950 dark:text-blue-300 text-xs font-bold border border-blue-200 dark:border-blue-800">
+              注册电气工程师 · 公共基础（上午卷）
+            </span>
+            <span class="px-2.5 py-0.5 rounded bg-emerald-50 text-[#047857] dark:bg-emerald-950 dark:text-emerald-300 text-xs font-bold border border-emerald-200 dark:border-emerald-800">
+              超高性价比 ⭐⭐⭐⭐⭐ · 几乎年年必考 1 题（1分）
+            </span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+            专题 04：定积分的几何应用（系统精学 + 注电应试指南）
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+              <div class="font-bold text-[#1e3a8a] dark:text-blue-400 mb-1">分值定位</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                稳占 <strong>1 分</strong>，题型高度固定、套公式极稳，是上午卷数学最不该丢的“送分题”之一。
+              </p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+              <div class="font-bold text-[#6d28d9] dark:text-purple-400 mb-1">命题规律</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                <strong>高频：</strong>平面图形面积、绕 $x/y$ 轴及平行轴旋转体体积；<strong>低频防偷袭：</strong>极坐标面积、平面曲线弧长。
+              </p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-900">
+              <div class="font-bold text-[#047857] dark:text-emerald-400 mb-1">6年未碰高数破局策略</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                本质就三件事：<strong>画草图 + 选微元 + 计算器 `∫dx` 一键出数</strong>，不需要任何花哨积分技巧！
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 四步万能解题流 -->
+        <div class="space-y-2.5">
+          <div class="text-sm font-bold text-[#1e3a8a] dark:text-blue-300">定积分几何应用 · 四步万能解题流</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-5 h-5 rounded-full bg-[#1e3a8a] text-white text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
+                <span class="font-bold text-slate-900 dark:text-white">画草图定区域</span>
+              </div>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">随手画大致轮廓，分清谁在上/谁在下、谁在右/谁在左，避免正负号写反。</p>
+            </div>
+            <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-5 h-5 rounded-full bg-[#1e3a8a] text-white text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
+                <span class="font-bold text-slate-900 dark:text-white">联立求交点</span>
+              </div>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">联立边界方程求出交点坐标，直接锁定定积分的上下限 $[a,b]$ 或 $[c,d]$。</p>
+            </div>
+            <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-5 h-5 rounded-full bg-[#1e3a8a] text-white text-[11px] font-bold flex items-center justify-center shrink-0">3</span>
+                <span class="font-bold text-slate-900 dark:text-white">选微元套公式</span>
+              </div>
+              <p class="text-slate-600 dark:text-slate-400 leading-relaxed">面积选 X-型或 Y-型（尽量不分段）；体积选垫圈法或柱壳法。</p>
+            </div>
+            <div class="print-card bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-300 dark:border-emerald-800 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-5 h-5 rounded-full bg-[#047857] text-white text-[11px] font-bold flex items-center justify-center shrink-0">4</span>
+                <span class="font-bold text-[#047857] dark:text-emerald-300">计算器 ∫dx 秒出数</span>
+              </div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">列完式子直接剥离 $\pi$ 敲进计算器，5 秒出分数，彻底零算错！</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 第 1 章：底层本质直觉——微元法（元素法） -->
+      <!-- ================================================================= -->
+      <section id="sec-1" class="scroll-mt-20 space-y-4">
+        <div class="flex items-center justify-between border-b-2 border-[#1e3a8a] dark:border-blue-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第 1 章：底层本质直觉——微元法（元素法）</h3>
+          <span class="text-xs font-bold text-[#6d28d9] dark:text-purple-400">一通百通</span>
+        </div>
+
+        <div class="collapsible-card avoid-break rounded-xl bg-purple-50/75 dark:bg-purple-950/30 border-l-4 border-[#6d28d9] p-4 sm:p-5 text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+          <div class="collapsible-header cursor-pointer font-bold text-[#6d28d9] dark:text-purple-300 flex items-center justify-between">
+            <span>💡【本质直觉】微元法“切、算、加”三字诀 &amp; 电气工程类比</span>
+            <span class="toggle-hint text-xs"></span>
+          </div>
+          <div class="collapsible-body mt-2.5 space-y-2.5">
+            <p>
+              <strong>“切、算、加”三字诀：</strong>任何弯曲的面积或立体体积，只要把它<strong>切</strong>得无限薄（宽度 $dx$ 或 $dy$），弯曲的边就可以当成直的！然后用小学几何公式<strong>算</strong>出这一小片的微元（$dS$ 或 $dV$），最后用积分号 $\int$ 把无数小片<strong>加</strong>起来。
+            </p>
+            <p>
+              <strong>⚡ 电气工程类比：</strong>就像把非恒定电流 $i(t)$ 切成极短时间 $dt$ 内的恒定小脉冲 $dq = i(t)\,dt$，再累加得到总电荷量 $Q = \int i(t)\,dt$ 一样；几何应用就是把图形切成<strong>“窄长条（面积）”</strong>、<strong>“薄圆片/垫圈（体积）”</strong>或<strong>“薄卷饼筒（柱壳体积）”</strong>再累加！
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 第 2 章：平面图形的面积（直角坐标 / 极坐标 / 参数方程） -->
+      <!-- ================================================================= -->
+      <section id="sec-2" class="scroll-mt-20 space-y-5">
+        <div class="flex items-center justify-between border-b-2 border-[#1e3a8a] dark:border-blue-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第 2 章：平面图形的面积（直角坐标 / 极坐标 / 参数方程）</h3>
+          <span class="text-xs font-bold text-amber-700 dark:text-amber-400">考频 ★★★★★</span>
+        </div>
+
+        <!-- 1. 直角坐标系两大模式对比表 -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden text-xs sm:text-sm">
+          <div class="px-4 py-3 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 font-bold text-[#1e3a8a] dark:text-blue-300">
+            1. 直角坐标系两大模式对比表
+          </div>
+          <div class="overflow-x-auto">
+            <table class="exam-table w-full border-collapse">
+              <thead class="bg-slate-100/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                <tr>
+                  <th class="w-36">区域类型</th>
+                  <th>适用特征</th>
+                  <th>面积公式（开启「遮罩自测」默背）</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td class="font-bold text-[#1e3a8a] dark:text-blue-400">X-型区域<br><span class="text-[11px] font-normal text-slate-500">竖切 · 对 $x$ 积分</span></td>
+                  <td>上下边界明确（$y=f(x)$ 好写），$x \in [a,b]$</td>
+                  <td><span class="mask-target font-bold">$$S = \int_a^b \big[f_{\text{上}}(x) - f_{\text{下}}(x)\big]\,dx$$</span></td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-[#1e3a8a] dark:text-blue-400">Y-型区域<br><span class="text-[11px] font-normal text-slate-500">横切 · 对 $y$ 积分</span></td>
+                  <td>左右边界明确（$x=g(y)$ 好写），$y \in [c,d]$</td>
+                  <td><span class="mask-target font-bold">$$S = \int_c^d \big[g_{\text{右}}(y) - g_{\text{左}}(y)\big]\,dy$$</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="p-3.5 bg-emerald-50/80 dark:bg-emerald-950/30 border-t border-emerald-200 dark:border-emerald-800 text-[#047857] dark:text-emerald-300 font-semibold">
+            ⚡【选型铁律】：「一刀切穿不分段！」如果竖切（X-型）要分成两段积分，试着横切（Y-型）往往一段搞定，直接省一半时间！
+          </div>
+        </div>
+
+        <!-- 2. 极坐标系 & 3. 参数方程 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="font-bold text-[#1e3a8a] dark:text-blue-400">2. 极坐标系面积公式（切披萨模型）</div>
+            <div class="collapsible-card rounded-lg bg-purple-50/75 dark:bg-purple-950/30 border-l-4 border-[#6d28d9] p-3 text-slate-800 dark:text-slate-200">
+              <div class="collapsible-header cursor-pointer font-bold text-[#6d28d9] dark:text-purple-300 flex justify-between">
+                <span>💡【本质直觉】极坐标切披萨小扇形</span>
+                <span class="toggle-hint text-xs"></span>
+              </div>
+              <div class="collapsible-body mt-1 leading-relaxed">
+                极坐标里不切长方形，而是像切披萨一样切成极细小扇形：圆心角 $d\theta$、半径 $r(\theta)$，弧长 $r\,d\theta$，小扇形面积 $dS = \frac{1}{2} r \cdot (r\,d\theta) = \frac{1}{2}r^2 d\theta$。
+              </div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 space-y-1.5">
+              <div>• 单曲边扇形：<span class="mask-target font-bold">$S = \dfrac{1}{2}\displaystyle\int_\alpha^\beta r^2(\theta)\,d\theta$</span></div>
+              <div>• 两曲线夹心：<span class="mask-target font-bold">$S = \dfrac{1}{2}\displaystyle\int_\alpha^\beta \big[r_{\text{外}}^2(\theta) - r_{\text{内}}^2(\theta)\big]\,d\theta$</span></div>
+            </div>
+          </div>
+
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="font-bold text-[#1e3a8a] dark:text-blue-400">3. 参数方程面积公式</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                若曲线由 $x=x(t),\ y=y(t)$ 给出，直接把 $S = \int y\,dx$ 中的 $y$ 和 $dx=x'(t)\,dt$ 代入即可：
+              </p>
+              <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 text-center">
+                <span class="mask-target font-bold">$$S = \int_{t_1}^{t_2} \big|y(t)\,x'(t)\big|\,dt$$</span>
+              </div>
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">
+              提示：参数上下限 $t_1, t_2$ 对应 $x$ 从左端点 $a$ 变到右端点 $b$（若 $x$ 递减，取绝对值保证面积为正）。
+            </div>
+          </div>
+        </div>
+
+        <!-- 静态 SVG 示意图 1（双栏极简清晰矢量图） -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- 左图：X-型竖切 vs Y-型横切 -->
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="text-xs sm:text-sm font-bold text-[#1e3a8a] dark:text-blue-400">图 1-A：X-型竖切（$dx$）vs Y-型横切（$dy$）</div>
+            <svg viewBox="0 0 360 170" class="w-full h-auto" aria-label="X型竖切与Y型横切对比图">
+              <!-- 左半：X-型 -->
+              <line x1="12" y1="145" x2="165" y2="145" stroke="#94a3b8" stroke-width="1.3" />
+              <line x1="25" y1="155" x2="25" y2="18" stroke="#94a3b8" stroke-width="1.3" />
+              <path d="M 40 62 Q 95 25, 150 58" fill="none" stroke="#1e3a8a" stroke-width="2" />
+              <path d="M 40 120 Q 95 135, 150 105" fill="none" stroke="#2563eb" stroke-width="2" />
+              <!-- 竖切薄条 -->
+              <rect x="88" y="42" width="12" height="82" fill="#93c5fd" fill-opacity="0.7" stroke="#1e3a8a" stroke-width="1.2" />
+              <text x="58" y="34" font-size="10.5" fill="#1e3a8a" font-weight="700">f上(x)</text>
+              <text x="108" y="133" font-size="10.5" fill="#2563eb" font-weight="700">f下(x)</text>
+              <text x="86" y="159" font-size="10.5" fill="#dc2626" font-weight="700">dx</text>
+              <text x="52" y="16" font-size="10.5" fill="#475569" font-weight="700">X-型（竖切）</text>
+
+              <!-- 分隔虚线 -->
+              <line x1="180" y1="15" x2="180" y2="158" stroke="#e2e8f0" stroke-dasharray="4,3" />
+
+              <!-- 右半：Y-型 -->
+              <line x1="192" y1="145" x2="348" y2="145" stroke="#94a3b8" stroke-width="1.3" />
+              <line x1="205" y1="155" x2="205" y2="18" stroke="#94a3b8" stroke-width="1.3" />
+              <path d="M 235 32 Q 218 85, 240 132" fill="none" stroke="#2563eb" stroke-width="2" />
+              <path d="M 320 32 Q 340 85, 315 132" fill="none" stroke="#1e3a8a" stroke-width="2" />
+              <!-- 横切薄条 -->
+              <rect x="228" y="78" width="99" height="12" fill="#a7f3d0" fill-opacity="0.75" stroke="#047857" stroke-width="1.2" />
+              <text x="208" y="46" font-size="10.5" fill="#2563eb" font-weight="700">g左(y)</text>
+              <text x="315" y="46" font-size="10.5" fill="#1e3a8a" font-weight="700">g右(y)</text>
+              <text x="188" y="88" font-size="10.5" fill="#dc2626" font-weight="700">dy</text>
+              <text x="235" y="16" font-size="10.5" fill="#475569" font-weight="700">Y-型（横切）</text>
+            </svg>
+          </div>
+
+          <!-- 右图：极坐标披萨扇形微元 -->
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="text-xs sm:text-sm font-bold text-[#1e3a8a] dark:text-blue-400">图 1-B：极坐标披萨小扇形微元 $dS = \frac{1}{2}r^2 d\theta$</div>
+            <svg viewBox="0 0 340 170" class="w-full h-auto" aria-label="极坐标小扇形微元示意图">
+              <!-- 极轴 -->
+              <line x1="40" y1="140" x2="310" y2="140" stroke="#94a3b8" stroke-width="1.5" />
+              <circle cx="45" cy="140" r="3" fill="#0f172a" />
+              <text x="30" y="152" font-size="11" fill="#0f172a" font-weight="700">O</text>
+              <!-- 极坐标曲线 -->
+              <path d="M 110 35 Q 230 22, 275 115" fill="none" stroke="#1e3a8a" stroke-width="2.2" />
+              <!-- 扇形微元填充 -->
+              <path d="M 45 140 L 210 48 A 188 188 0 0 1 232 68 Z" fill="#ddd6fe" fill-opacity="0.8" stroke="#6d28d9" stroke-width="1.5" />
+              <!-- 角度弧 θ 和 dθ -->
+              <path d="M 105 140 A 60 60 0 0 0 97 111" fill="none" stroke="#475569" stroke-width="1.3" />
+              <text x="108" y="128" font-size="11" fill="#475569" font-weight="700">θ</text>
+              <path d="M 135 90 A 103 103 0 0 1 145 99" fill="none" stroke="#dc2626" stroke-width="1.5" />
+              <text x="148" y="92" font-size="11" fill="#dc2626" font-weight="700">dθ</text>
+              <!-- 标注半径与面积 -->
+              <text x="122" y="78" font-size="11" fill="#1e3a8a" font-weight="700">r(θ)</text>
+              <text x="235" y="55" font-size="11" fill="#6d28d9" font-weight="700">dS = ½ r² dθ</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 琥珀色【完整板书例题 1】 -->
+        <div class="collapsible-card avoid-break rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border-l-4 border-[#b45309] p-4 sm:p-5 text-xs sm:text-sm space-y-2">
+          <div class="collapsible-header cursor-pointer font-bold text-[#b45309] dark:text-amber-300 flex justify-between">
+            <span>📝【完整板书例题 1】求抛物线 $y^2 = 2x$ 与直线 $y = x - 4$ 所围成的面积</span>
+            <span class="toggle-hint text-xs"></span>
+          </div>
+          <div class="collapsible-body space-y-2 text-slate-700 dark:text-slate-300 leading-relaxed">
+            <div><strong>① 联立求交点：</strong>由 $x = \frac{1}{2}y^2$ 与 $x = y + 4$ 联立，得 $y^2 - 2y - 8 = 0 \Rightarrow (y-4)(y+2)=0$，交点为 $(2,-2)$ 和 $(8,4)$。</div>
+            <div><strong>② 选型决策：</strong>若选 X-型竖切，在 $x=2$ 处下边界从“抛物线下支”变成“直线”，被迫拆成两段；改选 <strong>Y-型横切</strong>，右边界始终是直线 $x=y+4$，左边界始终是抛物线 $x=\frac{1}{2}y^2$，一刀切穿！</div>
+            <div><strong>③ 列式计算（不跳步）：</strong>
+              $$S = \int_{-2}^{4} \left[(y+4) - \frac{1}{2}y^2\right]dy = \left[\frac{1}{2}y^2 + 4y - \frac{1}{6}y^3\right]_{-2}^{4} = \left(8 + 16 - \frac{32}{3}\right) - \left(2 - 8 + \frac{4}{3}\right) = \frac{40}{3} - \left(-\frac{14}{3}\right) = \mathbf{18}$$
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 第 3 章：旋转体的体积（注电绝对重头戏！） -->
+      <!-- ================================================================= -->
+      <section id="sec-3" class="scroll-mt-20 space-y-5">
+        <div class="flex items-center justify-between border-b-2 border-[#1e3a8a] dark:border-blue-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第 3 章：旋转体的体积 ★（注电绝对重头戏！）</h3>
+          <span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">考频 ★★★★★</span>
+        </div>
+
+        <!-- 紫色【本质直觉】 -->
+        <div class="collapsible-card avoid-break rounded-xl bg-purple-50/75 dark:bg-purple-950/30 border-l-4 border-[#6d28d9] p-4 sm:p-5 text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+          <div class="collapsible-header cursor-pointer font-bold text-[#6d28d9] dark:text-purple-300 flex justify-between">
+            <span>💡【本质直觉】切火腿肠（垫圈法）vs 剥洋葱/卷煎饼（柱壳法）</span>
+            <span class="toggle-hint text-xs"></span>
+          </div>
+          <div class="collapsible-body mt-2 space-y-1.5">
+            <p>
+              <strong>绕谁转，不一定非要对谁积分！</strong>
+              ① <strong>垂直于旋转轴切</strong>，得到一片片圆盘或空心垫圈（像切火腿肠），这就是<strong>切片/垫圈法</strong>；
+              ② <strong>平行于旋转轴切</strong>，得到一层层嵌套的薄圆柱筒（像剥洋葱/卷煎饼），这就是<strong>柱壳法</strong>！
+            </p>
+          </div>
+        </div>
+
+        <!-- 1. 切片/垫圈法 + 2. 柱壳法 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <!-- 切片/垫圈法 -->
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="font-bold text-[#1e3a8a] dark:text-blue-400">1. 切片法 / 垫圈法（垂直于旋转轴切）</div>
+            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 space-y-2">
+              <div>• <strong>绕 $x$ 轴实心：</strong><span class="mask-target font-bold">$V_x = \pi \displaystyle\int_a^b y^2\,dx$</span></div>
+              <div>• <strong>绕 $x$ 轴夹心：</strong><span class="mask-target font-bold">$V_x = \pi \displaystyle\int_a^b \big[y_{\text{外}}^2(x) - y_{\text{内}}^2(x)\big]\,dx$</span></div>
+              <div>• <strong>绕 $y$ 轴实心：</strong><span class="mask-target font-bold">$V_y = \pi \displaystyle\int_c^d x^2\,dy$</span></div>
+              <div>• <strong>绕 $y$ 轴夹心：</strong><span class="mask-target font-bold">$V_y = \pi \displaystyle\int_c^d \big[x_{\text{外}}^2(y) - x_{\text{内}}^2(y)\big]\,dy$</span></div>
+            </div>
+          </div>
+
+          <!-- 绿色【考场神器】柱壳法 -->
+          <div class="print-card rounded-xl bg-emerald-50/75 dark:bg-emerald-950/25 border-l-4 border-[#047857] p-4 sm:p-5 space-y-3">
+            <div class="font-bold text-[#047857] dark:text-emerald-300">⚡ 2.【考场神器】柱壳法（绕 $y$ 轴免反解！）</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+              区域在 $x \ge 0$ 且由 $y_{\text{上}}(x), y_{\text{下}}(x)$ 围成，绕 $y$ 轴旋转：
+            </p>
+            <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-center">
+              <span class="mask-target font-bold">$$V_y = 2\pi \int_a^b x\,\big[y_{\text{上}}(x) - y_{\text{下}}(x)\big]\,dx$$</span>
+            </div>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              <strong>通俗推导：</strong>把薄圆柱筒沿母线剪开摊平，就是薄长方体：长 = 底面周长 $2\pi x$，高 = $[y_{\text{上}}-y_{\text{下}}]$，厚 = $dx$。遇到 $y=\sin x$ 或 $y=e^x$ 绕 $y$ 轴转时，反解 $x(y)$ 极痛苦，柱壳法一步秒杀！
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. 红色【高频失分雷区】两大核心陷阱 -->
+        <div class="rounded-xl bg-red-50 dark:bg-red-950/30 border-l-4 border-[#dc2626] p-4 sm:p-5 text-xs sm:text-sm text-red-950 dark:text-red-200 space-y-2.5 leading-relaxed">
+          <div class="font-bold text-[#dc2626] dark:text-red-400">🚨 高频失分雷区：两大核心陷阱</div>
+          <div>
+            <strong>陷阱一：平方差 vs 差的平方！</strong>
+            夹心垫圈体积是「大圆减挖空小圆」$\pi(R^2 - r^2)$，<strong>绝不是</strong> $\pi(R - r)^2$！
+          </div>
+          <div>
+            <strong>陷阱二：绕非坐标轴旋转（如 $y=c$ 或 $x=c$）：</strong>
+            永远记住<strong>「旋转半径 $R$ = 曲线到旋转轴的距离」</strong>！
+            <ul class="list-disc pl-5 mt-1 space-y-1">
+              <li>绕水平轴 $y=c$ 旋转：<span class="mask-target font-bold">$V = \pi \displaystyle\int_a^b \big[(y_{\text{远}} - c)^2 - (y_{\text{近}} - c)^2\big]\,dx$</span></li>
+              <li>绕铅直轴 $x=c$ 旋转（柱壳法）：<span class="mask-target font-bold">$V = 2\pi \displaystyle\int_a^b |x - c|\cdot\big[y_{\text{上}}(x) - y_{\text{下}}(x)\big]\,dx$</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 静态 SVG 示意图 2（三合一极简矢量图） -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- 图 A：垫圈法横截面 -->
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col items-center text-center space-y-2">
+            <div class="text-xs font-bold text-[#1e3a8a] dark:text-blue-400">图 2-A：垫圈法横截面</div>
+            <svg viewBox="0 0 180 140" class="w-full max-w-[175px] h-auto" aria-label="垫圈法横截面图">
+              <circle cx="90" cy="68" r="50" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2" />
+              <circle cx="90" cy="68" r="24" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" />
+              <circle cx="90" cy="68" r="2.5" fill="#0f172a" />
+              <!-- 外半径 -->
+              <line x1="90" y1="68" x2="132" y2="41" stroke="#1e3a8a" stroke-width="1.6" />
+              <text x="114" y="45" font-size="10.5" fill="#1e3a8a" font-weight="700">R外</text>
+              <!-- 内半径 -->
+              <line x1="90" y1="68" x2="90" y2="92" stroke="#dc2626" stroke-width="1.6" />
+              <text x="94" y="85" font-size="10.5" fill="#dc2626" font-weight="700">R内</text>
+              <text x="90" y="134" text-anchor="middle" font-size="10.5" fill="#1e3a8a" font-weight="700">环形面积 = π(R² - r²)</text>
+            </svg>
+          </div>
+
+          <!-- 图 B：柱壳法薄圆柱筒展开 -->
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col items-center text-center space-y-2">
+            <div class="text-xs font-bold text-[#047857] dark:text-emerald-400">图 2-B：柱壳展开成薄长方体</div>
+            <svg viewBox="0 0 200 140" class="w-full max-w-[195px] h-auto" aria-label="柱壳法展开成薄长方体图">
+              <!-- 左：薄圆柱 -->
+              <ellipse cx="42" cy="36" rx="22" ry="7" fill="#d1fae5" stroke="#047857" stroke-width="1.6" />
+              <line x1="20" y1="36" x2="20" y2="100" stroke="#047857" stroke-width="1.6" />
+              <line x1="64" y1="36" x2="64" y2="100" stroke="#047857" stroke-width="1.6" />
+              <path d="M 20 100 A 22 7 0 0 0 64 100" fill="none" stroke="#047857" stroke-width="1.6" />
+              <text x="42" y="72" text-anchor="middle" font-size="10" fill="#047857" font-weight="700">r=x</text>
+              <!-- 箭头 -->
+              <text x="80" y="72" font-size="14" fill="#64748b" font-weight="700">→</text>
+              <!-- 右：展开薄长方体 -->
+              <rect x="102" y="42" width="84" height="58" fill="#a7f3d0" fill-opacity="0.7" stroke="#047857" stroke-width="1.6" />
+              <polygon points="102,42 110,35 194,35 186,42" fill="#6ee7b7" stroke="#047857" stroke-width="1.2" />
+              <text x="144" y="114" text-anchor="middle" font-size="10" fill="#047857" font-weight="700">长 = 2πx</text>
+              <text x="98" y="74" text-anchor="end" font-size="10" fill="#1e3a8a" font-weight="700">y</text>
+              <text x="188" y="31" font-size="9.5" fill="#dc2626" font-weight="700">厚dx</text>
+            </svg>
+          </div>
+
+          <!-- 图 C：绕非坐标轴 y=-1 旋转 -->
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col items-center text-center space-y-2">
+            <div class="text-xs font-bold text-[#dc2626] dark:text-red-400">图 2-C：绕 $y = -1$ 旋转半径</div>
+            <svg viewBox="0 0 190 140" class="w-full max-w-[185px] h-auto" aria-label="绕y=-1旋转半径示意图">
+              <!-- x轴 (y=0) -->
+              <line x1="15" y1="82" x2="178" y2="82" stroke="#64748b" stroke-width="1.4" />
+              <text x="160" y="78" font-size="9.5" fill="#64748b">y=0</text>
+              <!-- 旋转轴 y=-1 -->
+              <line x1="15" y1="115" x2="178" y2="115" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" />
+              <text x="148" y="128" font-size="10" fill="#dc2626" font-weight="700">轴 y=-1</text>
+              <!-- 曲线 y=f(x) -->
+              <path d="M 35 82 Q 95 75, 145 25" fill="none" stroke="#1e3a8a" stroke-width="2.2" />
+              <!-- 外半径线 -->
+              <line x1="112" y1="53" x2="112" y2="115" stroke="#1e3a8a" stroke-width="1.8" />
+              <text x="116" y="70" font-size="10" fill="#1e3a8a" font-weight="700">R外=y+1</text>
+              <!-- 内半径线 -->
+              <line x1="65" y1="82" x2="65" y2="115" stroke="#dc2626" stroke-width="1.8" />
+              <text x="24" y="103" font-size="10" fill="#dc2626" font-weight="700">R内=1</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 琥珀色【完整板书例题 2（一题两解）】 -->
+        <div class="collapsible-card avoid-break rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border-l-4 border-[#b45309] p-4 sm:p-5 text-xs sm:text-sm space-y-2">
+          <div class="collapsible-header cursor-pointer font-bold text-[#b45309] dark:text-amber-300 flex justify-between">
+            <span>📝【完整板书例题 2（一题两解）】求 $y=x^2$ 与 $y=x$ 围成区域绕 $y$ 轴旋转的体积</span>
+            <span class="toggle-hint text-xs"></span>
+          </div>
+          <div class="collapsible-body space-y-2 text-slate-700 dark:text-slate-300 leading-relaxed">
+            <div><strong>交点：</strong>$(0,0)$ 和 $(1,1)$。</div>
+            <div><strong>方法一（垫圈法，对 $y$ 积分）：</strong>反解得外半径 $x_{\text{外}}=\sqrt{y}$，内半径 $x_{\text{内}}=y$：
+              $$V_y = \pi\int_0^1 \left[(\sqrt{y})^2 - y^2\right]dy = \pi\left[\frac{1}{2}y^2 - \frac{1}{3}y^3\right]_0^1 = \pi\left(\frac{1}{2}-\frac{1}{3}\right) = \mathbf{\frac{\pi}{6}}$$
+            </div>
+            <div><strong>方法二（柱壳法，免反解，对 $x$ 积分）：</strong>区间 $[0,1]$ 内 $y_{\text{上}}=x,\ y_{\text{下}}=x^2$：
+              $$V_y = 2\pi\int_0^1 x(x - x^2)\,dx = 2\pi\left[\frac{1}{3}x^3 - \frac{1}{4}x^4\right]_0^1 = 2\pi\cdot\frac{1}{12} = \mathbf{\frac{\pi}{6}}$$
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 第 4 章：平面曲线弧长 & 考场几何速背结论（防偷袭） -->
+      <!-- ================================================================= -->
+      <section id="sec-4" class="scroll-mt-20 space-y-5">
+        <div class="flex items-center justify-between border-b-2 border-[#1e3a8a] dark:border-blue-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第 4 章：平面曲线弧长 &amp; 考场几何速背结论（防偷袭）</h3>
+          <span class="text-xs font-bold text-slate-500">考频 ★★★☆☆</span>
+        </div>
+
+        <!-- 紫色【本质直觉】 -->
+        <div class="collapsible-card avoid-break rounded-xl bg-purple-50/75 dark:bg-purple-950/30 border-l-4 border-[#6d28d9] p-4 text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+          <div class="collapsible-header cursor-pointer font-bold text-[#6d28d9] dark:text-purple-300 flex justify-between">
+            <span>💡【本质直觉】弧长微元就是直角三角形的斜边长！</span>
+            <span class="toggle-hint text-xs"></span>
+          </div>
+          <div class="collapsible-body mt-1.5">
+            把一小段曲线无限放大成一个直角三角形：底边 $dx$、高 $dy$，由勾股定理立刻得到弧长微元 $ds = \sqrt{(dx)^2 + (dy)^2}$。把 $dx$、$dt$ 或 $d\theta$ 提到根号外，就派生出下面三大公式！
+          </div>
+        </div>
+
+        <!-- 1. 三大弧长公式全表 + 2. 平行截面体积 -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden text-xs sm:text-sm">
+          <div class="overflow-x-auto">
+            <table class="exam-table w-full border-collapse">
+              <thead class="bg-slate-100/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                <tr>
+                  <th>曲线形式</th>
+                  <th>弧长公式（开启「遮罩自测」默背）</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td class="font-bold text-[#1e3a8a] dark:text-blue-400">直角坐标 $y = y(x)$</td>
+                  <td><span class="mask-target font-bold">$L = \displaystyle\int_a^b \sqrt{1 + [y'(x)]^2}\,dx$</span></td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-[#1e3a8a] dark:text-blue-400">参数方程 $x(t),\ y(t)$</td>
+                  <td><span class="mask-target font-bold">$L = \displaystyle\int_\alpha^\beta \sqrt{[x'(t)]^2 + [y'(t)]^2}\,dt$</span></td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-[#1e3a8a] dark:text-blue-400">极坐标 $r = r(\theta)$</td>
+                  <td><span class="mask-target font-bold">$L = \displaystyle\int_\alpha^\beta \sqrt{r^2(\theta) + [r'(\theta)]^2}\,d\theta$</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300">
+            <strong>附：已知平行截面面积求体积：</strong>$V = \int_a^b A(x)\,dx$（切片法其实就是截面为圆 $A(x)=\pi y^2$ 的特例）。
+          </div>
+        </div>
+
+        <!-- 静态 SVG 示意图 3：弧长勾股微元 + 速记图形 -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+          <div class="text-xs sm:text-sm font-bold text-[#1e3a8a] dark:text-blue-400 mb-2">图 3：弧长勾股微元 &amp; 考场常见速记图形</div>
+          <svg viewBox="0 0 640 125" class="w-full h-auto" aria-label="弧长微元与速记图形示意图">
+            <!-- 1. 弧长勾股三角形 -->
+            <path d="M 22 95 Q 75 75, 130 25" fill="none" stroke="#1e3a8a" stroke-width="2" />
+            <line x1="55" y1="80" x2="105" y2="80" stroke="#047857" stroke-width="1.8" />
+            <line x1="105" y1="80" x2="105" y2="46" stroke="#dc2626" stroke-width="1.8" />
+            <line x1="55" y1="80" x2="105" y2="46" stroke="#6d28d9" stroke-width="2.2" />
+            <text x="76" y="94" font-size="10.5" fill="#047857" font-weight="700">dx</text>
+            <text x="110" y="67" font-size="10.5" fill="#dc2626" font-weight="700">dy</text>
+            <text x="64" y="57" font-size="10.5" fill="#6d28d9" font-weight="700">ds</text>
+            <text x="75" y="116" text-anchor="middle" font-size="10.5" fill="#475569" font-weight="700">弧长勾股微元</text>
+
+            <!-- 2. 椭圆 -->
+            <ellipse cx="250" cy="60" rx="52" ry="30" fill="#dbeafe" fill-opacity="0.6" stroke="#1e3a8a" stroke-width="2" />
+            <line x1="190" y1="60" x2="310" y2="60" stroke="#94a3b8" stroke-dasharray="3,2" />
+            <line x1="250" y1="22" x2="250" y2="98" stroke="#94a3b8" stroke-dasharray="3,2" />
+            <text x="275" y="55" font-size="10" fill="#1e3a8a" font-weight="700">a</text>
+            <text x="255" y="42" font-size="10" fill="#1e3a8a" font-weight="700">b</text>
+            <text x="250" y="116" text-anchor="middle" font-size="10.5" fill="#475569" font-weight="700">椭圆 S = πab</text>
+
+            <!-- 3. 心形线 -->
+            <path d="M 410 60 C 410 25, 470 25, 470 60 C 470 95, 410 95, 410 60" fill="#ede9fe" fill-opacity="0.65" stroke="#6d28d9" stroke-width="2" />
+            <circle cx="410" cy="60" r="2.5" fill="#dc2626" />
+            <text x="435" y="116" text-anchor="middle" font-size="10.5" fill="#475569" font-weight="700">心形线 S = 3/2 πa²</text>
+
+            <!-- 4. 抛物线弓形 -->
+            <path d="M 525 88 Q 575 12, 625 88 Z" fill="#d1fae5" fill-opacity="0.7" stroke="#047857" stroke-width="2" />
+            <line x1="575" y1="50" x2="575" y2="88" stroke="#dc2626" stroke-dasharray="3,2" stroke-width="1.4" />
+            <text x="580" y="75" font-size="10" fill="#dc2626" font-weight="700">h</text>
+            <text x="575" y="100" text-anchor="middle" font-size="10" fill="#047857" font-weight="700">底宽 b</text>
+            <text x="575" y="116" text-anchor="middle" font-size="10.5" fill="#475569" font-weight="700">弓形 S = 2/3 bh</text>
+          </svg>
+        </div>
+
+        <!-- 3. 绿色【考场 5 秒秒杀结论速查表】 -->
+        <div class="print-card rounded-xl bg-emerald-50/75 dark:bg-emerald-950/25 border-l-4 border-[#047857] overflow-hidden text-xs sm:text-sm">
+          <div class="px-4 py-3 font-bold text-[#047857] dark:text-emerald-300 border-b border-emerald-200 dark:border-emerald-800">
+            ⚡【考场 5 秒秒杀结论速查表】（支持遮罩自测）
+          </div>
+          <div class="overflow-x-auto">
+            <table class="exam-table w-full border-collapse">
+              <tbody class="divide-y divide-emerald-200/70 dark:divide-emerald-900">
+                <tr>
+                  <td class="font-bold w-48">椭圆 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$</td>
+                  <td>面积 <span class="mask-target font-bold">$S=\pi ab$</span>；绕 $x$ 轴体积 <span class="mask-target font-bold">$V_x=\dfrac{4}{3}\pi ab^2$</span>；绕 $y$ 轴体积 <span class="mask-target font-bold">$V_y=\dfrac{4}{3}\pi a^2b$</span>（口诀：<strong>绕谁转，谁是一次方，另一半轴平方！</strong>）</td>
+                </tr>
+                <tr>
+                  <td class="font-bold">抛物线弓形（底宽 $b$、高 $h$）</td>
+                  <td>面积 <span class="mask-target font-bold">$S = \dfrac{2}{3}bh$</span>（阿基米德结论，验证抛物线面积神速）</td>
+                </tr>
+                <tr>
+                  <td class="font-bold">心形线 $r=a(1+\cos\theta)$</td>
+                  <td>面积 <span class="mask-target font-bold">$S = \dfrac{3}{2}\pi a^2$</span>，全周长 <span class="mask-target font-bold">$L = 8a$</span></td>
+                </tr>
+                <tr>
+                  <td class="font-bold">摆线一拱 $t\in[0,2\pi]$</td>
+                  <td>面积 <span class="mask-target font-bold">$S = 3\pi a^2$</span>，一拱弧长 <span class="mask-target font-bold">$L = 8a$</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 第 5 章：考场核弹——卡西欧计算器 ∫dx 秒杀几何应用 -->
+      <!-- ================================================================= -->
+      <section id="sec-5" class="scroll-mt-20 space-y-4">
+        <div class="flex items-center justify-between border-b-2 border-[#047857] dark:border-emerald-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第 5 章：考场核弹——卡西欧计算器 <code class="font-mono">∫dx</code> 秒杀几何应用</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="print-card rounded-xl bg-emerald-50/75 dark:bg-emerald-950/25 border-l-4 border-[#047857] p-4 space-y-1.5">
+            <div class="font-bold text-[#047857] dark:text-emerald-300">1. 剥离 $\pi$ 法（必学！）</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+              算旋转体体积时，<strong>不要把 $\pi$ 敲进积分里！</strong>只算定积分系数（如按 $\int_0^1(x-x^4)\,dx$ 直接显示精确分数 <code class="font-mono font-bold">3/10</code>），手补一个 $\pi$ 秒选 $\frac{3}{10}\pi$！敲入 $\pi$ 会变小数反而多一步对照。
+            </p>
+          </div>
+
+          <div class="print-card rounded-xl bg-emerald-50/75 dark:bg-emerald-950/25 border-l-4 border-[#047857] p-4 space-y-1.5">
+            <div class="font-bold text-[#047857] dark:text-emerald-300">2. <code class="font-mono">SHIFT + SOLVE</code> 秒找交点</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+              遇到复杂曲线交点不确定上下限时，直接输入方程按 <code class="font-mono font-bold">SHIFT + CALC (SOLVE)</code> 求近似交点。
+            </p>
+          </div>
+
+          <div class="print-card rounded-xl bg-emerald-50/75 dark:bg-emerald-950/25 border-l-4 border-[#047857] p-4 space-y-1.5">
+            <div class="font-bold text-[#047857] dark:text-emerald-300">3. 参数型题目（含 $a,b$）赋特值法</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+              令 $a=1,\ b=2$（<strong>千万别让 $a=b=1$</strong>，否则分不清 $a^2b$ 和 $ab^2$！），算出数值直接对比四个选项。
+            </p>
+          </div>
+
+          <div class="print-card rounded-xl bg-red-50/80 dark:bg-red-950/30 border-l-4 border-[#dc2626] p-4 space-y-1.5">
+            <div class="font-bold text-[#dc2626] dark:text-red-400">4. 极坐标/弧长必切弧度制 <code class="font-mono">R (RAD)</code></div>
+            <p class="text-red-950 dark:text-red-200 leading-relaxed">
+              凡涉及 $\sin, \cos$ 和极坐标 $\theta\in[0,2\pi]$，计算器屏幕顶部必须显示 <strong><code class="font-mono">R</code></strong>，角度制 <code class="font-mono">D</code> 必错！
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 第 6 章：8 道注电真题级交互单选精练 -->
+      <!-- ================================================================= -->
+      <section id="sec-6" class="scroll-mt-20 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#1e3a8a] dark:border-blue-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第 6 章：8 道注电真题级交互单选精练</h3>
+          <div class="no-print flex flex-wrap items-center gap-2 text-xs">
+            <span id="quiz-score" class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 font-semibold text-slate-800 dark:text-slate-200">
+              已做 0/8 · 正确 0 · 正确率 0%
+            </span>
+            <button id="wrong-only-btn" type="button"
+              class="px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">
+              仅看错题：关
+            </button>
+            <button id="reset-quiz-btn" type="button"
+              class="px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">
+              重置重做
+            </button>
+          </div>
+        </div>
+
+        <div id="wrong-empty-msg" class="hidden p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs sm:text-sm text-[#047857] dark:text-emerald-300 text-center">
+          当前没有错题！点击「仅看错题：开」可返回全部题目。
+        </div>
+
+        <div id="quiz-container" class="space-y-4">
+          <!-- 题 1 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-qid="q1" data-answer="B">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a8a] dark:text-blue-400">【题 1 · X-型面积基础】</span>
+              由曲线 $y=x^2$ 与直线 $y=2x$ 所围成的平面图形的面积为（ ）。
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $\frac{2}{3}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $\frac{4}{3}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $\frac{8}{3}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $4$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-[#047857] dark:text-emerald-400">正确答案：B</div>
+              <div><strong>【本质思路】</strong>联立 $x^2=2x$ 得交点 $x=0, 2$。在 $[0,2]$ 上直线 $y=2x$ 在抛物线 $y=x^2$ 上方，故 $S = \int_0^2 (2x - x^2)\,dx = \left[x^2 - \frac{1}{3}x^3\right]_0^2 = 4 - \frac{8}{3} = \frac{4}{3}$。</div>
+              <div class="text-[#047857] dark:text-emerald-300"><strong>【30秒考场速解】</strong>计算器直接按 <code class="font-mono font-bold">∫(2X-X², 0, 2)</code> 得 <code class="font-mono">4/3</code>；也可用阿基米德弓形结论验算。</div>
+              <div class="text-[#dc2626] dark:text-red-400"><strong>【易错避坑】</strong>注意“上减下”别写反成 $x^2-2x$（面积必为正数）。</div>
+            </div>
+          </article>
+
+          <!-- 题 2 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-qid="q2" data-answer="C">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a8a] dark:text-blue-400">【题 2 · Y-型选型提速】</span>
+              由抛物线 $y^2=2x$ 与直线 $y=x-4$ 所围成的平面图形的面积为（ ）。
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $12$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $16$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $18$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $24$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-[#047857] dark:text-emerald-400">正确答案：C</div>
+              <div><strong>【本质思路】</strong>联立得 $y^2=2(y+4) \Rightarrow y=-2, 4$。选 Y-型右减左：$S = \int_{-2}^4 \left(y+4 - \frac{1}{2}y^2\right)dy = 18$。</div>
+              <div class="text-[#047857] dark:text-emerald-300"><strong>【30秒考场速解】</strong>看到 $y^2=2x$ 立刻改写 $x=\frac{1}{2}y^2$ 选 Y-型，计算器按 <code class="font-mono font-bold">∫(X+4-0.5X², -2, 4)</code> 5 秒出 <code class="font-mono">18</code>。</div>
+              <div class="text-[#dc2626] dark:text-red-400"><strong>【易错避坑】</strong>用 X-型要在 $x=2$ 处拆成两段，费时且极易算错！</div>
+            </div>
+          </article>
+
+          <!-- 题 3 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-qid="q3" data-answer="A">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a8a] dark:text-blue-400">【题 3 · 绕 $x$ 轴垫圈体积·必考避坑】</span>
+              由曲线 $y=x^2$ 与 $y=\sqrt{x}$ 所围成的平面图形绕 $x$ 轴旋转一周所得旋转体的体积为（ ）。
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $\frac{3}{10}\pi$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $\frac{9}{70}\pi$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $\frac{1}{3}\pi$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $\frac{3}{5}\pi$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-[#047857] dark:text-emerald-400">正确答案：A</div>
+              <div><strong>【本质思路】</strong>交点 $x=0,1$，区间内 $\sqrt{x}\ge x^2$，垫圈法 $V_x = \pi\int_0^1 \left[(\sqrt{x})^2 - (x^2)^2\right]dx = \pi\left(\frac{1}{2}-\frac{1}{5}\right) = \frac{3}{10}\pi$。</div>
+              <div class="text-[#047857] dark:text-emerald-300"><strong>【30秒考场速解】</strong>剥离 $\pi$，计算器按 <code class="font-mono font-bold">∫(X - X⁴, 0, 1)</code> 直接显示 <code class="font-mono">3/10</code>，补 $\pi$ 秒选 A。</div>
+              <div class="text-[#dc2626] dark:text-red-400"><strong>【易错避坑】</strong>错选 B 的人把垫圈公式误写成了“差的平方” $\pi\int_0^1(\sqrt{x}-x^2)^2 dx$！</div>
+            </div>
+          </article>
+
+          <!-- 题 4 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-qid="q4" data-answer="B">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a8a] dark:text-blue-400">【题 4 · 绕 $y$ 轴柱壳法秒杀】</span>
+              由曲线 $y=\sin x$ ($0 \le x \le \pi$) 与 $x$ 轴所围成的平面图形绕 $y$ 轴旋转一周所得旋转体的体积为（ ）。
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $\pi^2$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $2\pi^2$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $\frac{\pi^2}{2}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $4\pi$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-[#047857] dark:text-emerald-400">正确答案：B</div>
+              <div><strong>【本质思路】</strong>$y=\sin x$ 反解极麻烦，直接上柱壳法：$V_y = 2\pi\int_0^\pi x\sin x\,dx$。分部积分得 $\int_0^\pi x\sin x\,dx = [-x\cos x + \sin x]_0^\pi = \pi$，故 $V_y = 2\pi^2$。</div>
+              <div class="text-[#047857] dark:text-emerald-300"><strong>【30秒考场速解】</strong>计算器切 <strong>RAD</strong>，按 <code class="font-mono font-bold">∫(X sin X, 0, π)</code> 得 <code class="font-mono">3.14159 (π)</code>，乘 $2\pi$ 得 $2\pi^2$。</div>
+              <div class="text-[#dc2626] dark:text-red-400"><strong>【易错避坑】</strong>切记柱壳法前面系数是 $2\pi$ 不是 $\pi$（否则误选 A）；计算器务必切到 RAD 模式！</div>
+            </div>
+          </article>
+
+          <!-- 题 5 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-qid="q5" data-answer="B">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a8a] dark:text-blue-400">【题 5 · 绕非坐标轴旋转·高频进阶】</span>
+              由曲线 $y=x^2$、直线 $x=1$ 与 $x$ 轴所围成的平面图形绕直线 $y=-1$ 旋转一周所得旋转体的体积为（ ）。
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $\frac{1}{5}\pi$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $\frac{13}{15}\pi$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $\frac{28}{15}\pi$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $\frac{8}{15}\pi$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-[#047857] dark:text-emerald-400">正确答案：B</div>
+              <div><strong>【本质思路】</strong>到旋转轴 $y=-1$ 的外半径 $R=x^2-(-1)=x^2+1$，内半径 $r=0-(-1)=1$。故 $V = \pi\int_0^1 \left[(x^2+1)^2 - 1^2\right]dx = \pi\int_0^1 (x^4+2x^2)\,dx = \pi\left(\frac{1}{5}+\frac{2}{3}\right) = \frac{13}{15}\pi$。</div>
+              <div class="text-[#047857] dark:text-emerald-300"><strong>【30秒考场速解】</strong>剥离 $\pi$，计算器按 <code class="font-mono font-bold">∫((X²+1)²-1, 0, 1)</code> 秒出 <code class="font-mono">13/15</code>。</div>
+              <div class="text-[#dc2626] dark:text-red-400"><strong>【易错避坑】</strong>选 C 是忘了减去内圆空洞 $1^2$，选 A 是误按绕 $x$ 轴算！</div>
+            </div>
+          </article>
+
+          <!-- 题 6 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-qid="q6" data-answer="B">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a8a] dark:text-blue-400">【题 6 · 极坐标面积】</span>
+              心形线 $r=a(1+\cos\theta)$ ($a>0$) 所围成的平面图形的面积为（ ）。
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $\pi a^2$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $\frac{3}{2}\pi a^2$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $2\pi a^2$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $3\pi a^2$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-[#047857] dark:text-emerald-400">正确答案：B</div>
+              <div><strong>【本质思路】</strong>利用上下对称性，$S = 2\cdot\frac{1}{2}\int_0^\pi a^2(1+\cos\theta)^2 d\theta = a^2\int_0^\pi(1+2\cos\theta+\cos^2\theta)d\theta = a^2\left(\pi + 0 + \frac{\pi}{2}\right) = \frac{3}{2}\pi a^2$。</div>
+              <div class="text-[#047857] dark:text-emerald-300"><strong>【30秒考场速解】</strong>背熟心形线结论 $S=\frac{3}{2}\pi a^2$；或令 $a=1$ 用计算器 RAD 模式直接算 $\int_0^\pi (1+\cos X)^2 dX \approx 4.7124 = \frac{3}{2}\pi$。</div>
+              <div class="text-[#dc2626] dark:text-red-400"><strong>【易错避坑】</strong>忘记极坐标面积公式前的 $\frac{1}{2}$，或者把全周 $[0,2\pi]$ 当成 $[0,\pi]$ 又乘了 2 导致错选 D。</div>
+            </div>
+          </article>
+
+          <!-- 题 7 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-qid="q7" data-answer="A">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a8a] dark:text-blue-400">【题 7 · 平面曲线弧长】</span>
+              曲线 $y=\frac{2}{3}x^{\frac{3}{2}}$ 上对应于 $x \in [0, 3]$ 的一段弧长为（ ）。
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $\frac{14}{3}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $\frac{16}{3}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $\frac{7}{3}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $7$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-[#047857] dark:text-emerald-400">正确答案：A</div>
+              <div><strong>【本质思路】</strong>先求导 $y' = x^{\frac{1}{2}}$，代入直角坐标弧长公式：$L = \int_0^3 \sqrt{1+x}\,dx = \left[\frac{2}{3}(1+x)^{\frac{3}{2}}\right]_0^3 = \frac{2}{3}(4^{\frac{3}{2}} - 1^{\frac{3}{2}}) = \frac{2}{3}(8 - 1) = \frac{14}{3}$。</div>
+              <div class="text-[#047857] dark:text-emerald-300"><strong>【30秒考场速解】</strong>口算 $y'=\sqrt{x}$ 后，计算器直接按 <code class="font-mono font-bold">∫(√(1+X), 0, 3)</code> 出 <code class="font-mono">14/3</code>。</div>
+              <div class="text-[#dc2626] dark:text-red-400"><strong>【易错避坑】</strong>千万别忘掉下限 $x=0$ 代入 $(1+x)^{3/2}$ 后是 $1$ 而不是 $0$，否则误选 B！</div>
+            </div>
+          </article>
+
+          <!-- 题 8 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-qid="q8" data-answer="B">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a8a] dark:text-blue-400">【题 8 · 椭圆旋转椭球体体积】</span>
+              由椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ ($a>0,b>0$) 所围成的平面图形绕 $x$ 轴旋转一周所得旋转体的体积为（ ）。
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $\frac{4}{3}\pi a^2 b$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $\frac{4}{3}\pi ab^2$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $\frac{2}{3}\pi ab^2$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $2\pi ab^2$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-[#047857] dark:text-emerald-400">正确答案：B</div>
+              <div><strong>【本质思路】</strong>由 $y^2 = b^2\left(1-\frac{x^2}{a^2}\right)$ 及偶函数性质：$V_x = 2\pi b^2 \int_0^a \left(1-\frac{x^2}{a^2}\right)dx = 2\pi b^2\left(a - \frac{a}{3}\right) = \frac{4}{3}\pi ab^2$。</div>
+              <div class="text-[#047857] dark:text-emerald-300"><strong>【30秒考场速解】</strong>口诀「绕谁转谁一次方」：绕 $x$ 轴则 $a$ 是一次方、$b$ 平方，再用球体特例 $a=b=R \Rightarrow \frac{4}{3}\pi R^3$ 验证系数 $\frac{4}{3}$，5 秒锁定 B！</div>
+              <div class="text-[#dc2626] dark:text-red-400"><strong>【易错避坑】</strong>把绕 $x$ 轴和绕 $y$ 轴搞反会错选 A；忘了对称区间乘 2 会错选 C。</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 第 7 章：个人复盘随手记 -->
+      <!-- ================================================================= -->
+      <section id="sec-7" class="no-print scroll-mt-20 pb-14">
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="personal-notes" class="font-bold text-sm sm:text-base text-[#1e3a8a] dark:text-blue-400">
+              📝 第 7 章：个人复盘随手记（自动保存至本地浏览器）
+            </label>
+            <div class="flex items-center gap-2 text-xs">
+              <span id="notes-count" class="text-slate-500">0 字</span>
+              <span id="save-status" class="text-[#047857] dark:text-emerald-400">已就绪</span>
+              <button id="export-notes-btn" type="button"
+                class="px-2.5 py-1 rounded-md bg-[#1e3a8a] hover:bg-[#172554] text-white font-medium transition">
+                导出 .txt
+              </button>
+              <button id="clear-notes-btn" type="button"
+                class="px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 hover:bg-red-50 dark:hover:bg-red-950/40 text-[#dc2626] dark:text-red-400 font-medium transition">
+                一键清空
+              </button>
+            </div>
+          </div>
+          <textarea id="personal-notes" rows="5"
+            placeholder="记下你容易混淆的垫圈/柱壳公式、绕非坐标轴旋转半径的画图技巧，或计算器剥离 π 的心得……"
+            class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 p-3 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]"></textarea>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================= 交互脚本（独立 localStorage 键名 zhudian_math_04_*） ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const KEYS = {
+        theme: 'zhudian_math_04_theme',
+        sprint: 'zhudian_math_04_sprint',
+        quiz: 'zhudian_math_04_quiz',
+        notes: 'zhudian_math_04_notes'
+      };
+
+      document.addEventListener('DOMContentLoaded', function () {
+        // 1. KaTeX 自动渲染
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+
+        // 2. 顶部细长阅读进度条
+        const progressEl = document.getElementById('read-progress');
+        window.addEventListener('scroll', () => {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          progressEl.style.width = pct + '%';
+        }, { passive: true });
+
+        // 3. 深色/浅色主题切换
+        const html = document.documentElement;
+        try {
+          if (localStorage.getItem(KEYS.theme) === 'dark') {
+            html.classList.add('dark');
+          }
+        } catch (e) {}
+        document.getElementById('theme-toggle').addEventListener('click', function () {
+          html.classList.toggle('dark');
+          try {
+            localStorage.setItem(KEYS.theme, html.classList.contains('dark') ? 'dark' : 'light');
+          } catch (e) {}
+        });
+
+        // 4. 「完整精学 / 考前速背」一键切换 + 持久化
+        const sprintBtn = document.getElementById('sprint-mode-btn');
+        function setSprintUI(isSprint) {
+          document.body.classList.toggle('sprint-mode', isSprint);
+          sprintBtn.textContent = isSprint ? '考前速背' : '完整精学';
+          sprintBtn.classList.toggle('bg-amber-100', isSprint);
+          sprintBtn.classList.toggle('text-amber-900', isSprint);
+          sprintBtn.classList.toggle('border-amber-400', isSprint);
+          sprintBtn.classList.toggle('bg-purple-50', !isSprint);
+          sprintBtn.classList.toggle('text-[#6d28d9]', !isSprint);
+          sprintBtn.classList.toggle('border-purple-300', !isSprint);
+          if (!isSprint) {
+            document.querySelectorAll('.manual-open').forEach(el => el.classList.remove('manual-open'));
+          }
+        }
+        try {
+          if (localStorage.getItem(KEYS.sprint) === '1') setSprintUI(true);
+        } catch (e) {}
+
+        sprintBtn.addEventListener('click', function () {
+          const next = !document.body.classList.contains('sprint-mode');
+          setSprintUI(next);
+          try { localStorage.setItem(KEYS.sprint, next ? '1' : '0'); } catch (e) {}
+        });
+
+        document.querySelectorAll('.collapsible-header').forEach(header => {
+          header.addEventListener('click', () => {
+            if (document.body.classList.contains('sprint-mode')) {
+              const card = header.closest('.collapsible-card');
+              if (card) card.classList.toggle('manual-open');
+            }
+          });
+        });
+
+        // 5. 「遮罩自测」开关（.mask-target）
+        const reviewBtn = document.getElementById('review-mode-btn');
+        reviewBtn.addEventListener('click', function () {
+          const on = document.body.classList.toggle('review-mode');
+          reviewBtn.textContent = on ? '遮罩自测：开' : '遮罩自测：关';
+          reviewBtn.classList.toggle('bg-amber-100', on);
+          reviewBtn.classList.toggle('text-amber-900', on);
+          reviewBtn.classList.toggle('border-amber-400', on);
+          if (!on) {
+            document.querySelectorAll('.mask-target.revealed').forEach(el => el.classList.remove('revealed'));
+          }
+        });
+        document.querySelectorAll('.mask-target').forEach(el => {
+          el.addEventListener('click', () => {
+            if (document.body.classList.contains('review-mode')) {
+              el.classList.toggle('revealed');
+            }
+          });
+        });
+
+        // 6. 导出 PDF / 打印
+        document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+        // 7. 移动端目录折叠 & 滚动高亮
+        const sidebar = document.getElementById('sidebar-toc');
+        const backdrop = document.getElementById('mobile-backdrop');
+        const tocBtn = document.getElementById('mobile-toc-btn');
+        const closeToc = () => {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.classList.add('hidden');
+        };
+        tocBtn.addEventListener('click', () => {
+          const closed = sidebar.classList.contains('-translate-x-full');
+          sidebar.classList.toggle('-translate-x-full', !closed);
+          backdrop.classList.toggle('hidden', !closed);
+        });
+        backdrop.addEventListener('click', closeToc);
+        sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', closeToc));
+
+        const sections = document.querySelectorAll('section[id]');
+        const tocLinks = document.querySelectorAll('.toc-link');
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              tocLinks.forEach(link => {
+                const active = link.getAttribute('href') === '#' + id;
+                link.classList.toggle('bg-blue-50', active);
+                link.classList.toggle('dark:bg-blue-950/60', active);
+                link.classList.toggle('text-[#1e3a8a]', active);
+                link.classList.toggle('dark:text-blue-300', active);
+                link.classList.toggle('font-bold', active);
+              });
+            }
+          });
+        }, { rootMargin: '-15% 0px -70% 0px' });
+        sections.forEach(s => observer.observe(s));
+
+        // 8. 8 道真题交互 + 持久化 + 仅看错题 + 重置重做
+        const cards = document.querySelectorAll('.quiz-card');
+        const scoreEl = document.getElementById('quiz-score');
+        const wrongOnlyBtn = document.getElementById('wrong-only-btn');
+        const resetBtn = document.getElementById('reset-quiz-btn');
+        const wrongEmptyMsg = document.getElementById('wrong-empty-msg');
+        let wrongOnly = false;
+        let savedQuiz = {};
+
+        try {
+          savedQuiz = JSON.parse(localStorage.getItem(KEYS.quiz) || '{}');
+        } catch (e) {
+          savedQuiz = {};
+        }
+
+        function persistQuiz() {
+          try { localStorage.setItem(KEYS.quiz, JSON.stringify(savedQuiz)); } catch (e) {}
+        }
+
+        function applyWrongFilter() {
+          let visibleCount = 0;
+          cards.forEach(card => {
+            const isWrong = card.dataset.userOpt && card.dataset.userOpt !== card.dataset.answer;
+            if (wrongOnly) {
+              card.classList.toggle('hidden', !isWrong);
+              if (isWrong) visibleCount++;
+            } else {
+              card.classList.remove('hidden');
+              visibleCount++;
+            }
+          });
+          wrongEmptyMsg.classList.toggle('hidden', !(wrongOnly && visibleCount === 0));
+        }
+
+        function updateScore() {
+          let answered = 0;
+          let correct = 0;
+          cards.forEach(card => {
+            if (card.dataset.userOpt) {
+              answered++;
+              if (card.dataset.userOpt === card.dataset.answer) correct++;
+            }
+          });
+          const rate = answered ? Math.round((correct / answered) * 100) : 0;
+          scoreEl.textContent = `已做 ${answered}/${cards.length} · 正确 ${correct} · 正确率 ${rate}%`;
+          if (wrongOnly) applyWrongFilter();
+        }
+
+        function markCard(card, chosen) {
+          const correctOpt = card.dataset.answer;
+          const explain = card.querySelector('.quiz-explain');
+          const buttons = card.querySelectorAll('.opt-btn');
+          card.dataset.userOpt = chosen;
+
+          buttons.forEach(b => {
+            const opt = b.dataset.opt;
+            b.classList.remove('hover:bg-slate-50', 'dark:hover:bg-slate-800');
+            if (opt === correctOpt) {
+              b.classList.add('bg-emerald-50', 'dark:bg-emerald-950/50', 'border-[#047857]', 'text-[#047857]', 'dark:text-emerald-300', 'font-bold');
+            } else if (opt === chosen && chosen !== correctOpt) {
+              b.classList.add('bg-red-50', 'dark:bg-red-950/50', 'border-[#dc2626]', 'text-[#dc2626]', 'dark:text-red-300', 'font-bold');
+            }
+          });
+          explain.classList.remove('hidden');
+        }
+
+        cards.forEach(card => {
+          const qid = card.dataset.qid;
+          if (savedQuiz[qid]) {
+            markCard(card, savedQuiz[qid]);
+          }
+          card.querySelectorAll('.opt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (card.dataset.userOpt) return;
+              const chosen = btn.dataset.opt;
+              markCard(card, chosen);
+              savedQuiz[qid] = chosen;
+              persistQuiz();
+              updateScore();
+            });
+          });
+        });
+        updateScore();
+
+        wrongOnlyBtn.addEventListener('click', () => {
+          wrongOnly = !wrongOnly;
+          wrongOnlyBtn.textContent = wrongOnly ? '仅看错题：开' : '仅看错题：关';
+          wrongOnlyBtn.classList.toggle('bg-red-50', wrongOnly);
+          wrongOnlyBtn.classList.toggle('text-[#dc2626]', wrongOnly);
+          wrongOnlyBtn.classList.toggle('border-red-400', wrongOnly);
+          applyWrongFilter();
+        });
+
+        resetBtn.addEventListener('click', () => {
+          wrongOnly = false;
+          wrongOnlyBtn.textContent = '仅看错题：关';
+          wrongOnlyBtn.classList.remove('bg-red-50', 'text-[#dc2626]', 'border-red-400');
+          wrongEmptyMsg.classList.add('hidden');
+          savedQuiz = {};
+          try { localStorage.removeItem(KEYS.quiz); } catch (e) {}
+          cards.forEach(card => {
+            delete card.dataset.userOpt;
+            card.classList.remove('hidden');
+            card.querySelector('.quiz-explain').classList.add('hidden');
+            card.querySelectorAll('.opt-btn').forEach(b => {
+              b.className = 'opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition';
+            });
+          });
+          updateScore();
+        });
+
+        // 9. 个人复盘随手记（自动保存 + 字数统计 + 导出 .txt + 二次点击清空）
+        const notesEl = document.getElementById('personal-notes');
+        const notesCountEl = document.getElementById('notes-count');
+        const saveStatus = document.getElementById('save-status');
+        const clearBtn = document.getElementById('clear-notes-btn');
+
+        function updateNotesCount() {
+          notesCountEl.textContent = `${notesEl.value.length} 字`;
+        }
+
+        try {
+          const saved = localStorage.getItem(KEYS.notes);
+          if (saved) notesEl.value = saved;
+        } catch (e) {}
+        updateNotesCount();
+
+        let saveTimer = null;
+        notesEl.addEventListener('input', () => {
+          updateNotesCount();
+          saveStatus.textContent = '保存中...';
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(() => {
+            try {
+              localStorage.setItem(KEYS.notes, notesEl.value);
+              saveStatus.textContent = '已自动保存';
+            } catch (e) {
+              saveStatus.textContent = '保存受限';
+            }
+          }, 300);
+        });
+
+        let clearArmed = false;
+        let clearTimer = null;
+        clearBtn.addEventListener('click', () => {
+          if (!clearArmed) {
+            clearArmed = true;
+            clearBtn.textContent = '再点确认清空';
+            clearTimer = setTimeout(() => {
+              clearArmed = false;
+              clearBtn.textContent = '一键清空';
+            }, 3000);
+          } else {
+            clearTimeout(clearTimer);
+            clearArmed = false;
+            clearBtn.textContent = '一键清空';
+            notesEl.value = '';
+            updateNotesCount();
+            try { localStorage.removeItem(KEYS.notes); } catch (e) {}
+            saveStatus.textContent = '已清空';
+          }
+        });
+
+        document.getElementById('export-notes-btn').addEventListener('click', () => {
+          const content = notesEl.value.trim() || '（暂无复盘笔记内容）';
+          const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = '注电数学_专题04_定积分几何应用_复盘笔记.txt';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
