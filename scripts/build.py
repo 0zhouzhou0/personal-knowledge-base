@@ -22,6 +22,7 @@ PDF_DIR = ROOT / "pdf"
 PUBLIC = ROOT / "public"
 SHANGHAI = ZoneInfo("Asia/Shanghai")
 CARD_SUFFIXES = {".pdf", ".html", ".htm"}
+RESOURCE_DIR = "resources"
 
 
 def upload_date(path: Path) -> str:
@@ -62,11 +63,14 @@ def discover() -> tuple[list[dict], list[Path]]:
             with path.open("rb") as handle:
                 if handle.read(5) != b"%PDF-":
                     raise SystemExit(f"{path.relative_to(ROOT)} is not a PDF")
-        if suffix in CARD_SUFFIXES:
+        if suffix in CARD_SUFFIXES and rel.parts[0] != RESOURCE_DIR:
             cards.append(
                 {
                     "rel": rel.as_posix(),
-                    "name": rel.with_suffix("").as_posix(),
+                    "name": rel.stem,
+                "category": rel.parts[0] if len(rel.parts) > 1 else "",
+                "folder": rel.parent.as_posix() if len(rel.parts) > 1 else "",
+                "format": "PDF" if suffix == ".pdf" else "HTML",
                     "date": upload_date(path),
                     "path": path,
                 }
@@ -93,11 +97,19 @@ def href_for(rel: str) -> str:
 
 def write_index(items: list[dict]) -> None:
     cards = []
+    categories = sorted({item["category"] for item in items if item["category"]})
+    if any(not item["category"] for item in items):
+        categories.append("")
+    options = ['<option value="all">全部分类</option>']
+    for category in categories:
+        options.append(f'<option value="folder:{esc(category)}">{esc(category or "未分类")}</option>')
+    category_options = "\n".join(options)
     for item in items:
         cards.append(
-            "        <li>\n"
+            f'        <li data-category="folder:{esc(item["category"])}">\n'
             f'          <a href="{href_for(item["rel"])}">\n'
-            f'            <span class="kicker">{esc(item["date"])}</span>\n'
+            f'            <span class="kicker"><span class="tag">{esc(item["format"])}</span> '
+            f'{esc(item["folder"] or "未分类")} · {esc(item["date"])}</span>\n'
             f'            <span class="name">{esc(item["name"])}</span>\n'
             "          </a>\n"
             "        </li>"
@@ -111,6 +123,7 @@ def write_index(items: list[dict]) -> None:
   <meta name="theme-color" content="#f6f9f7">
   <title>笔记 · Zhongjie Yang</title>
   <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/catalog.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -124,7 +137,17 @@ def write_index(items: list[dict]) -> None:
         <h1>把读过的，留成能回看的。</h1>
         <p class="lede">个人知识库。这里列出仓库里的 PDF 和网页，点开即可阅读。</p>
       </section>
-      <ol class="catalog">
+      <section class="filters" id="filters" hidden aria-label="文档筛选">
+        <label for="search">搜索标题或文件夹</label>
+        <input id="search" type="search" placeholder="例如：泰勒、自动控制" autocomplete="off">
+        <label for="category">学科分类</label>
+        <select id="category">
+{category_options}
+        </select>
+      </section>
+      <p class="result-count" id="result-count" aria-live="polite">共 {len(items)} 篇文档</p>
+      <p id="empty-result" hidden>没有匹配的文档。</p>
+      <ol class="catalog" id="catalog">
 {listing}
       </ol>
     </main>
@@ -139,7 +162,8 @@ def write_index(items: list[dict]) -> None:
 def install_assets() -> None:
     target = PUBLIC / "assets"
     target.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(ROOT / "web" / "site.css", target / "site.css")
+    for name in ("site.css", "catalog.js"):
+        shutil.copy2(ROOT / "web" / name, target / name)
 
 
 def copy_file(path: Path, rel: str) -> None:

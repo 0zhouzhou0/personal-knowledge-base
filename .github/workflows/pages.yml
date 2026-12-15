@@ -5,7 +5,7 @@ name: Site
 
 on:
   push:
-    branches: [main, master, uy]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -26,7 +26,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Build the PDF catalog
+      - name: Test catalog
+        run: python3 -m unittest discover -s tests -p "test_*.py"
+
+      - name: Build the document catalog
         run: make
 
       - name: Upload Pages artifact

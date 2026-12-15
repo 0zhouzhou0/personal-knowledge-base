@@ -1,26 +1,19 @@
-# Operator notes
+# 知识库维护规范
 
-The owner uploads PDFs and HTML files. The site lists those files. This file is for the assistant.
+## 发布
+- 仅 pdf/ 下的 PDF、HTML、HTM 自动生成卡片。一级目录是分类，根目录为未分类；多级目录显示完整路径。
+- 作者自行决定分类和上传位置。不要擅自移动、重命名、删除原有文档，不维护手工分类表。
+- pdf/resources/ 是公共资源，不生成卡片。以 . 或 _ 开头的路径不发布。其余附件会复制，请勿放入秘密、私有源文件或不需要发布的内容。
+- public/ 为生成目录，禁止手工修改；push main 自动发布。
+- 网站不使用数据库、后端、在线编辑器或大型前端框架。Python + Git + Make 即可构建。
+- notes/、template/、assets/ 是旧 Typst 源文件；保留。新 PDF 尽量把可编辑源及必要资源保存在 sources/，不发布。无需重复保存 HTML 源。
 
-## Layout
-
-- `pdf/` — the files the site shows. Subfolders are allowed. A file or folder whose name starts with `.` or `_` is ignored. `.pdf`, `.html`, and `.htm` each get a card. Other files in the folder are copied next to them so a page can use its own stylesheet, script, or image. They do not get a card.
-- `web/site.css` — catalog chrome. System Chinese fonts only. Do not copy font files into `public/` or add `@font-face`.
-- `public/` — build output. Do not edit it. It is gitignored.
-- `notes/`, `template/`, `assets/` — the earlier Typst sources. The site does not compile or list them. A note appears only after its PDF is placed in `pdf/`.
-
-## Add a file
-
-Put the PDF or HTML file in `pdf/` and push `main`. The card title is the file name without its extension. The date under it is the day that file was first added to git, shown in Asia/Shanghai. Replacing the file keeps that first date. A card links straight at the file; the browser shows the PDF or the page. Do not add a viewer.
-
-Do not add a browser editor or an SVG reader.
-
-## Build
-
-```sh
-make
-```
-
-`scripts/build.py` copies `pdf/` to `public/pdf/` and writes `public/index.html`. It needs Python 3 and git history so the upload date is the original add, not the latest commit. The Pages workflow checks out with `fetch-depth: 0` for that reason.
-
-Push `main` to publish. Do not push `uy`. The `github-pages` environment deploys only from `main`.
+## 文档制作
+- 优先参考 templates/article.html 的结构，但允许为不同主题定制视觉设计。
+- 数学用清晰的 LaTeX 公式、定义、推导、例题和总结；新网页优先本地 KaTeX，复杂不兼容公式可用本地 MathJax。不要依赖在线 CDN。
+- 电路图、框图、曲线优先 SVG；保留矢量和可编辑性，标注符号、单位、信号方向。公式和图表须核对。
+- 中文使用系统字体，适配手机、电脑和打印。长公式横向滚动，避免裁切。独立 HTML 优先使用内嵌 CSS/JS/SVG；外部附件使用相对路径，移动文档时校验链接。
+- 第三方库固定版本并保留许可证。日常构建禁止联网安装依赖。
+- 发布前检查内容、公式渲染、交互和链接。用本地 HTTP 服务器断开外网验证；不能验证时明确说明。
+- 旧 HTML CDN 迁移：一次性联网运行 scripts/localize_html.py（需要 Node/npm），检查差异、公式、样式、交互和打印，再提交资源及 HTML。不要在日常构建时运行。现有网页在迁移前保留原依赖，避免公式或排版失效。
+- 不修改笔记正文、计算结果或已有交互，除非作者要求。
