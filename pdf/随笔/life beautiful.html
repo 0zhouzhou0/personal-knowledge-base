@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f9f7">
+<title>life beautiful</title>
+<style>
+:root {
+  --ink: #1f2b28;
+  --quiet: #5c6d68;
+  --rule: #dce7e3;
+  --accent: #2f7d72;
+  --bg: #f6f9f7;
+  --serif: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "PMingLiU", "STSong", "Songti TC", serif;
+  --sans: "PingFang SC", "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 380px at 50% -18%, rgba(214, 238, 231, 0.8), transparent 68%),
+    var(--bg);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.9;
+  font-weight: 420;
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.page {
+  width: min(38rem, calc(100% - 2.4rem));
+  margin: 0 auto;
+  padding: max(1.6rem, env(safe-area-inset-top)) 0 max(3.5rem, env(safe-area-inset-bottom));
+}
+.back {
+  display: inline-block;
+  margin: 0 0 2.4rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  color: var(--quiet);
+}
+.back:hover { color: var(--accent); }
+.eyebrow {
+  margin: 0 0 0.7rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  color: var(--accent);
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  font-weight: 560;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+ol {
+  list-style: none;
+  margin: 2.2rem 0 0;
+  padding: 0;
+  counter-reset: note;
+}
+li {
+  position: relative;
+  counter-increment: note;
+  padding: 1.45rem 0 1.55rem 3.1rem;
+  border-top: 1px solid var(--rule);
+}
+li:last-child { border-bottom: 1px solid var(--rule); }
+li::before {
+  content: counter(note, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1.65rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+p { margin: 0; }
+.when {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--quiet);
+}
+@media (max-width: 520px) {
+  .page { width: min(38rem, calc(100% - 1.6rem)); }
+  body { font-size: 1.02rem; }
+  li { padding-left: 2.5rem; }
+}
+@media print {
+  html, body { background: white; }
+  .page { width: auto; margin: 0; padding: 0; }
+  .back { display: none; }
+  li { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../../index.html">← 笔记</a>
+  <p class="eyebrow">随笔</p>
+  <h1>life beautiful</h1>
+  <ol>
+    <li>
+      <p>不要过度追求工具。工具够用就行，省下的钱和纠结时间比那点体验提升值钱。<span class="when">（2026-12-07，2026-12-18 补充）</span></p>
+    </li>
+    <li>
+      <p>不可贪心，没有天上掉馅饼的。有一句话说，一切都在暗中标好了价格。<span class="when">（2026-12-10）</span></p>
+    </li>
+    <li>
+      <p>痴迷买墨水屏、苹果电脑也是过度追求工具，不要过度追求完美。<span class="when">（2026-12-18）</span></p>
+    </li>
+  </ol>
+</main>
+</body>
+</html>
