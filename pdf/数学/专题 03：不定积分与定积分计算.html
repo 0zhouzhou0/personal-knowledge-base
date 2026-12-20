@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>专题 03：不定积分与定积分计算（系统精学 + 注电应试指南）</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#1e3a5f',
+              light: '#2c5282',
+              dark: '#152a45',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+    }
+
+    /* KaTeX 块级公式移动端防溢出 */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.35rem 0;
+      margin: 0.45rem 0;
+    }
+
+    /* 遮罩自测模式（复习模式）：模糊 .cloak 元素，悬停或点击揭晓 */
+    body.review-mode .cloak {
+      filter: blur(6px);
+      background-color: rgba(30, 58, 95, 0.12);
+      border-radius: 4px;
+      padding: 0 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: filter 0.15s ease, background-color 0.15s ease;
+    }
+    body.review-mode .cloak:hover,
+    body.review-mode .cloak.revealed {
+      filter: none;
+      background-color: transparent;
+      user-select: auto;
+    }
+
+    /* 考前速背模式：自动折叠所有紫色本质直觉卡片与板书展开细节 */
+    body.sprint-mode .intuition-card:not(.manual-open) .intuition-body,
+    body.sprint-mode .board-card:not(.manual-open) .board-body {
+      display: none;
+    }
+    body.sprint-mode .intuition-card:not(.manual-open) .toggle-hint::after,
+    body.sprint-mode .board-card:not(.manual-open) .toggle-hint::after {
+      content: '（点击展开详情）';
+      font-weight: 400;
+      opacity: 0.75;
+    }
+
+    /* 表格紧凑高密度样式 */
+    .exam-table th {
+      font-weight: 600;
+      text-align: left;
+    }
+    .exam-table td, .exam-table th {
+      padding: 0.6rem 0.75rem;
+      vertical-align: top;
+    }
+
+    /* 打印 / 导出 PDF 优化 */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.5pt;
+      }
+      header,
+      aside,
+      #mobile-backdrop,
+      #read-progress-wrap,
+      .no-print {
+        display: none !important;
+      }
+      main {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      body.review-mode .cloak {
+        filter: none !important;
+        background: transparent !important;
+      }
+      body.sprint-mode .intuition-body,
+      body.sprint-mode .board-body {
+        display: block !important;
+      }
+      .quiz-explain {
+        display: block !important;
+      }
+      .quiz-card {
+        display: block !important;
+      }
+      section, .avoid-break, .quiz-card {
+        break-inside: avoid;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-[#1e293b] dark:bg-slate-950 dark:text-slate-100 antialiased">
+
+  <!-- ================= 顶部细长阅读进度条 ================= -->
+  <div id="read-progress-wrap" class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-200/70 dark:bg-slate-800/80">
+    <div id="read-progress" class="h-full w-0 bg-gradient-to-r from-[#1e3a5f] to-purple-600 transition-[width] duration-75"></div>
+  </div>
+
+  <!-- ================= 顶部粘性工具栏 ================= -->
+  <header class="fixed top-1 left-0 right-0 z-40 h-14 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
+      <!-- 左侧：移动端目录按钮 + 标题 -->
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="mobile-toc-btn" type="button" aria-label="打开目录"
+          class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+        </button>
+        <span class="px-2 py-0.5 rounded bg-[#1e3a5f] text-white text-xs font-bold shrink-0">注电·公基</span>
+        <h1 class="font-bold text-xs sm:text-sm md:text-base text-slate-900 dark:text-white truncate">
+          专题 03：不定积分与定积分计算（系统精学 + 应试指南）
+        </h1>
+      </div>
+
+      <!-- 右侧 4 个核心控制按钮 -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="sprint-mode-btn" type="button" title="一键折叠/展开所有【本质直觉】与【板书示范】"
+          class="px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-purple-300 dark:border-purple-700 bg-purple-50 dark:bg-purple-950/60 text-purple-800 dark:text-purple-200 hover:bg-purple-100 dark:hover:bg-purple-900 transition">
+          完整精学（含原理）
+        </button>
+
+        <button id="review-mode-btn" type="button" title="开启后模糊关键公式结论与口诀，点击或悬停核对"
+          class="px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          遮罩自测：关
+        </button>
+
+        <button id="print-btn" type="button"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#1e3a5f] hover:bg-[#152a45] text-white transition hidden md:inline-flex items-center gap-1">
+          <span>导出 PDF</span>
+        </button>
+
+        <button id="theme-toggle" type="button" aria-label="切换深色模式"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" />
+            <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 移动端遮罩 -->
+  <div id="mobile-backdrop" class="fixed inset-0 z-30 bg-slate-900/40 hidden lg:hidden"></div>
+
+  <!-- ================= 主体双栏布局 ================= -->
+  <div class="max-w-7xl mx-auto pt-16 flex">
+
+    <!-- 左侧固定目录导航 -->
+    <aside id="sidebar-toc"
+      class="fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-64 shrink-0 bg-white dark:bg-slate-900 lg:bg-transparent lg:dark:bg-transparent border-r border-slate-200 dark:border-slate-800 lg:border-r-0 p-4 overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-150">
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-2 mb-2">专题 03 目录</div>
+      <nav class="space-y-0.5 text-xs sm:text-[13px]" id="toc-nav">
+        <a href="#sec-0" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">考情地图：专题 03 定位</a>
+        <a href="#sec-1" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第一章：积分的本质直觉</a>
+        <a href="#sec-2" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第二章：18个基本积分公式全表</a>
+        <a href="#sec-3" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第三章：不定积分三大核心法</a>
+        <a href="#sec-4" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第四章：定积分性质与提速大招</a>
+        <a href="#sec-5" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第五章：广义积分与敛散秒杀</a>
+        <a href="#sec-6" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第六章：计算器核弹秒杀技巧</a>
+        <a href="#sec-7" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第七章：8道真题级单选精练</a>
+        <a href="#sec-8" class="toc-link block px-2.5 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800">第八章：个人复盘随手记</a>
+      </nav>
+
+      <!-- 语义色块图例 -->
+      <div class="mt-5 p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11.5px] space-y-1.5 text-slate-600 dark:text-slate-400">
+        <div class="font-bold text-slate-800 dark:text-slate-200 mb-1">语义色块图例</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-purple-600 shrink-0"></span>本质直觉与电气类比</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-[#1e3a5f] shrink-0"></span>核心公式与定理全表</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500 shrink-0"></span>不跳步板书示范</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-red-600 shrink-0"></span>注电高频失分雷区</div>
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600 shrink-0"></span>考场秒杀与计算器外挂</div>
+      </div>
+    </aside>
+
+    <!-- 右侧主内容区 -->
+    <main class="flex-1 min-w-0 max-w-[940px] px-4 sm:px-8 py-6 sm:py-8 space-y-12">
+
+      <!-- ================================================================= -->
+      <!-- 顶部考情地图（专题 03） -->
+      <!-- ================================================================= -->
+      <section id="sec-0" class="scroll-mt-20 space-y-4">
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="px-2.5 py-0.5 rounded bg-blue-50 text-[#1e3a5f] dark:bg-blue-950 dark:text-blue-300 text-xs font-bold border border-blue-200 dark:border-blue-800">
+              注册电气工程师 · 公共基础（上午卷）
+            </span>
+            <span class="px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 text-xs font-bold border border-emerald-200 dark:border-emerald-800">
+              高频核心章 · 固定占 2~3 分
+            </span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+            专题 03：不定积分与定积分计算（系统精学 + 注电应试指南）
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+              <div class="font-bold text-[#1e3a5f] dark:text-blue-400 mb-1">考情定位</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                注电公共基础上午卷高频核心章，固定占 <strong>2~3 分</strong>，且是<strong>专题 04（几何应用）、专题 07（重积分）、专题 09（微分方程）</strong>的绝对地基。
+              </p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+              <div class="font-bold text-purple-700 dark:text-purple-400 mb-1">高频命题指纹</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                不定积分凑微分与分部积分（“反对幂指三”）、对称区间<strong>“偶倍奇零”</strong>、变限积分求导、反常积分（广义积分）敛散性判定与计算。
+              </p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-red-50/60 dark:bg-red-950/30 border border-red-200/80 dark:border-red-900">
+              <div class="font-bold text-red-700 dark:text-red-400 mb-1">本节避坑提示</div>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                6 年没碰高数最容易把“求导公式”和“积分公式”的<strong>正负号</strong>搞反，务必配合<strong>遮罩自测</strong>和<strong>卡西欧计算器求导反验法</strong>彻底打通。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 第一章：积分的本质直觉（原函数与累积效应） -->
+      <!-- ================================================================= -->
+      <section id="sec-1" class="scroll-mt-20 space-y-5">
+        <div class="flex items-center justify-between border-b-2 border-[#1e3a5f] dark:border-blue-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第一章：积分的本质直觉（原函数与累积效应）</h3>
+          <span class="text-xs font-bold text-purple-700 dark:text-purple-400">底层思维重建</span>
+        </div>
+
+        <!-- 紫色【本质直觉】卡片 -->
+        <div class="intuition-card avoid-break rounded-xl bg-purple-50/75 dark:bg-purple-950/30 border-l-4 border-purple-600 p-4 sm:p-5 text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+          <div class="intuition-header cursor-pointer font-bold text-purple-900 dark:text-purple-300 flex items-center justify-between">
+            <span>💡【本质直觉】不定积分 vs 定积分——“倒放电影”与“净累积面积”</span>
+            <span class="toggle-hint text-xs"></span>
+          </div>
+          <div class="intuition-body mt-2.5 space-y-2.5">
+            <p>
+              <strong>1. 不定积分 = “倒放电影”（求导的逆运算）：</strong>
+              电气人最熟悉的场景：已知瞬时电流 $i(t)$ 反推电荷量 $q(t)$，或已知电容电流 $i(t)$ 反推电容电压 $u_C(t) = u_C(0) + \dfrac{1}{C}\int_0^t i(\tau)\,d\tau$。因为初始状态（初始电荷 / 初始电压 $u_C(0)$）不确定，所以原函数有无数条上下平行的曲线，<strong>不定积分结果必须带任意常数 $+C$</strong>！
+            </p>
+            <p>
+              <strong>2. 定积分 = “带正负号的净累积面积”：</strong>
+              定积分不再是函数，而是一个<strong>具体实数</strong>。就像正弦交流电，上半周期正面积、下半周期负面积，一个完整周期积分为 $0$（净电荷搬运量为 $0$）。
+            </p>
+            <p>
+              <strong>3. 牛顿-莱布尼茨公式（微积分基本定理）：</strong>
+              把“无限切细求面积”的笨办法，直接转化成“找到原函数代上下限相减”的秒杀公式！
+            </p>
+          </div>
+        </div>
+
+        <!-- 深蓝【核心公式】卡片 -->
+        <div class="print-card rounded-xl bg-blue-50/60 dark:bg-blue-950/30 border-l-4 border-[#1e3a5f] dark:border-blue-500 p-4 sm:p-5 text-xs sm:text-sm space-y-2">
+          <div class="font-bold text-[#1e3a5f] dark:text-blue-300">【核心定理】牛顿-莱布尼茨公式（微积分基本定理）</div>
+          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800 text-center text-base font-bold">
+            $$\int_a^b f(x)\,dx = \Big[F(x)\Big]_a^b = F(b) - F(a) \qquad \big(\text{其中 } F'(x) = f(x)\big)$$
+          </div>
+        </div>
+
+        <!-- 静态极简 SVG 示意图 1（左右双图） -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- 左图：原函数族 F(x)+C -->
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="text-xs sm:text-sm font-bold text-[#1e3a5f] dark:text-blue-400">图 1-A：原函数族 $F(x)+C$（上下平移，切线平行）</div>
+            <svg viewBox="0 0 320 175" class="w-full h-auto" aria-label="原函数族上下平移示意图">
+              <!-- 坐标轴 -->
+              <line x1="25" y1="150" x2="300" y2="150" stroke="#94a3b8" stroke-width="1.4" />
+              <line x1="45" y1="162" x2="45" y2="15" stroke="#94a3b8" stroke-width="1.4" />
+              <!-- 竖直虚线 x0 -->
+              <line x1="165" y1="150" x2="165" y2="25" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,3" />
+              <text x="159" y="165" font-size="11" fill="#64748b">x₀</text>
+              <!-- 三条平行曲线 -->
+              <path d="M 65 82 Q 165 65, 270 25" fill="none" stroke="#1e3a5f" stroke-width="2.2" />
+              <path d="M 65 112 Q 165 95, 270 55" fill="none" stroke="#2563eb" stroke-width="2.2" />
+              <path d="M 65 142 Q 165 125, 270 85" fill="none" stroke="#60a5fa" stroke-width="2.2" />
+              <!-- 相同 x0 处的三条平行切线 -->
+              <line x1="130" y1="68" x2="205" y2="48" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2" />
+              <line x1="130" y1="98" x2="205" y2="78" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2" />
+              <line x1="130" y1="128" x2="205" y2="108" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2" />
+              <circle cx="165" cy="59" r="3" fill="#dc2626" />
+              <circle cx="165" cy="89" r="3" fill="#dc2626" />
+              <circle cx="165" cy="119" r="3" fill="#dc2626" />
+              <!-- 标签 -->
+              <text x="273" y="28" font-size="10.5" fill="#1e3a5f" font-weight="600">C₂</text>
+              <text x="273" y="58" font-size="10.5" fill="#2563eb" font-weight="600">C₁</text>
+              <text x="273" y="88" font-size="10.5" fill="#60a5fa" font-weight="600">C₀</text>
+              <text x="58" y="28" font-size="10.5" fill="#dc2626" font-weight="600">同一 x₀ 处切线斜率完全一致</text>
+            </svg>
+          </div>
+
+          <!-- 右图：定积分净面积示意图 -->
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="text-xs sm:text-sm font-bold text-[#1e3a5f] dark:text-blue-400">图 1-B：定积分净面积 $\int_a^b f(x)\,dx = A_1 - A_2$</div>
+            <svg viewBox="0 0 320 175" class="w-full h-auto" aria-label="定积分净累积面积示意图">
+              <!-- x 轴 -->
+              <line x1="20" y1="92" x2="305" y2="92" stroke="#94a3b8" stroke-width="1.5" />
+              <!-- y 轴 -->
+              <line x1="40" y1="162" x2="40" y2="15" stroke="#94a3b8" stroke-width="1.4" />
+              <!-- 上半正面积 A1（浅绿填充） -->
+              <path d="M 60 92 Q 120 18, 180 92 Z" fill="#bbf7d0" fill-opacity="0.7" />
+              <!-- 下半负面积 A2（浅红填充） -->
+              <path d="M 180 92 Q 230 155, 280 92 Z" fill="#fecaca" fill-opacity="0.7" />
+              <!-- 曲线轮廓 -->
+              <path d="M 60 92 Q 120 18, 180 92 Q 230 155, 280 92" fill="none" stroke="#1e3a5f" stroke-width="2.4" />
+              <!-- 端点标注 -->
+              <text x="56" y="108" font-size="11" fill="#475569" font-weight="600">a</text>
+              <text x="278" y="108" font-size="11" fill="#475569" font-weight="600">b</text>
+              <text x="108" y="72" font-size="12" fill="#047857" font-weight="700">+A₁</text>
+              <text x="218" y="116" font-size="12" fill="#b91c1c" font-weight="700">-A₂</text>
+              <text x="150" y="25" font-size="11" fill="#1e3a5f" font-weight="700">净面积 = A₁ - A₂</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 第二章：18 个基本积分公式全表 -->
+      <!-- ================================================================= -->
+      <section id="sec-2" class="scroll-mt-20 space-y-5">
+        <div class="flex items-center justify-between border-b-2 border-[#1e3a5f] dark:border-blue-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第二章：18 个基本积分公式全表（零跳过，支持遮罩默背）</h3>
+          <span class="text-xs font-bold text-amber-700 dark:text-amber-400">考频 ★★★★★</span>
+        </div>
+
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden text-xs sm:text-sm">
+          <div class="overflow-x-auto">
+            <table class="exam-table w-full border-collapse">
+              <thead class="bg-slate-100/90 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                <tr>
+                  <th class="w-28">分类</th>
+                  <th>积分表达式</th>
+                  <th>积分结果（开启「遮罩自测」默背）</th>
+                  <th class="w-28">注电星级</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <!-- 幂与指对 4个 -->
+                <tr>
+                  <td rowspan="4" class="font-bold text-[#1e3a5f] dark:text-blue-400 align-middle bg-slate-50/50 dark:bg-slate-800/30">幂、倒数<br>与指数 (4)</td>
+                  <td>1. $\displaystyle \int x^\mu\,dx\ (\mu \neq -1)$</td>
+                  <td><span class="cloak font-semibold">$\dfrac{x^{\mu+1}}{\mu+1} + C$</span></td>
+                  <td><span class="text-amber-600 font-bold">必背 ★★★★★</span></td>
+                </tr>
+                <tr>
+                  <td>2. $\displaystyle \int \frac{1}{x}\,dx$</td>
+                  <td><span class="cloak font-semibold">$\ln|x| + C$</span></td>
+                  <td><span class="text-amber-600 font-bold">必背 ★★★★★</span></td>
+                </tr>
+                <tr>
+                  <td>3. $\displaystyle \int e^x\,dx$</td>
+                  <td><span class="cloak font-semibold">$e^x + C$</span></td>
+                  <td><span class="text-amber-600 font-bold">必背 ★★★★★</span></td>
+                </tr>
+                <tr>
+                  <td>4. $\displaystyle \int a^x\,dx\ (a>0, a\neq 1)$</td>
+                  <td><span class="cloak font-semibold">$\dfrac{a^x}{\ln a} + C$</span></td>
+                  <td><span class="text-amber-600 font-bold">必背 ★★★★☆</span></td>
+                </tr>
+
+                <!-- 三角基本 6个 + 拓展 2个 -->
+                <tr>
+                  <td rowspan="8" class="font-bold text-[#1e3a5f] dark:text-blue-400 align-middle bg-slate-50/50 dark:bg-slate-800/30">三角函数<br>基本与拓展 (8)</td>
+                  <td>5. $\displaystyle \int \sin x\,dx$</td>
+                  <td><span class="cloak font-semibold text-red-700 dark:text-red-400">$-\cos x + C$</span></td>
+                  <td><span class="text-amber-600 font-bold">必背 ★★★★★</span></td>
+                </tr>
+                <tr>
+                  <td>6. $\displaystyle \int \cos x\,dx$</td>
+                  <td><span class="cloak font-semibold">$\sin x + C$</span></td>
+                  <td><span class="text-amber-600 font-bold">必背 ★★★★★</span></td>
+                </tr>
+                <tr>
+                  <td>7. $\displaystyle \int \sec^2 x\,dx = \int \frac{1}{\cos^2 x}\,dx$</td>
+                  <td><span class="cloak font-semibold">$\tan x + C$</span></td>
+                  <td><span class="text-amber-600 font-bold">必背 ★★★★★</span></td>
+                </tr>
+                <tr>
+                  <td>8. $\displaystyle \int \csc^2 x\,dx = \int \frac{1}{\sin^2 x}\,dx$</td>
+                  <td><span class="cloak font-semibold">$-\cot x + C$</span></td>
+                  <td><span class="text-slate-500">考前扫一眼</span></td>
+                </tr>
+                <tr>
+                  <td>9. $\displaystyle \int \sec x\tan x\,dx$</td>
+                  <td><span class="cloak font-semibold">$\sec x + C$</span></td>
+                  <td><span class="text-slate-500">考前扫一眼</span></td>
+                </tr>
+                <tr>
+                  <td>10. $\displaystyle \int \csc x\cot x\,dx$</td>
+                  <td><span class="cloak font-semibold">$-\csc x + C$</span></td>
+                  <td><span class="text-slate-500">考前扫一眼</span></td>
+                </tr>
+                <tr class="bg-blue-50/30 dark:bg-blue-950/15">
+                  <td>11. $\displaystyle \int \tan x\,dx$</td>
+                  <td><span class="cloak font-semibold">$-\ln|\cos x| + C$</span></td>
+                  <td><span class="text-amber-600 font-bold">必背 ★★★★☆</span></td>
+                </tr>
+                <tr class="bg-blue-50/30 dark:bg-blue-950/15">
+                  <td>12. $\displaystyle \int \cot x\,dx$</td>
+                  <td><span class="cloak font-semibold">$\ln|\sin x| + C$</span></td>
+                  <td><span class="text-slate-500">考前扫一眼</span></td>
+                </tr>
+
+                <!-- 反三角与平方和差 6个 -->
+                <tr>
+                  <td rowspan="6" class="font-bold text-[#1e3a5f] dark:text-blue-400 align-middle bg-slate-50/50 dark:bg-slate-800/30">反三角与<br>平方和差 (6)</td>
+                  <td>13. $\displaystyle \int \frac{1}{1+x^2}\,dx$</td>
+                  <td><span class="cloak font-semibold">$\arctan x + C$</span></td>
+                  <td><span class="text-amber-600 font-bold">必背 ★★★★★</span></td>
+                </tr>
+                <tr>
+                  <td>14. $\displaystyle \int \frac{1}{a^2+x^2}\,dx$</td>
+                  <td><span class="cloak font-semibold text-emerald-700 dark:text-emerald-400">$\dfrac{1}{a}\arctan\dfrac{x}{a} + C$</span></td>
+                  <td><span class="text-amber-600 font-bold">必背 ★★★★★</span></td>
+                </tr>
+                <tr>
+                  <td>15. $\displaystyle \int \frac{1}{\sqrt{1-x^2}}\,dx$</td>
+                  <td><span class="cloak font-semibold">$\arcsin x + C$</span></td>
+                  <td><span class="text-amber-600 font-bold">必背 ★★★★★</span></td>
+                </tr>
+                <tr>
+                  <td>16. $\displaystyle \int \frac{1}{\sqrt{a^2-x^2}}\,dx$</td>
+                  <td><span class="cloak font-semibold text-red-700 dark:text-red-400">$\arcsin\dfrac{x}{a} + C$（无 $\frac{1}{a}$！）</span></td>
+                  <td><span class="text-amber-600 font-bold">必背 ★★★★★</span></td>
+                </tr>
+                <tr>
+                  <td>17. $\displaystyle \int \frac{1}{x^2-a^2}\,dx$</td>
+                  <td><span class="cloak font-semibold">$\dfrac{1}{2a}\ln\left|\dfrac{x-a}{x+a}\right| + C$</span></td>
+                  <td><span class="text-amber-600 font-bold">必背 ★★★★☆</span></td>
+                </tr>
+                <tr>
+                  <td>18. $\displaystyle \int \frac{1}{\sqrt{x^2 \pm a^2}}\,dx$</td>
+                  <td><span class="cloak font-semibold">$\ln\left|x + \sqrt{x^2 \pm a^2}\right| + C$</span></td>
+                  <td><span class="text-slate-500">考前扫一眼</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 红色【失分雷区】 -->
+        <div class="rounded-xl bg-red-50 dark:bg-red-950/30 border-l-4 border-red-600 p-4 text-xs sm:text-sm text-red-950 dark:text-red-200 space-y-1.5 leading-relaxed">
+          <div class="font-bold text-red-700 dark:text-red-400">🚨 注电三大公式失分雷区</div>
+          <div>① <strong>漏写 $+C$ 或绝对值：</strong>不定积分不加 $+C$ 概念直接错；$\int \frac{1}{x}dx = \ln|x|+C$ 别漏绝对值。</div>
+          <div>② <strong>正负号灾难对比：</strong>$(\sin x)' = \cos x$，但 $\int \sin x\,dx = \mathbf{-\cos x + C}$；$(\cos x)' = -\sin x$，但 $\int \cos x\,dx = \mathbf{+\sin x + C}$！</div>
+          <div>③ <strong>有没有 $\frac{1}{a}$ 的生死区别：</strong>$\int \dfrac{1}{a^2+x^2}dx = \mathbf{\dfrac{1}{a}}\arctan\dfrac{x}{a}+C$ 前面有 $\dfrac{1}{a}$，而 $\int \dfrac{1}{\sqrt{a^2-x^2}}dx = \arcsin\dfrac{x}{a}+C$ <strong>前面没有 $\dfrac{1}{a}$</strong>！</div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 第三章：不定积分三大核心计算法 -->
+      <!-- ================================================================= -->
+      <section id="sec-3" class="scroll-mt-20 space-y-6">
+        <div class="flex items-center justify-between border-b-2 border-[#1e3a5f] dark:border-blue-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第三章：不定积分三大核心计算法（零跳步板书示范）</h3>
+          <span class="text-xs font-bold text-amber-700 dark:text-amber-400">考频 ★★★★★</span>
+        </div>
+
+        <!-- ===== 3.1 第一类换元法（凑微分法） ===== -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 text-xs sm:text-sm">
+          <h4 class="font-bold text-base text-[#1e3a5f] dark:text-blue-400">1. 第一类换元法（凑微分法）</h4>
+
+          <div class="intuition-card rounded-xl bg-purple-50/75 dark:bg-purple-950/30 border-l-4 border-purple-600 p-3.5 text-slate-800 dark:text-slate-200 leading-relaxed">
+            <div class="intuition-header cursor-pointer font-bold text-purple-900 dark:text-purple-300 flex justify-between">
+              <span>💡【本质直觉】链式法则“倒着打包”</span>
+              <span class="toggle-hint text-xs"></span>
+            </div>
+            <div class="intuition-body mt-1.5">
+              就是把复合函数求导的链式法则倒过来用——把被积表达式里多余的尾巴塞进 $d(\dots)$ 里打包成新变量 $u$，瞬间变成基本公式表里的样子。
+            </div>
+          </div>
+
+          <!-- 10 个注电高频“凑微分打包模板”速查表 -->
+          <div>
+            <div class="font-bold text-slate-800 dark:text-slate-200 mb-2">10 个注电高频“凑微分打包模板”速查表（支持遮罩自测）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">① $dx = \text{}$<span class="cloak font-semibold">$\dfrac{1}{a}d(ax+b)$</span></div>
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">② $x\,dx = \text{}$<span class="cloak font-semibold">$\dfrac{1}{2}d(x^2)$</span></div>
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">③ $\dfrac{1}{x}\,dx = \text{}$<span class="cloak font-semibold">$d(\ln x)$</span></div>
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">④ $\dfrac{1}{x^2}\,dx = \text{}$<span class="cloak font-semibold text-red-700 dark:text-red-400">$-d\left(\dfrac{1}{x}\right)$</span></div>
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">⑤ $\dfrac{1}{\sqrt{x}}\,dx = \text{}$<span class="cloak font-semibold">$2\,d(\sqrt{x})$</span></div>
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">⑥ $e^x\,dx = \text{}$<span class="cloak font-semibold">$d(e^x)$</span></div>
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">⑦ $\cos x\,dx = \text{}$<span class="cloak font-semibold">$d(\sin x)$</span></div>
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">⑧ $\sin x\,dx = \text{}$<span class="cloak font-semibold text-red-700 dark:text-red-400">$-d(\cos x)$</span></div>
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">⑨ $\sec^2 x\,dx = \text{}$<span class="cloak font-semibold">$d(\tan x)$</span></div>
+              <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">⑩ $\dfrac{1}{1+x^2}\,dx = \text{}$<span class="cloak font-semibold">$d(\arctan x)$</span></div>
+            </div>
+          </div>
+
+          <!-- 琥珀色【板书示范 1】 -->
+          <div class="board-card rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border-l-4 border-amber-500 p-4 space-y-2">
+            <div class="board-header cursor-pointer font-bold text-amber-900 dark:text-amber-300 flex justify-between">
+              <span>📝【不跳步板书示范 1】高频凑微分实战</span>
+              <span class="toggle-hint text-xs"></span>
+            </div>
+            <div class="board-body space-y-2 text-slate-700 dark:text-slate-300 leading-relaxed">
+              <div>
+                <strong>例 (1)：</strong>$\displaystyle \int \frac{\arctan x}{1+x^2}\,dx = \int \arctan x \cdot \underbrace{\frac{1}{1+x^2}\,dx}_{d(\arctan x)} = \int u\,du = \frac{1}{2}u^2 + C = \mathbf{\frac{1}{2}(\arctan x)^2 + C}$。
+              </div>
+              <div>
+                <strong>例 (2)：</strong>$\displaystyle \int \frac{1}{x(1+\ln^2 x)}\,dx = \int \frac{1}{1+\ln^2 x} \cdot \underbrace{\frac{1}{x}\,dx}_{d(\ln x)} = \int \frac{1}{1+u^2}\,du = \arctan u + C = \mathbf{\arctan(\ln x) + C}$。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 3.2 第二类换元法（去根号专杀） ===== -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 text-xs sm:text-sm">
+          <h4 class="font-bold text-base text-[#1e3a5f] dark:text-blue-400">2. 第二类换元法（去根号专杀）</h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+              <div class="font-semibold mb-1">含 $\sqrt{a^2 - x^2}$</div>
+              <div class="cloak font-bold text-[#1e3a5f] dark:text-blue-400">令 $x = a\sin t$</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+              <div class="font-semibold mb-1">含 $\sqrt{a^2 + x^2}$</div>
+              <div class="cloak font-bold text-[#1e3a5f] dark:text-blue-400">令 $x = a\tan t$</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+              <div class="font-semibold mb-1">含 $\sqrt{x^2 - a^2}$</div>
+              <div class="cloak font-bold text-[#1e3a5f] dark:text-blue-400">令 $x = a\sec t$</div>
+            </div>
+          </div>
+          <p class="text-slate-700 dark:text-slate-300">
+            <strong>简单根式代换：</strong>遇到 $\sqrt{ax+b}$ 直接令整个根号 $t = \sqrt{ax+b}$，反解出 $x$ 和 $dx$，消灭根号！
+          </p>
+          <div class="board-card rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border-l-4 border-amber-500 p-4 space-y-1.5">
+            <div class="board-header cursor-pointer font-bold text-amber-900 dark:text-amber-300 flex justify-between">
+              <span>📝【板书示范】简单根式代换：求 $\displaystyle \int \frac{dx}{1+\sqrt{x}}$</span>
+              <span class="toggle-hint text-xs"></span>
+            </div>
+            <div class="board-body text-slate-700 dark:text-slate-300 leading-relaxed">
+              令 $t = \sqrt{x}$，则 $x = t^2 \Rightarrow dx = 2t\,dt$。代入得：
+              $$\int \frac{2t}{1+t}\,dt = 2\int \frac{(t+1)-1}{1+t}\,dt = 2\int \left(1 - \frac{1}{1+t}\right)dt = 2t - 2\ln(1+t) + C = \mathbf{2\sqrt{x} - 2\ln(1+\sqrt{x}) + C}$$
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 3.3 分部积分法（注电绝对高频） ===== -->
+        <div class="print-card bg-white dark:bg-slate-900 border-2 border-blue-200 dark:border-blue-800 rounded-xl p-5 space-y-4 text-xs sm:text-sm">
+          <h4 class="font-bold text-base text-[#1e3a5f] dark:text-blue-400">3. 分部积分法（注电绝对高频！）</h4>
+
+          <div class="p-3 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-center text-base font-bold">
+            $$\int u\,dv = uv - \int v\,du$$
+          </div>
+
+          <div class="intuition-card rounded-xl bg-purple-50/75 dark:bg-purple-950/30 border-l-4 border-purple-600 p-3.5 text-slate-800 dark:text-slate-200 leading-relaxed">
+            <div class="intuition-header cursor-pointer font-bold text-purple-900 dark:text-purple-300 flex justify-between">
+              <span>💡【本质直觉】交换求导对象，化难为易</span>
+              <span class="toggle-hint text-xs"></span>
+            </div>
+            <div class="intuition-body mt-1.5">
+              把“难积的乘积”通过交换求导对象，变成“好积的乘积”。原则极其简单：<strong>谁求导后变简单，就让谁当 $u$；谁好积分，就让谁进 $dv$</strong>。
+            </div>
+          </div>
+
+          <!-- 翠绿【核心口诀】 -->
+          <div class="rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border-l-4 border-emerald-600 p-4 text-slate-800 dark:text-slate-200 space-y-1">
+            <div class="font-bold text-emerald-800 dark:text-emerald-300">⚡【考场核心口诀】「<span class="cloak">反对幂指三</span>」</div>
+            <p class="leading-relaxed">
+              顺序：<strong>反三角 &gt; 对数 &gt; 幂函数 &gt; 指数 &gt; 三角</strong>。排在前面的选作 <strong>$u$（留着求导）</strong>，排在后面的凑进 <strong>$dv$（先积分）</strong>！
+            </p>
+          </div>
+
+          <!-- 琥珀色【板书示范 2】三类经典 -->
+          <div class="board-card rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border-l-4 border-amber-500 p-4 space-y-3">
+            <div class="board-header cursor-pointer font-bold text-amber-900 dark:text-amber-300 flex justify-between">
+              <span>📝【不跳步板书示范 2】分部积分三大经典原型</span>
+              <span class="toggle-hint text-xs"></span>
+            </div>
+            <div class="board-body space-y-3 text-slate-700 dark:text-slate-300 leading-relaxed">
+              <div>
+                <strong>(1) 常规型（幂×指）：</strong>求 $\displaystyle \int x e^{2x}\,dx$。幂在指前，选 $u=x,\ dv=e^{2x}dx=d(\frac{1}{2}e^{2x})$：
+                $$\int x\,d\left(\frac{1}{2}e^{2x}\right) = \frac{1}{2}x e^{2x} - \frac{1}{2}\int e^{2x}\,dx = \mathbf{\frac{1}{2}x e^{2x} - \frac{1}{4}e^{2x} + C}$$
+                <div class="mt-1.5 p-2.5 rounded bg-white/80 dark:bg-slate-900/80 border border-amber-200 dark:border-amber-800 text-xs">
+                  <strong>⚡ 附：表格分部法（1秒秒杀多项式×指数/三角）：</strong>
+                  左列对 $x$ 连续求导到 0（$x \to 1 \to 0$），右列对 $e^{2x}$ 连续积分（$e^{2x} \to \frac{1}{2}e^{2x} \to \frac{1}{4}e^{2x}$），斜向配对、正负交替相加：$(+)(x)(\frac{1}{2}e^{2x}) + (-)(1)(\frac{1}{4}e^{2x}) + C$！
+                </div>
+              </div>
+              <div>
+                <strong>(2) 含对数型（把 $1$ 看作 $dv$）：</strong>求 $\displaystyle \int \ln x\,dx$。选 $u=\ln x,\ dv=dx$：
+                $$\int \ln x\,dx = x\ln x - \int x \cdot \frac{1}{x}\,dx = \mathbf{x\ln x - x + C}$$
+              </div>
+              <div>
+                <strong>(3) 循环移项型（指×三）：</strong>求 $I = \displaystyle \int e^x \sin x\,dx$。连续两次把 $e^x$ 凑进 $d(e^x)$：
+                $$I = \int \sin x\,d(e^x) = e^x\sin x - \int e^x\cos x\,dx = e^x\sin x - \left(e^x\cos x + \int e^x\sin x\,dx\right) = e^x(\sin x - \cos x) - I$$
+                移项得 $2I = e^x(\sin x - \cos x) \Rightarrow \mathbf{I = \dfrac{1}{2}e^x(\sin x - \cos x) + C}$。
+              </div>
+            </div>
+          </div>
+
+          <!-- 3.4 有理分式裂项速记 -->
+          <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <strong class="text-[#1e3a5f] dark:text-blue-400">4. 有理分式裂项速记：</strong>
+            <span class="cloak font-semibold">$\displaystyle \frac{1}{(x-a)(x-b)} = \frac{1}{a-b}\left(\frac{1}{x-a} - \frac{1}{x-b}\right)$</span>（裂项后直接套 $\ln|x-a|$ 秒出结果）。
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 第四章：定积分核心性质与提速大招 -->
+      <!-- ================================================================= -->
+      <section id="sec-4" class="scroll-mt-20 space-y-5">
+        <div class="flex items-center justify-between border-b-2 border-[#1e3a5f] dark:border-blue-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第四章：定积分核心性质与提速大招（注电拿分主力）</h3>
+          <span class="text-xs font-bold text-amber-700 dark:text-amber-400">考频 ★★★★★</span>
+        </div>
+
+        <!-- 定积分换元铁律 -->
+        <div class="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border-l-4 border-[#1e3a5f] text-xs sm:text-sm font-semibold text-[#1e3a5f] dark:text-blue-300">
+          定积分换元铁律：「<span class="cloak">换元必换限，换完不回代</span>」（对比：不定积分最后必须回代成 $x$，而定积分换完上下限直接算新变量的数值即可）。
+        </div>
+
+        <!-- 大招 1：对称区间偶倍奇零 + SVG 2 -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 text-xs sm:text-sm">
+          <h4 class="font-bold text-base text-[#1e3a5f] dark:text-blue-400">大招 1：对称区间 $[-a, a]$「偶倍奇零」+ 半圆几何面积秒杀</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800 space-y-1.5">
+              <div class="font-bold text-emerald-800 dark:text-emerald-300">偶倍奇零公式</div>
+              <div>• 奇函数（$f(-x)=-f(x)$）：<span class="cloak font-bold">$\displaystyle \int_{-a}^a f(x)\,dx = 0$</span></div>
+              <div>• 偶函数（$f(-x)=f(x)$）：<span class="cloak font-bold">$\displaystyle \int_{-a}^a f(x)\,dx = 2\int_0^a f(x)\,dx$</span></div>
+            </div>
+            <div class="p-3.5 rounded-lg bg-blue-50/70 dark:bg-blue-950/25 border border-blue-200 dark:border-blue-800 space-y-1.5">
+              <div class="font-bold text-[#1e3a5f] dark:text-blue-300">必背半圆几何面积秒杀</div>
+              <div>• $\displaystyle \int_{-R}^R \sqrt{R^2-x^2}\,dx = \text{}$<span class="cloak font-bold">$\dfrac{1}{2}\pi R^2$</span></div>
+              <div>• $\displaystyle \int_{0}^R \sqrt{R^2-x^2}\,dx = \text{}$<span class="cloak font-bold">$\dfrac{1}{4}\pi R^2$</span></div>
+            </div>
+          </div>
+
+          <!-- 静态极简 SVG 示意图 2：偶倍奇零 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-center">
+              <div class="text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-1">图 2-A：偶函数（左右绿面积相加变 2 倍）</div>
+              <svg viewBox="0 0 260 120" class="w-full max-w-[240px] mx-auto h-auto" aria-label="偶函数对称区间积分示意图">
+                <line x1="20" y1="95" x2="240" y2="95" stroke="#94a3b8" stroke-width="1.3" />
+                <line x1="130" y1="108" x2="130" y2="12" stroke="#94a3b8" stroke-width="1.3" />
+                <path d="M 50 95 L 50 38 Q 130 85, 210 38 L 210 95 Z" fill="#bbf7d0" fill-opacity="0.7" />
+                <path d="M 50 38 Q 130 85, 210 38" fill="none" stroke="#1e3a5f" stroke-width="2.2" />
+                <text x="42" y="109" font-size="10.5" fill="#475569">-a</text>
+                <text x="206" y="109" font-size="10.5" fill="#475569">a</text>
+                <text x="78" y="82" font-size="11" fill="#047857" font-weight="700">+S</text>
+                <text x="164" y="82" font-size="11" fill="#047857" font-weight="700">+S</text>
+              </svg>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-center">
+              <div class="text-xs font-bold text-red-700 dark:text-red-400 mb-1">图 2-B：奇函数（左红负、右绿正抵消为 0）</div>
+              <svg viewBox="0 0 260 120" class="w-full max-w-[240px] mx-auto h-auto" aria-label="奇函数对称区间积分示意图">
+                <line x1="20" y1="60" x2="240" y2="60" stroke="#94a3b8" stroke-width="1.3" />
+                <line x1="130" y1="108" x2="130" y2="12" stroke="#94a3b8" stroke-width="1.3" />
+                <!-- 左侧负面积 -->
+                <path d="M 55 60 L 55 98 Q 95 95, 130 60 Z" fill="#fecaca" fill-opacity="0.75" />
+                <!-- 右侧正面积 -->
+                <path d="M 130 60 Q 165 25, 205 22 L 205 60 Z" fill="#bbf7d0" fill-opacity="0.75" />
+                <path d="M 55 98 Q 95 95, 130 60 Q 165 25, 205 22" fill="none" stroke="#1e3a5f" stroke-width="2.2" />
+                <text x="48" y="54" font-size="10.5" fill="#475569">-a</text>
+                <text x="202" y="74" font-size="10.5" fill="#475569">a</text>
+                <text x="82" y="84" font-size="11" fill="#b91c1c" font-weight="700">-S</text>
+                <text x="165" y="47" font-size="11" fill="#047857" font-weight="700">+S</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 大招 2（华里士）与大招 3（周期函数） -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2.5">
+            <div class="font-bold text-[#1e3a5f] dark:text-blue-400">大招 2：华里士公式（点火公式）</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70">
+              $$\int_0^{\frac{\pi}{2}} \sin^n x\,dx = \int_0^{\frac{\pi}{2}} \cos^n x\,dx = \begin{cases} \dfrac{n-1}{n}\cdot\dfrac{n-3}{n-2}\cdots\dfrac{2}{3}\cdot 1, & n\text{ 为奇数} \\[8pt] \dfrac{n-1}{n}\cdot\dfrac{n-3}{n-2}\cdots\dfrac{1}{2}\cdot\dfrac{\pi}{2}, & n\text{ 为偶数} \end{cases}$$
+            </div>
+            <div class="text-xs text-slate-600 dark:text-slate-400">
+              <strong>常用速查：</strong>
+              $n=2 \to \text{}$<span class="cloak font-bold">$\frac{\pi}{4}$</span>；
+              $n=3 \to \text{}$<span class="cloak font-bold">$\frac{2}{3}$</span>；
+              $n=4 \to \text{}$<span class="cloak font-bold">$\frac{3\pi}{16}$</span>；
+              $n=5 \to \text{}$<span class="cloak font-bold">$\frac{8}{15}$</span>。
+            </div>
+          </div>
+
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2.5">
+            <div class="font-bold text-[#1e3a5f] dark:text-blue-400">大招 3：周期函数积分</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 text-center font-semibold">
+              $$\int_a^{a+T} f(x)\,dx = \int_0^T f(x)\,dx$$
+            </div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+              若 $f(x)$ 是以 $T$ 为周期的连续函数，则<strong>在任何长度为 $T$ 的区间上的定积分值完全相等</strong>（如交流电任取一个周期积分都相同）。
+            </p>
+          </div>
+        </div>
+
+        <!-- 大招 4：变限积分求导（莱布尼茨公式） -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3 text-xs sm:text-sm">
+          <h4 class="font-bold text-base text-[#1e3a5f] dark:text-blue-400">大招 4：变限积分求导（莱布尼茨公式，与专题 01 洛必达联动必考）</h4>
+          <div class="space-y-2 p-3.5 rounded-lg bg-blue-50/50 dark:bg-blue-950/25 border border-blue-200 dark:border-blue-800">
+            <div>1. <strong>标准型：</strong>$\displaystyle \frac{d}{dx}\int_a^x f(t)\,dt = \text{}$<span class="cloak font-bold">$f(x)$</span></div>
+            <div>2. <strong>上限复合型：</strong>$\displaystyle \frac{d}{dx}\int_a^{\varphi(x)} f(t)\,dt = \text{}$<span class="cloak font-bold">$f\big(\varphi(x)\big)\cdot \varphi'(x)$</span></div>
+            <div>3. <strong>上下限双复合型：</strong>$\displaystyle \frac{d}{dx}\int_{\psi(x)}^{\varphi(x)} f(t)\,dt = \text{}$<span class="cloak font-bold">$f\big(\varphi(x)\big)\cdot \varphi'(x) - f\big(\psi(x)\big)\cdot \psi'(x)$</span></div>
+          </div>
+          <div class="rounded-xl bg-red-50 dark:bg-red-950/30 border-l-4 border-red-600 p-3.5 text-red-950 dark:text-red-200">
+            <strong class="text-red-700 dark:text-red-400">🚨 红色失分雷区：被积函数混有 $x$ 和 $t$！</strong>
+            如 $\int_0^x (x-t)f(t)\,dt$，<strong>绝对不能直接把 $t$ 换成 $x$</strong>！必须先拆成 $x\int_0^x f(t)\,dt - \int_0^x t f(t)\,dt$（把 $x$ 提到积分号外面），或先令 $u = x-t$ 换元后再求导！
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 第五章：广义积分（反常积分）计算与敛散性秒杀 -->
+      <!-- ================================================================= -->
+      <section id="sec-5" class="scroll-mt-20 space-y-5">
+        <div class="flex items-center justify-between border-b-2 border-[#1e3a5f] dark:border-blue-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第五章：广义积分（反常积分）计算与敛散性秒杀</h3>
+          <span class="text-xs font-bold text-amber-700 dark:text-amber-400">考频 ★★★★☆</span>
+        </div>
+
+        <!-- 紫色【本质直觉】 -->
+        <div class="intuition-card avoid-break rounded-xl bg-purple-50/75 dark:bg-purple-950/30 border-l-4 border-purple-600 p-4 text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+          <div class="intuition-header cursor-pointer font-bold text-purple-900 dark:text-purple-300 flex justify-between">
+            <span>💡【本质直觉】拉到无限远或冲向无限高，面积是有限还是无限？</span>
+            <span class="toggle-hint text-xs"></span>
+          </div>
+          <div class="intuition-body mt-2">
+            把曲边梯形拉到无限远（无穷区间），或者让曲线冲向无穷高（瑕积分），它的面积到底是<strong>有限的（收敛）</strong>还是<strong>无限大（发散）</strong>？——完全取决于曲线贴近坐标轴的速度够不够快！
+          </div>
+        </div>
+
+        <!-- 两类广义积分对比表 -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden text-xs sm:text-sm">
+          <div class="overflow-x-auto">
+            <table class="exam-table w-full border-collapse">
+              <thead class="bg-slate-100/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                <tr>
+                  <th>广义积分类型</th>
+                  <th>标准定义</th>
+                  <th>核心判敛标尺（$p$-积分法则）</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td class="font-bold text-[#1e3a5f] dark:text-blue-400">第一类：无穷区间</td>
+                  <td>$\displaystyle \int_a^{+\infty} f(x)\,dx = \lim_{b\to+\infty}\int_a^b f(x)\,dx$<br><span class="text-xs text-emerald-700 dark:text-emerald-400">电气高频：$\int_0^{+\infty} e^{-kx}\,dx = \frac{1}{k}\ (k>0)$</span></td>
+                  <td>$\displaystyle \int_1^{+\infty}\frac{1}{x^p}\,dx$：<span class="cloak font-bold text-emerald-700 dark:text-emerald-400">$p > 1$ 收敛</span>，$p \le 1$ 发散</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-[#1e3a5f] dark:text-blue-400">第二类：无界函数<br>（瑕积分）</td>
+                  <td>若 $c$ 为瑕点（分母为 $0$），用极限逼近 $c$</td>
+                  <td>$\displaystyle \int_0^1 \frac{1}{x^p}\,dx$（及 $\int_a^b \frac{dx}{(x-a)^p}$）：<span class="cloak font-bold text-emerald-700 dark:text-emerald-400">$p < 1$ 收敛</span>，$p \ge 1$ 发散</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="p-3.5 bg-emerald-50/80 dark:bg-emerald-950/30 border-t border-emerald-200 dark:border-emerald-800 font-bold text-emerald-900 dark:text-emerald-300 text-center">
+            ⚡ 巧记口诀：「<span class="cloak">远大近小，等于 1 全发散！</span>」（无穷远要 $p>1$，靠近瑕点要 $p<1$，卡在 $p=1$ 两头都发散）
+          </div>
+        </div>
+
+        <!-- 静态极简 SVG 示意图 3：p-积分敛散对比 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="text-xs sm:text-sm font-bold text-[#1e3a5f] dark:text-blue-400">图 3-A：无穷区间 $[1, +\infty)$ 敛散对比</div>
+            <svg viewBox="0 0 300 155" class="w-full h-auto" aria-label="无穷区间p积分敛散对比图">
+              <line x1="25" y1="130" x2="285" y2="130" stroke="#94a3b8" stroke-width="1.4" />
+              <line x1="50" y1="142" x2="50" y2="15" stroke="#94a3b8" stroke-width="1.4" />
+              <line x1="80" y1="130" x2="80" y2="35" stroke="#cbd5e1" stroke-dasharray="3,2" />
+              <text x="77" y="144" font-size="10.5" fill="#475569">1</text>
+              <!-- 1/sqrt(x) 发散 红 -->
+              <path d="M 80 42 Q 160 65, 280 80" fill="none" stroke="#dc2626" stroke-width="2.2" />
+              <text x="195" y="65" font-size="10.5" fill="#dc2626" font-weight="700">1/√x (发散)</text>
+              <!-- 1/x 分水岭 虚线 -->
+              <path d="M 80 42 Q 145 92, 280 108" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3" />
+              <text x="195" y="96" font-size="10" fill="#64748b">1/x (p=1分水岭)</text>
+              <!-- 1/x^2 收敛 绿 -->
+              <path d="M 80 42 Q 115 120, 280 127" fill="none" stroke="#059669" stroke-width="2.4" />
+              <text x="165" y="122" font-size="10.5" fill="#059669" font-weight="700">1/x² (快速贴轴·收敛)</text>
+            </svg>
+          </div>
+
+          <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="text-xs sm:text-sm font-bold text-[#1e3a5f] dark:text-blue-400">图 3-B：瑕积分 $(0, 1]$ 敛散对比</div>
+            <svg viewBox="0 0 300 155" class="w-full h-auto" aria-label="瑕积分p积分敛散对比图">
+              <line x1="25" y1="130" x2="285" y2="130" stroke="#94a3b8" stroke-width="1.4" />
+              <line x1="50" y1="142" x2="50" y2="15" stroke="#94a3b8" stroke-width="1.4" />
+              <line x1="220" y1="130" x2="220" y2="85" stroke="#cbd5e1" stroke-dasharray="3,2" />
+              <text x="217" y="144" font-size="10.5" fill="#475569">1</text>
+              <text x="45" y="144" font-size="10.5" fill="#dc2626" font-weight="700">0(瑕点)</text>
+              <!-- 1/x^2 猛冲无穷 发散 红 -->
+              <path d="M 65 18 Q 88 85, 220 92" fill="none" stroke="#dc2626" stroke-width="2.2" />
+              <text x="72" y="28" font-size="10.5" fill="#dc2626" font-weight="700">1/x² (猛冲无穷·发散)</text>
+              <!-- 1/x 分水岭 虚线 -->
+              <path d="M 58 35 Q 105 90, 220 92" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3" />
+              <text x="125" y="65" font-size="10" fill="#64748b">1/x (p=1分水岭)</text>
+              <!-- 1/sqrt(x) 收敛 绿 -->
+              <path d="M 55 62 Q 120 92, 220 92" fill="none" stroke="#059669" stroke-width="2.4" />
+              <text x="112" y="114" font-size="10.5" fill="#059669" font-weight="700">1/√x (p=1/2&lt;1·收敛)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 红色【核弹级失分陷阱】 -->
+        <div class="rounded-xl bg-red-50 dark:bg-red-950/30 border-l-4 border-red-600 p-4 text-xs sm:text-sm text-red-950 dark:text-red-200 leading-relaxed space-y-1">
+          <div class="font-bold text-red-700 dark:text-red-400">☢️ 核弹级失分陷阱：区间内部藏瑕点！</div>
+          <p>
+            例如计算 $\displaystyle \int_{-1}^{1} \frac{1}{x^2}\,dx$：若盲目套用牛顿-莱布尼茨公式得 $\left[-\dfrac{1}{x}\right]_{-1}^{1} = -2$（荒谬！正函数积分怎么可能是负数！）。<br/>
+            <strong>正解：</strong>先查区间内分母为 $0$ 的瑕点 $x=0$，拆成 $\int_{-1}^0 + \int_0^1$，因 $p=2 \ge 1$ 直接判定该广义积分<strong>发散</strong>！
+          </p>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 第六章：考场秒杀与计算器核弹技巧 -->
+      <!-- ================================================================= -->
+      <section id="sec-6" class="scroll-mt-20 space-y-4">
+        <div class="flex items-center justify-between border-b-2 border-emerald-700 dark:border-emerald-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第六章：考场秒杀与计算器核弹技巧（卡西欧 fx-991CN X / EX）</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <!-- 大招 A -->
+          <div class="print-card rounded-xl bg-emerald-50/75 dark:bg-emerald-950/25 border-l-4 border-emerald-600 p-4 space-y-2">
+            <div class="font-bold text-emerald-800 dark:text-emerald-300">⚡ 大招 A：定积分 5 秒直出</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+              直接按 <code class="px-1 py-0.5 rounded bg-white dark:bg-slate-800 border font-mono font-bold">∫□</code> 键，输入被积函数（变量统一用 <code class="font-mono font-bold">X</code>）与上下限，按 <code class="font-mono font-bold">=</code> 出小数，与 4 个选项比对。
+            </p>
+            <div class="p-2 rounded bg-red-50 dark:bg-red-950/50 border border-red-300 dark:border-red-800 text-xs text-red-800 dark:text-red-200 font-semibold">
+              铁律：含三角函数必切 <strong>R（弧度制 Rad）</strong>，否则全军覆没！
+            </div>
+          </div>
+
+          <!-- 大招 B -->
+          <div class="print-card rounded-xl bg-emerald-50/75 dark:bg-emerald-950/25 border-l-4 border-emerald-600 p-4 space-y-2">
+            <div class="font-bold text-emerald-800 dark:text-emerald-300">⚡ 大招 B：不定积分“求导反验”</div>
+            <ol class="list-decimal pl-4 space-y-1 text-slate-700 dark:text-slate-300 leading-relaxed">
+              <li>选一个干净测试点（避开 0、1、分母为 0，如 $x=1.5$）；</li>
+              <li>算出题目被积函数 $f(1.5)$ 记下来；</li>
+              <li>按 <code class="font-mono font-bold">SHIFT + ∫□</code>（即 <code class="font-mono font-bold">d/dx</code>），依次对 4 个选项（忽略 $+C$）在 $x=1.5$ 处求导，<strong>等于 $f(1.5)$ 即唯一正解</strong>！</li>
+            </ol>
+          </div>
+
+          <!-- 大招 C -->
+          <div class="print-card rounded-xl bg-emerald-50/75 dark:bg-emerald-950/25 border-l-4 border-emerald-600 p-4 space-y-2">
+            <div class="font-bold text-emerald-800 dark:text-emerald-300">⚡ 大招 C：广义积分试算估计</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+              遇到 $\int_0^{+\infty} e^{-2x}\,dx$ 这类快速衰减的无穷积分，可在计算器中把上限输成 <code class="font-mono font-bold">10</code> 或 <code class="font-mono font-bold">20</code> 试算，迅速锁定收敛数值（如 <code class="font-mono font-bold">0.5</code>）。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 第七章：8 道注电真题级交互单选精练 -->
+      <!-- ================================================================= -->
+      <section id="sec-7" class="scroll-mt-20 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#1e3a5f] dark:border-blue-500 pb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">第七章：8 道注电真题级交互单选精练</h3>
+          <div class="no-print flex flex-wrap items-center gap-2 text-xs">
+            <span id="quiz-score" class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 font-semibold text-slate-800 dark:text-slate-200">
+              已做 0/8 · 正确 0 · 正确率 0%
+            </span>
+            <button id="wrong-only-btn" type="button"
+              class="px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">
+              仅看错题：关
+            </button>
+            <button id="reset-quiz-btn" type="button"
+              class="px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">
+              重置重做
+            </button>
+          </div>
+        </div>
+
+        <div id="wrong-empty-msg" class="hidden p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs sm:text-sm text-emerald-800 dark:text-emerald-300 text-center">
+          当前没有错题！点击「仅看错题：开」可返回全部题目。
+        </div>
+
+        <div id="quiz-container" class="space-y-4">
+          <!-- 题 1 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-answer="B">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a5f] dark:text-blue-400">【题 1 · 原函数概念与线性凑微分】</span>
+              已知 $F(x)$ 是 $f(x)$ 的一个原函数，则 $\displaystyle \int f(2x-1)\,dx = (\quad)$
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $F(2x-1)+C$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $\frac{1}{2}F(2x-1)+C$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $2F(2x-1)+C$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $\frac{1}{2}F(x)+C$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">正确答案：B</div>
+              <div><strong>【本质思路】</strong>令 $u=2x-1$，则 $du=2dx \Rightarrow dx=\frac{1}{2}du$，代入得 $\int f(u)\cdot\frac{1}{2}du = \frac{1}{2}F(u)+C = \frac{1}{2}F(2x-1)+C$。</div>
+              <div class="text-emerald-800 dark:text-emerald-300"><strong>【30秒考场速解】</strong>直接对四个选项求导！对 B 求导得 $\frac{1}{2}F'(2x-1)\cdot 2 = f(2x-1)$，立刻命中。</div>
+              <div class="text-red-700 dark:text-red-400"><strong>【易错避坑】</strong>与求导法则混淆，误乘系数 $2$ 错选 C；或忘记线性换元里的系数 $1/a$ 错选 A。</div>
+            </div>
+          </article>
+
+          <!-- 题 2 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-answer="B">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a5f] dark:text-blue-400">【题 2 · 高频凑微分：倒数型指数】</span>
+              计算不定积分 $\displaystyle \int \frac{e^{\frac{1}{x}}}{x^2}\,dx = (\quad)$
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $e^{\frac{1}{x}}+C$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $-e^{\frac{1}{x}}+C$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $\frac{1}{x}e^{\frac{1}{x}}+C$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $-\frac{1}{x}e^{\frac{1}{x}}+C$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">正确答案：B</div>
+              <div><strong>【本质思路】</strong>识别核心凑微分模板 $\frac{1}{x^2}dx = -d\left(\frac{1}{x}\right)$，于是原式 $= -\int e^{\frac{1}{x}}\,d\left(\frac{1}{x}\right) = -e^{\frac{1}{x}} + C$。</div>
+              <div class="text-emerald-800 dark:text-emerald-300"><strong>【30秒考场速解】</strong>看到 $e^{1/x}$ 和 $1/x^2$ 同时出现，答案必为 $\pm e^{1/x}+C$；对 $e^{1/x}$ 求导会冒出一个负号 $-\frac{1}{x^2}$，为了抵消负号必须选带负号的 B（也可用计算器在 $x=2$ 处求导反验）。</div>
+              <div class="text-red-700 dark:text-red-400"><strong>【易错避坑】</strong>漏掉 $(\frac{1}{x})' = -\frac{1}{x^2}$ 中的负号而错选 A。</div>
+            </div>
+          </article>
+
+          <!-- 题 3 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-answer="B">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a5f] dark:text-blue-400">【题 3 · 分部积分法：“反对幂指三”实战】</span>
+              定积分 $\displaystyle \int_1^e x \ln x\,dx$ 的值为 $(\quad)$
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $\frac{e^2-1}{4}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $\frac{e^2+1}{4}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $\frac{e^2+1}{2}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $\frac{e^2}{4}$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">正确答案：B</div>
+              <div><strong>【本质思路】</strong>按口诀「反对幂指三」，对数 $\ln x$ 排在幂函数 $x$ 前面，故取 $u=\ln x$，$dv=x\,dx=d(\frac{1}{2}x^2)$。套用公式：$\left[\frac{1}{2}x^2\ln x\right]_1^e - \int_1^e \frac{1}{2}x^2 \cdot \frac{1}{x}dx = \left(\frac{1}{2}e^2 - 0\right) - \left[\frac{1}{4}x^2\right]_1^e = \frac{1}{2}e^2 - \frac{1}{4}(e^2-1) = \frac{e^2+1}{4}$。</div>
+              <div class="text-emerald-800 dark:text-emerald-300"><strong>【30秒考场速解】</strong>卡西欧计算器直接按 <code class="font-mono font-bold">∫(X ln X, 1, e)</code> 得 <code class="font-mono">2.09726</code>，算 B 选项 <code class="font-mono">(e²+1)/4 ≈ 2.09726</code>，5 秒锁死。</div>
+              <div class="text-red-700 dark:text-red-400"><strong>【易错避坑】</strong>代下限 $x=1$ 时忘记 $-\left(-\frac{1}{4}\right) = +\frac{1}{4}$ 导致符号写反错选 A。</div>
+            </div>
+          </article>
+
+          <!-- 题 4 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-answer="C">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a5f] dark:text-blue-400">【题 4 · 对称区间“偶倍奇零”+ 半圆几何面积】</span>
+              计算定积分 $\displaystyle \int_{-2}^{2} \left(x^3\cos x + \sqrt{4-x^2}\right)dx = (\quad)$
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $0$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $\pi$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $2\pi$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $4\pi$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">正确答案：C</div>
+              <div><strong>【本质思路】</strong>积分区间 $[-2, 2]$ 关于原点对称，立刻拆成两项。第一项 $x^3\cos x$ 是「奇×偶=奇函数」，积分为 $0$；第二项 $y=\sqrt{4-x^2}$ 是半径 $R=2$ 的上半圆，定积分即半圆面积 $\frac{1}{2}\pi R^2 = \frac{1}{2}\pi \cdot 2^2 = 2\pi$。</div>
+              <div class="text-emerald-800 dark:text-emerald-300"><strong>【30秒考场速解】</strong>看到对称区间先划掉奇函数，看到 $\sqrt{R^2-x^2}$ 直接默写半圆面积 $\frac{1}{2}\pi R^2 = 2\pi$，全程不用算原函数！</div>
+              <div class="text-red-700 dark:text-red-400"><strong>【易错避坑】</strong>误把整圆面积 $\pi R^2=4\pi$ 当成结果错选 D；或企图用三角代换硬算浪费 3 分钟。</div>
+            </div>
+          </article>
+
+          <!-- 题 5 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-answer="C">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a5f] dark:text-blue-400">【题 5 · 变限积分求导 + 链式法则】</span>
+              设 $\displaystyle F(x) = \int_0^{x^2} \sin(t^2)\,dt$，则 $F'(x) = (\quad)$
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $\sin(x^4)$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $2x\sin(x^2)$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $2x\sin(x^4)$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $2x\cos(x^4)$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">正确答案：C</div>
+              <div><strong>【本质思路】</strong>套用上限复合变限积分求导公式 $\frac{d}{dx}\int_a^{\varphi(x)} f(t)dt = f(\varphi(x))\cdot\varphi'(x)$。把 $t$ 整体换成 $x^2$ 得到 $\sin((x^2)^2)=\sin(x^4)$，再乘上限导数 $(x^2)'=2x$，得 $2x\sin(x^4)$。</div>
+              <div class="text-emerald-800 dark:text-emerald-300"><strong>【30秒考场速解】</strong>两步口诀「代入上限，再乘上限导数」：$(x^2)^2 \to x^4$，$(x^2)' \to 2x$，秒选 C。</div>
+              <div class="text-red-700 dark:text-red-400"><strong>【易错避坑】</strong>三大高频错法全在干扰项里——漏乘上限导数错选 A；忘了把 $t^2$ 平方成 $x^4$ 错选 B；画蛇添足把 $\sin$ 也求导成 $\cos$ 错选 D。</div>
+            </div>
+          </article>
+
+          <!-- 题 6 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-answer="C">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a5f] dark:text-blue-400">【题 6 · 华里士 / 点火公式】</span>
+              计算定积分 $\displaystyle \int_0^{\frac{\pi}{2}} \sin^4 x\,dx = (\quad)$
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $\frac{3}{8}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $\frac{3\pi}{8}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $\frac{3\pi}{16}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $\frac{\pi}{4}$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">正确答案：C</div>
+              <div><strong>【本质思路】</strong>积分限为 $[0, \frac{\pi}{2}]$ 且被积函数为 $\sin^n x$，直接启用华里士公式。$n=4$ 为偶数：分母从 $4$ 降步长 $2$ 乘到 $2$，分子从 $3$ 降步长 $2$ 乘到 $1$，<strong>偶数结尾必须乘 $\frac{\pi}{2}$</strong>，即 $\frac{3}{4}\times\frac{1}{2}\times\frac{\pi}{2} = \frac{3\pi}{16}$。</div>
+              <div class="text-emerald-800 dark:text-emerald-300"><strong>【30秒考场速解】</strong>记住 $n=4$ 点火公式 $\frac{3}{4}\cdot\frac{1}{2}\cdot\frac{\pi}{2} = \frac{3\pi}{16}$；或用计算器（弧度制 Rad！）直算约 <code class="font-mono">0.5890</code>，核对 C 选项秒杀。</div>
+              <div class="text-red-700 dark:text-red-400"><strong>【易错避坑】</strong>忘记偶数结尾的 $\frac{\pi}{2}$ 因子而错选 A（如果是 $\sin^3 x$ 等奇数次方才乘 $1$）。</div>
+            </div>
+          </article>
+
+          <!-- 题 7 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-answer="A">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a5f] dark:text-blue-400">【题 7 · 无穷区间广义积分：电气衰减原型】</span>
+              反常积分 $\displaystyle \int_0^{+\infty} e^{-2x}\,dx$ 的值为 $(\quad)$
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $\frac{1}{2}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $2$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $-\frac{1}{2}$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. 发散</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">正确答案：A</div>
+              <div><strong>【本质思路】</strong>$\int_0^{+\infty} e^{-2x}dx = \lim_{b\to+\infty}\left[-\frac{1}{2}e^{-2x}\right]_0^b = \lim_{b\to+\infty}\left(-\frac{1}{2}e^{-2b} + \frac{1}{2}e^0\right) = 0 + \frac{1}{2} = \frac{1}{2}$。</div>
+              <div class="text-emerald-800 dark:text-emerald-300"><strong>【30秒考场速解】</strong>直接背电气高频结论 $\int_0^{+\infty} e^{-kx}dx = \frac{1}{k}\ (k>0)$，这里 $k=2$，1 秒得 $\frac{1}{2}$。</div>
+              <div class="text-red-700 dark:text-red-400"><strong>【易错避坑】</strong>代下限 $x=0$ 时误认为 $e^0=0$ 导致算错，或者把上下限减反错选 C（正函数在正方向上的积分必然大于 0）。</div>
+            </div>
+          </article>
+
+          <!-- 题 8 -->
+          <article class="quiz-card print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3" data-answer="C">
+            <div class="text-sm sm:text-base font-medium leading-relaxed">
+              <span class="font-bold text-[#1e3a5f] dark:text-blue-400">【题 8 · 广义积分敛散性综合判定：$p$-积分口诀】</span>
+              下列反常积分中，<strong>收敛</strong>的是 $(\quad)$
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="A">A. $\int_1^{+\infty} \frac{1}{x}\,dx$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="B">B. $\int_1^{+\infty} \frac{1}{\sqrt{x}}\,dx$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="C">C. $\int_0^1 \frac{1}{\sqrt{x}}\,dx$</button>
+              <button type="button" class="opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition" data-opt="D">D. $\int_0^1 \frac{1}{x^2}\,dx$</button>
+            </div>
+            <div class="quiz-explain hidden p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400">正确答案：C</div>
+              <div><strong>【本质思路】</strong>用 $p$-积分判别法逐一排查：A 是无穷区间 $p=1$（发散）；B 是无穷区间 $p=\frac{1}{2}\le 1$（发散）；C 是瑕点在 $x=0$ 的瑕积分，$p=\frac{1}{2} < 1$（收敛，且值为 $[2\sqrt{x}]_0^1 = 2$）；D 是瑕积分 $p=2 \ge 1$（发散）。</div>
+              <div class="text-emerald-800 dark:text-emerald-300"><strong>【30秒考场速解】</strong>默念口诀<strong>「远大近小，等于 1 全发散」</strong>——无穷远（A、B）要 $p>1$ 均淘汰；靠近 0（C、D）要 $p<1$，只有 C 的 $p=\frac{1}{2}<1$ 满足，5 秒锁定 C。</div>
+              <div class="text-red-700 dark:text-red-400"><strong>【易错避坑】</strong>把无穷区间和瑕积分的 $p$ 判定方向搞反，误选 D；或误以为 $\int_1^{+\infty}\frac{1}{x}dx$ 收敛。</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 第八章：个人复盘随手记 -->
+      <!-- ================================================================= -->
+      <section id="sec-8" class="no-print scroll-mt-20 pb-14">
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="personal-notes" class="font-bold text-sm sm:text-base text-[#1e3a5f] dark:text-blue-400">
+              📝 第八章：个人复盘随手记（自动保存至本地浏览器）
+            </label>
+            <div class="flex items-center gap-2 text-xs">
+              <span id="notes-count" class="text-slate-500">0 字</span>
+              <span id="save-status" class="text-emerald-600 dark:text-emerald-400">已就绪</span>
+              <button id="export-notes-btn" type="button"
+                class="px-2.5 py-1 rounded-md bg-[#1e3a5f] hover:bg-[#152a45] text-white font-medium transition">
+                一键导出 .txt
+              </button>
+              <button id="clear-notes-btn" type="button"
+                class="px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 hover:bg-red-50 dark:hover:bg-red-950/40 text-red-700 dark:text-red-400 font-medium transition">
+                清空
+              </button>
+            </div>
+          </div>
+          <textarea id="personal-notes" rows="5"
+            placeholder="记下你容易搞反符号的积分公式、分部积分踩坑点、或计算器求导反验心得……下次打开自动恢复。"
+            class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 p-3 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]"></textarea>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================= 极简稳健交互脚本 ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        // 1. KaTeX 数学公式自动渲染
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+
+        // 2. 顶部细长阅读进度条
+        const progressEl = document.getElementById('read-progress');
+        window.addEventListener('scroll', () => {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          progressEl.style.width = pct + '%';
+        }, { passive: true });
+
+        // 3. 深色/浅色主题切换
+        const html = document.documentElement;
+        if (localStorage.getItem('ee_math_theme') === 'dark') {
+          html.classList.add('dark');
+        }
+        document.getElementById('theme-toggle').addEventListener('click', function () {
+          html.classList.toggle('dark');
+          localStorage.setItem('ee_math_theme', html.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // 4. 「完整精学（含原理）⇄ 考前速背」一键切换 + 单卡点击展开
+        const sprintBtn = document.getElementById('sprint-mode-btn');
+        sprintBtn.addEventListener('click', function () {
+          const isSprint = document.body.classList.toggle('sprint-mode');
+          sprintBtn.textContent = isSprint ? '考前速背（已折叠）' : '完整精学（含原理）';
+          sprintBtn.classList.toggle('bg-amber-100', isSprint);
+          sprintBtn.classList.toggle('text-amber-900', isSprint);
+          sprintBtn.classList.toggle('border-amber-400', isSprint);
+          sprintBtn.classList.toggle('bg-purple-50', !isSprint);
+          sprintBtn.classList.toggle('text-purple-800', !isSprint);
+          sprintBtn.classList.toggle('border-purple-300', !isSprint);
+          if (!isSprint) {
+            document.querySelectorAll('.manual-open').forEach(el => el.classList.remove('manual-open'));
+          }
+        });
+        document.querySelectorAll('.intuition-header, .board-header').forEach(header => {
+          header.addEventListener('click', () => {
+            if (document.body.classList.contains('sprint-mode')) {
+              const card = header.closest('.intuition-card, .board-card');
+              if (card) card.classList.toggle('manual-open');
+            }
+          });
+        });
+
+        // 5. 「遮罩自测」开关（.cloak）
+        const reviewBtn = document.getElementById('review-mode-btn');
+        reviewBtn.addEventListener('click', function () {
+          const on = document.body.classList.toggle('review-mode');
+          reviewBtn.textContent = on ? '遮罩自测：开' : '遮罩自测：关';
+          reviewBtn.classList.toggle('bg-amber-100', on);
+          reviewBtn.classList.toggle('text-amber-900', on);
+          reviewBtn.classList.toggle('border-amber-400', on);
+          if (!on) {
+            document.querySelectorAll('.cloak.revealed').forEach(el => el.classList.remove('revealed'));
+          }
+        });
+        document.querySelectorAll('.cloak').forEach(el => {
+          el.addEventListener('click', () => {
+            if (document.body.classList.contains('review-mode')) {
+              el.classList.toggle('revealed');
+            }
+          });
+        });
+
+        // 6. 导出 PDF / 打印
+        document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+        // 7. 移动端目录折叠 & 滚动高亮
+        const sidebar = document.getElementById('sidebar-toc');
+        const backdrop = document.getElementById('mobile-backdrop');
+        const tocBtn = document.getElementById('mobile-toc-btn');
+        const closeToc = () => {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.classList.add('hidden');
+        };
+        tocBtn.addEventListener('click', () => {
+          const closed = sidebar.classList.contains('-translate-x-full');
+          sidebar.classList.toggle('-translate-x-full', !closed);
+          backdrop.classList.toggle('hidden', !closed);
+        });
+        backdrop.addEventListener('click', closeToc);
+        sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', closeToc));
+
+        const sections = document.querySelectorAll('section[id]');
+        const tocLinks = document.querySelectorAll('.toc-link');
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              tocLinks.forEach(link => {
+                const active = link.getAttribute('href') === '#' + id;
+                link.classList.toggle('bg-blue-50', active);
+                link.classList.toggle('dark:bg-blue-950/60', active);
+                link.classList.toggle('text-[#1e3a5f]', active);
+                link.classList.toggle('dark:text-blue-300', active);
+                link.classList.toggle('font-bold', active);
+              });
+            }
+          });
+        }, { rootMargin: '-15% 0px -70% 0px' });
+        sections.forEach(s => observer.observe(s));
+
+        // 8. 8 道真题交互 + 仅看错题 + 重置重做
+        const cards = document.querySelectorAll('.quiz-card');
+        const scoreEl = document.getElementById('quiz-score');
+        const wrongOnlyBtn = document.getElementById('wrong-only-btn');
+        const resetBtn = document.getElementById('reset-quiz-btn');
+        const wrongEmptyMsg = document.getElementById('wrong-empty-msg');
+        let wrongOnly = false;
+
+        function applyWrongFilter() {
+          let visibleCount = 0;
+          cards.forEach(card => {
+            const isWrong = card.dataset.userOpt && card.dataset.userOpt !== card.dataset.answer;
+            if (wrongOnly) {
+              card.classList.toggle('hidden', !isWrong);
+              if (isWrong) visibleCount++;
+            } else {
+              card.classList.remove('hidden');
+              visibleCount++;
+            }
+          });
+          wrongEmptyMsg.classList.toggle('hidden', !(wrongOnly && visibleCount === 0));
+        }
+
+        function updateScore() {
+          let answered = 0;
+          let correct = 0;
+          cards.forEach(card => {
+            if (card.dataset.userOpt) {
+              answered++;
+              if (card.dataset.userOpt === card.dataset.answer) correct++;
+            }
+          });
+          const rate = answered ? Math.round((correct / answered) * 100) : 0;
+          scoreEl.textContent = `已做 ${answered}/${cards.length} · 正确 ${correct} · 正确率 ${rate}%`;
+          if (wrongOnly) applyWrongFilter();
+        }
+
+        cards.forEach(card => {
+          const correctOpt = card.dataset.answer;
+          const explain = card.querySelector('.quiz-explain');
+          const buttons = card.querySelectorAll('.opt-btn');
+
+          buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (card.dataset.userOpt) return;
+              const chosen = btn.dataset.opt;
+              card.dataset.userOpt = chosen;
+
+              buttons.forEach(b => {
+                const opt = b.dataset.opt;
+                b.classList.remove('hover:bg-slate-50', 'dark:hover:bg-slate-800');
+                if (opt === correctOpt) {
+                  b.classList.add('bg-emerald-50', 'dark:bg-emerald-950/50', 'border-emerald-600', 'text-emerald-800', 'dark:text-emerald-300', 'font-bold');
+                } else if (opt === chosen && chosen !== correctOpt) {
+                  b.classList.add('bg-red-50', 'dark:bg-red-950/50', 'border-red-600', 'text-red-700', 'dark:text-red-300', 'font-bold');
+                }
+              });
+
+              explain.classList.remove('hidden');
+              updateScore();
+            });
+          });
+        });
+
+        wrongOnlyBtn.addEventListener('click', () => {
+          wrongOnly = !wrongOnly;
+          wrongOnlyBtn.textContent = wrongOnly ? '仅看错题：开' : '仅看错题：关';
+          wrongOnlyBtn.classList.toggle('bg-red-50', wrongOnly);
+          wrongOnlyBtn.classList.toggle('text-red-700', wrongOnly);
+          wrongOnlyBtn.classList.toggle('border-red-400', wrongOnly);
+          applyWrongFilter();
+        });
+
+        resetBtn.addEventListener('click', () => {
+          wrongOnly = false;
+          wrongOnlyBtn.textContent = '仅看错题：关';
+          wrongOnlyBtn.classList.remove('bg-red-50', 'text-red-700', 'border-red-400');
+          wrongEmptyMsg.classList.add('hidden');
+          cards.forEach(card => {
+            delete card.dataset.userOpt;
+            card.classList.remove('hidden');
+            card.querySelector('.quiz-explain').classList.add('hidden');
+            card.querySelectorAll('.opt-btn').forEach(b => {
+              b.className = 'opt-btn text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition';
+            });
+          });
+          updateScore();
+        });
+
+        // 9. 个人复盘随手记（localStorage + 字数统计 + 导出 .txt + 清空）
+        const notesEl = document.getElementById('personal-notes');
+        const notesCountEl = document.getElementById('notes-count');
+        const saveStatus = document.getElementById('save-status');
+        const clearBtn = document.getElementById('clear-notes-btn');
+        const STORAGE_KEY = 'ee_math_topic03_notes';
+
+        function updateNotesCount() {
+          notesCountEl.textContent = `${notesEl.value.length} 字`;
+        }
+
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) notesEl.value = saved;
+        } catch (e) {}
+        updateNotesCount();
+
+        let saveTimer = null;
+        notesEl.addEventListener('input', () => {
+          updateNotesCount();
+          saveStatus.textContent = '保存中...';
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(() => {
+            try {
+              localStorage.setItem(STORAGE_KEY, notesEl.value);
+              saveStatus.textContent = '已自动保存';
+            } catch (e) {
+              saveStatus.textContent = '保存受限';
+            }
+          }, 300);
+        });
+
+        let clearArmed = false;
+        let clearTimer = null;
+        clearBtn.addEventListener('click', () => {
+          if (!clearArmed) {
+            clearArmed = true;
+            clearBtn.textContent = '再点确认清空';
+            clearTimer = setTimeout(() => {
+              clearArmed = false;
+              clearBtn.textContent = '清空';
+            }, 3000);
+          } else {
+            clearTimeout(clearTimer);
+            clearArmed = false;
+            clearBtn.textContent = '清空';
+            notesEl.value = '';
+            updateNotesCount();
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            saveStatus.textContent = '已清空';
+          }
+        });
+
+        document.getElementById('export-notes-btn').addEventListener('click', () => {
+          const content = notesEl.value.trim() || '（暂无复盘笔记内容）';
+          const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = '注电数学_专题03_积分复盘笔记.txt';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
